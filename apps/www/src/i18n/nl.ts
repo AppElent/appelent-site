@@ -83,11 +83,13 @@ export const nl = {
         'Groepen en hun leden, recepten (ook die je via een webadres importeert), weekmenu’s, boodschappen- en voorraadlijsten, taken, notities, agenda’s en afspraken, een babylogboek, huishoudfinanciën, proefnotities en foto’s.',
       notes: {
         group:
-          'Wat je aan een groep toevoegt, is zichtbaar voor alle leden van die groep. Leden zien elkaars naam, niet elkaars e-mailadres. Foto’s openen via een lange, onraadbare link waarvoor je niet hoeft in te loggen.',
+          'Wat je aan een groep toevoegt, is zichtbaar voor alle leden van die groep. Een recept dat je met een tweede groep deelt, is ook zichtbaar voor de leden van die groep. Leden zien elkaars naam, niet elkaars e-mailadres. Foto’s openen via een lange, onraadbare link waarvoor je niet hoeft in te loggen en die niet verloopt, dus iedereen aan wie je de link doorgeeft, kan de foto openen.',
         health:
           'Het babylogboek bevat gezondheidsgegevens over een kind. We verwerken die op basis van uitdrukkelijke toestemming, die je geeft door ze in te voeren; alleen een ouder of voogd hoort ze in te voeren. Verwijder ze om je toestemming in te trekken.',
+        finances:
+          'Elk bedrag in de huishoudfinanciën heeft een lid zelf ingevuld. Gather koppelt nooit met een bank, broker of andere financiële rekening.',
         integrations:
-          'Koppelt een lid Notion of Todoist, dan bewaren we een toegangstoken voor die dienst, zodat Gather de gekoppelde lijst kan lezen en bijwerken. Importeer je een recept, dan haalt onze server de pagina op; de website ziet onze server, niet jou.',
+          'Koppelt een lid Notion of Todoist, dan bewaren we een toegangstoken voor die dienst, zodat Gather de gekoppelde lijst kan lezen en bijwerken. Is een gekoppeld Todoist-project gedeeld, dan leest Gather ook de namen en e-mailadressen van de mensen erin, om te herkennen wie van hen lid is; die e-mailadressen worden niet bewaard of getoond. Importeer je een recept, dan haalt onze server de pagina op; de website ziet onze server, niet jou.',
       },
     },
     foundry: {
@@ -121,6 +123,8 @@ export const nl = {
       stores:
         'Rondes met scores per hole, putts, fairways en greens, je handicap, thuisbaan en clubs, banen die je bewerkt, gastspelers die je toevoegt en correcties op banen die je instuurt.',
       notes: {
+        guests:
+          'Voor een gastspeler die je aan een ronde toevoegt, bewaren we de naam en handicap die je invult.',
         location:
           'Markeer je een slag, dan bewaren we de gps-positie bij die ronde om je clubafstanden te berekenen. Andere afstanden berekent je telefoon zelf; je locatie wordt niet bewaard of naar ons gestuurd. Met gps op het vergrendelscherm ontvangt Fairway je locatie op de achtergrond alleen zolang er een ronde open staat op het Speel-scherm.',
       },
@@ -150,7 +154,7 @@ export const nl = {
     title: 'Privacybeleid',
     lead: 'Eén privacybeleid voor alle apps: welke gegevens we bewaren, waarom, en hoe je ze inziet of verwijdert.',
     scope: 'Gather · Foundry · Fairway · Arcade Club · appelent.nl',
-    updated: 'Bijgewerkt op 24 november 2026',
+    updated: 'Bijgewerkt op 28 november 2026',
     tocLabel: 'Inhoud',
     sections: {
       who: {
@@ -197,10 +201,12 @@ export const nl = {
             'Convex: database en bestandsopslag, gehost in de EU (Ierland).',
           cloudflare: 'Cloudflare: hosting van de websites en web-apps.',
           sentry:
-            'Sentry: crash- en foutrapporten (VS). Een rapport bevat technische gegevens zoals de fout, de pagina, het apparaat en de appversie, nooit je e-mailadres, je naam of wat je invoert. Rapporten van een website kunnen de interne ID van je account bevatten. De telefoon-app van Foundry neemt een kleine steekproef van sessies op, met alle tekst en afbeeldingen afgeschermd.',
+            'Sentry: crash- en foutrapporten (VS). Een rapport bevat technische gegevens zoals de fout, de pagina, het apparaat en de appversie, nooit je e-mailadres, je naam of wat je invoert. Rapporten van een website kunnen de interne ID van je account bevatten, en de website van Fairway meet ook de laadtijd van een steekproef van pagina’s. De telefoon-app van Foundry neemt een kleine steekproef van sessies op, met alle tekst en afbeeldingen afgeschermd.',
           expo: 'Expo: het bouwen van de telefoon-apps en het leveren van hun updates.',
           anthropic:
-            'Anthropic: hulp met AI, alleen als je erom vraagt. Gather stuurt de tekst van een receptpagina die het niet kan lezen, of de ingrediënten van een recept om de voedingswaarde te schatten; Foundry stuurt je maaltijdtekst of foto’s om voedingsmiddelen te herkennen. Er gaat nooit je naam of e-mailadres mee, en Anthropic gebruikt het niet om modellen te trainen.',
+            'Anthropic: hulp met AI, alleen als je erom vraagt. Gather stuurt de tekst van een receptpagina die het niet kan lezen, of de ingrediënten van een recept om de voedingswaarde te schatten; Foundry stuurt je maaltijdtekst of foto’s om voedingsmiddelen te herkennen. Er gaat nooit je naam of e-mailadres mee, en Anthropic gebruikt het niet om modellen te trainen. Om een daglimiet op deze verzoeken te bewaken, houdt Gather een telling per dag bij, die met je account verdwijnt.',
+          reports:
+            'Probleemmeldingen: meld je vanuit een app een probleem, dan ontvangen we je bericht en, als je die toevoegt, een schermafbeelding. Fairway ontvangt ook een naam en e-mailadres als je die invult, zodat we kunnen antwoorden. Meldingen komen bij ons binnen via Sentry, behalve die uit de web-app van Gather, die naar GitHub gaan.',
           github:
             'GitHub: probleemmeldingen uit de web-app van Gather worden issues in de openbare coderepository. Zet geen persoonlijke gegevens in een melding.',
           googleFonts:
@@ -208,7 +214,7 @@ export const nl = {
         },
         outro: {
           others:
-            'Sommige functies benaderen een andere dienst, met een eigen privacybeleid: Apple Maps voor de holekaarten in Fairway, Open Food Facts als je in Foundry een voedingsmiddel scant of zoekt, Spotify als Muziektijdlijn in Arcade Club een nummer opzoekt, en Notion of Todoist als een lid in Gather die koppelt. Baangegevens komen van OpenStreetMap; daar gaat niets over jou heen.',
+            'Sommige functies benaderen een andere dienst, met een eigen privacybeleid: Apple Maps voor de holekaarten in Fairway, Open Food Facts als je in Foundry een voedingsmiddel scant of zoekt, Spotify als Muziektijdlijn in Arcade Club een nummer opzoekt, en Notion of Todoist als een lid in Gather die koppelt. De barcode of zoektekst die Foundry naar Open Food Facts stuurt, is niet aan je account gekoppeld. Baangegevens komen van OpenStreetMap; daar gaat niets over jou heen.',
           transfers:
             'Doorgifte buiten de Europese Economische Ruimte gebeurt met passende waarborgen, zoals het EU-VS-gegevensprivacykader of de standaardcontractbepalingen van de Europese Commissie.',
           noAds:
@@ -220,13 +226,13 @@ export const nl = {
         title: 'Inzien en verwijderen',
         body: {
           delete:
-            'In elke app kies je onder Account of je alleen de gegevens van die app verwijdert of je hele AppElent-account, waarmee je inlog en je gegevens in alle apps verdwijnen. Straks kan dat ook op account.appelent.nl. Verwijderen in een app gebeurt direct; een verzoek per e-mail handelen we binnen 30 dagen af.',
+            'In elke app kies je onder Account of je alleen de gegevens van die app verwijdert of je hele AppElent-account, waarmee je inlog en je gegevens in alle apps verdwijnen. Straks kan dat ook op account.appelent.nl. Verwijderen in een app gebeurt direct. Zonder de app mail je {email} vanaf het adres van je account, met als onderwerp ‘Verwijder mijn account’ en de naam van de app, of ‘alle apps’; we bevestigen het en handelen het binnen 30 dagen af.',
           groups:
             'In Gather verdwijnen groepen waarvan jij het enige lid bent, met alles erin. Wat je aan een gedeelde groep toevoegde, blijft bij die groep, omdat het van het huishouden is.',
           retention:
             'We bewaren je gegevens zolang je een account hebt. Fout- en probleemmeldingen worden binnen 90 dagen verwijderd; een melding op GitHub blijft staan tot hij wordt verwijderd, en op verzoek verwijderen we de jouwe.',
           rights:
-            'Je hebt het recht je gegevens in te zien, te corrigeren, te verwijderen of te exporteren, de verwerking te beperken of er bezwaar tegen te maken, en je toestemming in te trekken. In Gather en Foundry exporteer je je gegevens zelf. Voor elk ander verzoek mail je {email}; we reageren binnen een maand.',
+            'Je hebt het recht je gegevens in te zien, te corrigeren, te verwijderen of te exporteren, de verwerking te beperken of er bezwaar tegen te maken, en je toestemming in te trekken. Je downloadt je gegevens zelf op account.appelent.nl, en in Gather, Foundry en Arcade Club ook in de app. Voor elk ander verzoek mail je {email}; we reageren binnen een maand.',
           complaint:
             'Je kunt ook een klacht indienen bij de Autoriteit Persoonsgegevens of bij de toezichthouder in je eigen land.',
           security:
