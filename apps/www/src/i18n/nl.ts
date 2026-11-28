@@ -108,7 +108,7 @@ export const nl = {
         health:
           'Voedings- en lichaamsgegevens kunnen gezondheidsgegevens zijn. We verwerken ze op basis van uitdrukkelijke toestemming, die je geeft door ze vast te leggen; verwijder ze om je toestemming in te trekken.',
         shared:
-          'Bij een gedeelde training zijn je weergavenaam en resultaten zichtbaar voor de organisator en de andere deelnemers.',
+          'Bij een gedeelde training zijn je weergavenaam en resultaten zichtbaar voor de organisator en de andere deelnemers. Gasten geven een naam op bij hun resultaat.',
       },
     },
     fairway: {
@@ -124,7 +124,7 @@ export const nl = {
         'Rondes met scores per hole, putts, fairways en greens, je handicap, thuisbaan en clubs, banen die je bewerkt, gastspelers die je toevoegt en correcties op banen die je instuurt.',
       notes: {
         guests:
-          'Voor een gastspeler die je aan een ronde toevoegt, bewaren we de naam en handicap die je invult.',
+          'Voor een gastspeler die je aan een ronde toevoegt, bewaren we de naam en handicap die je invult. Deel je een ronde, dan maakt je telefoon een afbeelding; die gaat alleen naar wie jij hem stuurt.',
         location:
           'Markeer je een slag, dan bewaren we de gps-positie bij die ronde om je clubafstanden te berekenen. Andere afstanden berekent je telefoon zelf; je locatie wordt niet bewaard of naar ons gestuurd. Met gps op het vergrendelscherm ontvangt Fairway je locatie op de achtergrond alleen zolang er een ronde open staat op het Speel-scherm.',
       },
@@ -201,10 +201,10 @@ export const nl = {
             'Convex: database en bestandsopslag, gehost in de EU (Ierland).',
           cloudflare: 'Cloudflare: hosting van de websites en web-apps.',
           sentry:
-            'Sentry: crash- en foutrapporten (VS). Een rapport bevat technische gegevens zoals de fout, de pagina, het apparaat en de appversie, nooit je e-mailadres, je naam of wat je invoert. Rapporten van een website kunnen de interne ID van je account bevatten, en de website van Fairway meet ook de laadtijd van een steekproef van pagina’s. De telefoon-app van Foundry neemt een kleine steekproef van sessies op, met alle tekst en afbeeldingen afgeschermd.',
+            'Sentry: crash- en foutrapporten (VS). Een rapport bevat technische gegevens zoals de fout, de pagina, het apparaat en de appversie, nooit je e-mailadres, je naam of wat je invoert. Rapporten van een website kunnen de interne ID van je account bevatten, en Foundry en Fairway meten ook de laadtijd van een steekproef van pagina’s (Foundry ook in de telefoon-app). De telefoon-app van Foundry neemt een kleine steekproef van sessies op, met alle tekst en afbeeldingen afgeschermd.',
           expo: 'Expo: het bouwen van de telefoon-apps en het leveren van hun updates.',
           anthropic:
-            'Anthropic: hulp met AI, alleen als je erom vraagt. Gather stuurt de tekst van een receptpagina die het niet kan lezen, of de ingrediënten van een recept om de voedingswaarde te schatten; Foundry stuurt je maaltijdtekst of foto’s om voedingsmiddelen te herkennen. Er gaat nooit je naam of e-mailadres mee, en Anthropic gebruikt het niet om modellen te trainen. Om een daglimiet op deze verzoeken te bewaken, houdt Gather een telling per dag bij, die met je account verdwijnt.',
+            'Anthropic: hulp met AI, alleen als je erom vraagt. Gather stuurt de tekst van een receptpagina die het niet kan lezen, of de ingrediënten van een recept om de voedingswaarde te schatten; Foundry stuurt je maaltijdtekst of foto’s om voedingsmiddelen te herkennen en bewaart die niet in je account. Er gaat nooit je naam of e-mailadres mee, en Anthropic gebruikt het niet om modellen te trainen. Om een daglimiet op deze verzoeken te bewaken, houdt Gather een telling per dag bij, die met je account verdwijnt.',
           reports:
             'Probleemmeldingen: meld je vanuit een app een probleem, dan ontvangen we je bericht en, als je die toevoegt, een schermafbeelding. Fairway ontvangt ook een naam en e-mailadres als je die invult, zodat we kunnen antwoorden. Meldingen komen bij ons binnen via Sentry, behalve die uit de web-app van Gather, die naar GitHub gaan.',
           github:
@@ -232,7 +232,7 @@ export const nl = {
           retention:
             'We bewaren je gegevens zolang je een account hebt. Fout- en probleemmeldingen worden binnen 90 dagen verwijderd; een melding op GitHub blijft staan tot hij wordt verwijderd, en op verzoek verwijderen we de jouwe.',
           rights:
-            'Je hebt het recht je gegevens in te zien, te corrigeren, te verwijderen of te exporteren, de verwerking te beperken of er bezwaar tegen te maken, en je toestemming in te trekken. Je downloadt je gegevens zelf op account.appelent.nl, en in Gather, Foundry en Arcade Club ook in de app. Voor elk ander verzoek mail je {email}; we reageren binnen een maand.',
+            'Je hebt het recht je gegevens in te zien, te corrigeren, te verwijderen of te exporteren, de verwerking te beperken of er bezwaar tegen te maken, en je toestemming in te trekken. Je downloadt je gegevens zelf op account.appelent.nl, en ook in elke app. Voor elk ander verzoek mail je {email}; we reageren binnen een maand.',
           complaint:
             'Je kunt ook een klacht indienen bij de Autoriteit Persoonsgegevens of bij de toezichthouder in je eigen land.',
           security:

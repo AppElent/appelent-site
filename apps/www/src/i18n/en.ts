@@ -133,7 +133,7 @@ export const en = {
         health:
           'Nutrition and body data can be health data. We process it based on explicit consent, given by logging it; delete it to withdraw consent.',
         shared:
-          'In a shared workout, your display name and results are visible to the host and the other participants.',
+          'In a shared workout, your display name and results are visible to the host and the other participants. Guests give a name with their result.',
       },
     },
     fairway: {
@@ -149,7 +149,7 @@ export const en = {
         'Rounds with scores per hole, putts, fairways and greens, your handicap index, home course and clubs, courses you edit, guest players you add and course corrections you send.',
       notes: {
         guests:
-          'For a guest player you add to a round, we keep the name and handicap index you enter.',
+          'For a guest player you add to a round, we keep the name and handicap index you enter. Sharing a round makes an image on your phone; it goes only where you send it.',
         location:
           'When you mark a shot, its GPS position is saved with that round to work out your club distances. Other distances are calculated on your phone; your location is not stored or sent to us. With GPS while locked, Fairway receives your location in the background only while a round is open on the Play screen.',
       },
@@ -226,10 +226,10 @@ export const en = {
             'Convex: database and file storage, hosted in the EU (Ireland).',
           cloudflare: 'Cloudflare: hosting of the websites and web apps.',
           sentry:
-            'Sentry: crash and error reports (USA). A report holds technical details such as the error, the page, the device and the app version, never your email address, your name or what you enter. Reports from a website can carry your account’s internal ID, and Fairway’s website also measures the loading time of a sample of pages. Foundry’s phone app records a small sample of sessions with all text and images masked.',
+            'Sentry: crash and error reports (USA). A report holds technical details such as the error, the page, the device and the app version, never your email address, your name or what you enter. Reports from a website can carry your account’s internal ID, and Foundry and Fairway also measure the loading time of a sample of pages (Foundry also in its phone app). Foundry’s phone app records a small sample of sessions with all text and images masked.',
           expo: 'Expo: building the phone apps and delivering their updates.',
           anthropic:
-            'Anthropic: AI help, only when you ask for it. Gather sends the text of a recipe page it cannot read, or a recipe’s ingredients to estimate its nutrition; Foundry sends your meal text or photos to recognise foods. Nothing is sent with your name or email address, and Anthropic does not use it to train models. To enforce a daily limit on these requests, Gather keeps a count per day, which is deleted with your account.',
+            'Anthropic: AI help, only when you ask for it. Gather sends the text of a recipe page it cannot read, or a recipe’s ingredients to estimate its nutrition; Foundry sends your meal text or photos to recognise foods, and keeps neither in your account. Nothing is sent with your name or email address, and Anthropic does not use it to train models. To enforce a daily limit on these requests, Gather keeps a count per day, which is deleted with your account.',
           reports:
             'Problem reports: when you report a problem from an app, we receive your message and, if you add one, a screenshot. Fairway also receives a name and email address if you fill them in so we can reply. Reports reach us through Sentry, except those from Gather’s web app, which go to GitHub.',
           github:
@@ -257,7 +257,7 @@ export const en = {
           retention:
             'We keep your data for as long as you have an account. Error and problem reports are deleted within 90 days; a report filed on GitHub stays until it is removed, and we remove yours on request.',
           rights:
-            'You have the right to access, correct, delete or export your data, to restrict or object to its processing, and to withdraw consent. You can download your data yourself at account.appelent.nl, and in Gather, Foundry and Arcade Club also in the app. For any other request, email {email}; we respond within one month.',
+            'You have the right to access, correct, delete or export your data, to restrict or object to its processing, and to withdraw consent. You can download your data yourself at account.appelent.nl, and also in each app. For any other request, email {email}; we respond within one month.',
           complaint:
             'You can also complain to the Dutch Data Protection Authority (Autoriteit Persoonsgegevens) or the data protection authority in your country.',
           security:
