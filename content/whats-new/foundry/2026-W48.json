@@ -1,7 +1,7 @@
 {
   "week": "2026-W48",
   "stage": "web",
-  "since": "2026-11-23",
+  "since": "2026-11-29",
   "version": "1.1.0",
   "unreleased": true,
   "new": [
@@ -34,9 +34,116 @@
           }
         }
       ]
+    },
+    {
+      "title": {
+        "nl": "Train nu vanaf een oefening",
+        "en": "Train now from an exercise"
+      },
+      "body": {
+        "nl": "Tik op Train nu bij een oefening en je start meteen een training met alleen die oefening, met percentages, 1RM, rust en een samenvatting.",
+        "en": "Tap Train now on an exercise to start a workout with just that lift, with percentages, 1RM, rest and a recap."
+      },
+      "screenshots": [
+        {
+          "file": "2026-w48-train-now.webp",
+          "width": 645,
+          "height": 1400,
+          "alt": {
+            "nl": "Een oefening met de knop Train nu",
+            "en": "An exercise with the Train now button"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "nl": "Eigen oefeningen in seconden",
+        "en": "Your own exercises in seconds"
+      },
+      "body": {
+        "nl": "Een oefening die je zelf maakt kan tijd meten in plaats van herhalingen. De oefening toont dan je langste tijd en het extra gewicht.",
+        "en": "An exercise you create can measure time instead of reps. Its page then shows your longest time and the added load."
+      },
+      "screenshots": [
+        {
+          "file": "2026-w48-hold-seconds.webp",
+          "width": 645,
+          "height": 1400,
+          "alt": {
+            "nl": "De samenvatting van een houding van 35 seconden",
+            "en": "The recap of a 35-second hold"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "nl": "Een notitie bij een set",
+        "en": "A note on a set"
+      },
+      "body": {
+        "nl": "Schrijf een korte notitie bij een set. Je ziet hem terug in de geschiedenis, de samenvatting en de export.",
+        "en": "Add a short note to a set. You see it again in the history, the recap and the export."
+      },
+      "screenshots": []
+    },
+    {
+      "title": {
+        "nl": "Sneller eten loggen",
+        "en": "Faster food logging"
+      },
+      "body": {
+        "nl": "Typ iets als \"200 g kwark\" bij Eten loggen en Foundry herkent de hoeveelheid en het product zelf, voordat de AI erbij komt.",
+        "en": "Type something like \"200 g quark\" in Log food and Foundry recognises the amount and the food itself, before the AI steps in."
+      },
+      "screenshots": []
+    },
+    {
+      "title": {
+        "nl": "Naar je AppElent-account",
+        "en": "To your AppElent account"
+      },
+      "body": {
+        "nl": "Vanuit je accountinstellingen ga je met één tik naar je AppElent-account. Privacy en support openen de gedeelde pagina's op appelent.nl.",
+        "en": "From your account settings one tap takes you to your AppElent account. Privacy and support open the shared pages on appelent.nl."
+      },
+      "screenshots": []
     }
   ],
   "fixed": [
+    {
+      "nl": "Een gegroepeerde oefening heeft in het menu Wisselen, Krachtprofiel en een eigen 1RM.",
+      "en": "A grouped exercise's menu has Swap, Strength profile and a manual 1RM."
+    },
+    {
+      "nl": "Sets die een assistent of ander toestel logt, vinken je geplande sets af in plaats van extra sets toe te voegen.",
+      "en": "Sets logged by an assistant or another device tick off your planned sets instead of adding extra ones."
+    },
+    {
+      "nl": "Op het web bewerk je je eigen oefeningen, en de oefeningenbibliotheek is in het Nederlands.",
+      "en": "On the web you edit your own exercises, and the exercise library is in Dutch."
+    },
+    {
+      "nl": "Het Dynamic Island zegt wanneer je rust voorbij is.",
+      "en": "The Dynamic Island tells you when your rest is over."
+    },
+    {
+      "nl": "Sets in lbs heten overal lbs, ook in de samenvatting en op het web.",
+      "en": "Sets in lbs say lbs everywhere, including the recap and the web."
+    },
+    {
+      "nl": "Steppers en de scores van een WOD passen netjes op kleine telefoons.",
+      "en": "Steppers and WOD scores fit neatly on small phones."
+    },
+    {
+      "nl": "Inloggen loopt niet meer vast en zegt duidelijk wanneer een code verlopen of geblokkeerd is.",
+      "en": "Signing in no longer gets stuck and says clearly when a code has expired or is locked."
+    },
+    {
+      "nl": "VoiceOver leest de tabs en de RPE van een set in je eigen taal.",
+      "en": "VoiceOver reads the tabs and a set's RPE in your language."
+    },
     {
       "nl": "Foutmeldingen bij inloggen en aanmelden zijn altijd Nederlands op een Nederlandse pagina.",
       "en": "Sign-in and sign-up errors are always in Dutch on a Dutch page."

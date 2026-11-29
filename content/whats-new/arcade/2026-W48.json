@@ -1,10 +1,95 @@
 {
   "week": "2026-W48",
-  "stage": null,
-  "since": null,
+  "stage": "web",
+  "since": "2026-11-29",
   "version": "1.1.0",
   "unreleased": true,
   "new": [
+    {
+      "title": {
+        "nl": "Hints voor experts",
+        "en": "Expert hints"
+      },
+      "body": {
+        "nl": "Hints bij moeilijke sudoku's leggen ook gevorderde technieken uit, zoals ketens, kleuren en vissen, en wijzen de vakjes aan. Kies zelf tot welk niveau de hints gaan.",
+        "en": "Hints on hard sudokus also explain advanced techniques such as chains, colouring and fish, and point out the cells. Choose how advanced the hints get."
+      },
+      "screenshots": [
+        {
+          "file": "2026-w48-expert-hint.webp",
+          "width": 645,
+          "height": 1400,
+          "alt": {
+            "nl": "Een expert-hint over simpel kleuren",
+            "en": "An expert hint on simple colouring"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "nl": "Beter scannen",
+        "en": "Better scanning"
+      },
+      "body": {
+        "nl": "De scan leest gekrulde pagina's, handgeschreven cijfers en scheve foto's veel beter, en vindt zelf de hoeken van het raster. Ook een Killer-sudoku met kooien en sommen kun je scannen.",
+        "en": "The scan reads curled pages, handwritten digits and sideways photos far better, and finds the grid's corners itself. You can scan a Killer sudoku with its cages and sums too."
+      },
+      "screenshots": [
+        {
+          "file": "2026-w48-scan-curled.webp",
+          "width": 552,
+          "height": 1198,
+          "alt": {
+            "nl": "Een gescande sudoku om na te kijken",
+            "en": "A scanned sudoku to check"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "nl": "Stenen slepen bij backgammon",
+        "en": "Drag checkers in backgammon"
+      },
+      "body": {
+        "nl": "Sleep een steen naar een verlicht punt, met een tikje op je telefoon. Op het web werkt het net zo.",
+        "en": "Drag a checker to a lit point, with a tap of haptics on your phone. It works the same on the web."
+      },
+      "screenshots": [
+        {
+          "file": "2026-w48-backgammon-drag.webp",
+          "width": 600,
+          "height": 809,
+          "alt": {
+            "nl": "Een steen slepen naar een verlicht punt",
+            "en": "Dragging a checker to a lit point"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "nl": "Inloggen met een tweede stap",
+        "en": "Sign in with a second step"
+      },
+      "body": {
+        "nl": "Accounts met tweestapsverificatie kunnen inloggen, en voor een nieuw wachtwoord bevestig je eerst wie je bent.",
+        "en": "Accounts with two-step verification can sign in, and before a new password you first confirm it is you."
+      },
+      "screenshots": []
+    },
+    {
+      "title": {
+        "nl": "Account verwijderen in de app",
+        "en": "Delete your account in the app"
+      },
+      "body": {
+        "nl": "Je wordt niet meer eerst uitgelogd: je bevestigt ter plekke met je wachtwoord of een code per e-mail.",
+        "en": "You are no longer signed out first: you confirm on the spot with your password or a code by email."
+      },
+      "screenshots": []
+    },
     {
       "title": {
         "nl": "Naar je AppElent-account",
@@ -28,6 +113,22 @@
     }
   ],
   "fixed": [
+    {
+      "nl": "Vindt de hint geen stap op het web, dan zegt hij dat en vraagt hij je cijfers na te kijken.",
+      "en": "When the hint finds no step on the web, it says so and asks you to check your digits."
+    },
+    {
+      "nl": "Je voortgang wordt niet meer overschreven door een oudere opslag, en de klok loopt niet terug.",
+      "en": "Your progress is no longer overwritten by an older save, and the clock never runs back."
+    },
+    {
+      "nl": "Na \"Opnieuw inloggen\" kom je terug waar je was.",
+      "en": "After \"Sign in again\" you return to where you were."
+    },
+    {
+      "nl": "Het privacybeleid opent de gedeelde pagina op appelent.nl, en de app zegt het als hij niet opent.",
+      "en": "The privacy policy opens the shared page on appelent.nl, and the app says so when it cannot open."
+    },
     {
       "nl": "De hele accountpagina en alle foutmeldingen zijn Nederlands op een Nederlandse pagina.",
       "en": "The whole account page and every error message are in Dutch on a Dutch page."
