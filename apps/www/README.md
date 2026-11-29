@@ -13,6 +13,10 @@ portal will take the repository root (APP-476).
 - `src/worker.ts` runs in front of the assets (`run_worker_first`): the `Accept-Language`/cookie
   negotiation on `/`, the NL | EN switch (`?lang=`), `/account` → account.appelent.nl,
   www → apex, localized 404s with status 404, cache and security headers, and `robots.txt`.
+- The screenshots on the app cards live in `assets/shots/` (AVIF and WebP, three widths). They are
+  made by hand with `node scripts/shots.ts` from the store screenshot sets on Eric's Mac (it uses the
+  `sharp` dev dependency); `src/content/shots.ts` lists them. Look at every source image first: demo
+  data only.
 - The favicon set in `public/` comes from developer-home `services/apex-favicon`, with the same
   one-day icon caching. That Worker stays live until the production cutover.
 

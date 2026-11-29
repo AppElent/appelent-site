@@ -51,6 +51,8 @@ export const nl = {
       soonSmall: 'App Store',
       soon: 'Binnenkort',
       openWeb: 'Open web-app',
+      shotsLabel: 'Screenshots van {app}',
+      shotClose: 'Sluiten',
     },
     account: {
       title: 'Eén account voor alle apps',
@@ -79,6 +81,28 @@ export const nl = {
         groceries: 'Boodschappenlijsten per winkel, die je samen afvinkt',
         home: 'Taken, notities en een gedeelde agenda voor het hele huis',
       },
+      shots: {
+        meals: {
+          caption: 'Weekmenu',
+          alt: 'Het weekmenu in Gather voor 23 tot en met 29 november, met shakshuka op maandag, penne carbonara op dinsdag en een knop om de rest van de week te plannen.',
+        },
+        recipes: {
+          caption: 'Recepten',
+          alt: 'De receptenlijst van een voorbeeldhuishouden in Gather, met sterren en labels zoals vegetarisch, snel en doordeweeks.',
+        },
+        recipe: {
+          caption: 'Recept met voedingswaarde',
+          alt: 'Een recept voor shakshuka in Gather met beoordeling, labels, voedingswaarde per portie en het begin van de ingrediëntenlijst.',
+        },
+        groceries: {
+          caption: 'Gedeelde boodschappenlijst',
+          alt: 'De gedeelde boodschappenlijst in Gather met vier open items, olijfolie, feta, havermout en luiers, en twee afgevinkt.',
+        },
+        tasks: {
+          caption: 'Taken in huis',
+          alt: 'Een takenlijst in Gather met de naam House en drie open taken: radiatoren ontluchten, onderhoud van de ketel inplannen en de batterij van de rookmelder vervangen.',
+        },
+      },
       stores:
         'Groepen en hun leden, recepten (ook die je via een webadres importeert), weekmenu’s, boodschappen- en voorraadlijsten, taken, notities, agenda’s en afspraken, een babylogboek, huishoudfinanciën, proefnotities en foto’s.',
       notes: {
@@ -106,6 +130,28 @@ export const nl = {
           'Een voedingsdagboek met doelen en je eigen producten en recepten',
         progress: 'Je voortgang per oefening en een overzicht van je week',
       },
+      shots: {
+        home: {
+          caption: 'Je week in één blik',
+          alt: 'Het startscherm van Foundry met de activiteiten en tijd van deze week, een knop om een activiteit te starten en recente fietsritten, hardloopsessies en krachttrainingen.',
+        },
+        session: {
+          caption: 'Samenvatting van een training',
+          alt: 'De samenvatting van een krachttraining in Foundry: duur, sets en volume, en per oefening de sets en de beste set.',
+        },
+        progress: {
+          caption: 'Voortgang per oefening',
+          alt: 'Het voortgangsscherm in Foundry voor de barbell bench press, met een grafiek van je 1RM en het volume per week.',
+        },
+        nutrition: {
+          caption: 'Eetdagboek',
+          alt: 'Het eetdagboek van vandaag in Foundry, met de calorieën die nog over zijn, eiwit, koolhydraten en vet, en het ontbijt per item.',
+        },
+        week: {
+          caption: 'Voeding per week',
+          alt: 'Het weekoverzicht van voeding in Foundry, met energie per dag, gemiddelde macro’s en een regel per dag.',
+        },
+      },
       stores:
         'Trainingen en sets, schema’s, WOD’s, 1RM en persoonlijke records, hardloop- en fietsritten, voedingsdagboek, voedingsdoelen, lichaamsmetingen en foto’s.',
       notes: {
@@ -124,6 +170,20 @@ export const nl = {
         stats: 'Statistieken en clubafstanden over al je rondes',
         courses: 'Banen opzoeken en correcties insturen',
       },
+      shots: {
+        stats: {
+          caption: 'Statistieken',
+          alt: 'De statistieken in Fairway: een indicatieve handicap van 1,7 en gemiddelden over recente rondes voor score, putts, fairways en greens.',
+        },
+        scorecard: {
+          caption: 'Scorekaart tijdens de ronde',
+          alt: 'De scorekaart in Fairway tijdens een ronde, met par en score van de gespeelde holes.',
+        },
+        round: {
+          caption: 'Samenvatting van een ronde',
+          alt: 'De samenvatting van een gespeelde ronde in Fairway: score 76, punten, putts, fairways en greens, en hoe elke hole ging.',
+        },
+      },
       stores:
         'Rondes met scores per hole, putts, fairways en greens, je handicap, thuisbaan en clubs, banen die je bewerkt, gastspelers die je toevoegt en correcties op banen die je instuurt.',
       notes: {
@@ -141,6 +201,28 @@ export const nl = {
         cards: 'Kaartspellen zoals toepen en pesten',
         dice: 'Dobbelspellen zoals mexen en blufpoker',
         join: 'Meedoen met een QR-code; gasten hebben geen account nodig',
+      },
+      shots: {
+        play: {
+          caption: 'Kies een spel',
+          alt: 'De spellenlijst van Arcade Club: Sudoku, Backgammon, Muziektijdlijn, Tegen de Klok, Kaartclub en Dobbelclub.',
+        },
+        cards: {
+          caption: 'Kaartclub',
+          alt: 'De Kaartclub in Arcade Club met de kaartspellen Pesten, Mau-Mau, Jokeren en Eenentwintigen.',
+        },
+        pesten: {
+          caption: 'Pesten tegen de computer',
+          alt: 'Een potje Pesten in Arcade Club tegen drie computerspelers, met de trekstapel, de aflegstapel en je eigen kaarten.',
+        },
+        sudoku: {
+          caption: 'Sudoku',
+          alt: 'Een Killer Sudoku in Arcade Club met het cijferpaneel, notities en een hintknop.',
+        },
+        backgammon: {
+          caption: 'Backgammon',
+          alt: 'Een backgammonbord in Arcade Club, met wit aan zet en de spelopties eronder.',
+        },
       },
       stores:
         'Je spelersnaam, de kamers en spellen die je host of waar je aan meedoet, en je zetten en scores.',

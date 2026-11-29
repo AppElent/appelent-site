@@ -5,6 +5,7 @@ import { accountUrl } from '../routes.ts'
 import { type Html, html, placeholderComment } from './html.ts'
 import { appleGlyph, arrowIcon } from './icons.ts'
 import { document, emailLink, type PageContext } from './layout.ts'
+import { shotGallery } from './shots.ts'
 
 const stack = [
   'TanStack Start',
@@ -75,6 +76,7 @@ ${apps.map((app) => {
 <ul class="app-features">
 ${Object.values(copy.apps[app.id].features).map((feature) => html`<li>${feature}</li>`)}
 </ul>
+${shotGallery(ctx, app.id, app.name)}
 <div class="app-actions">
 ${pending.launchStatus ? placeholderComment('item 2', `App Store status of ${app.name} (${app.appStore}); confirm in content/apps.ts`) : ''}${store}
 <a class="btn btn-outline" href="${app.web}">${t.openWeb}<span class="sr-only">: ${app.name}</span>${arrowIcon}</a>

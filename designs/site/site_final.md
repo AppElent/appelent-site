@@ -44,7 +44,8 @@ alternates and `lang` on `<html>`. Theme follows the OS; no toggle.
    "Neem contact op" (`#contact`, outline). Right on desktop: the four app icons 2×2 at 112px; phone: a
    row of four at 64px below.
 2. **De apps** (`#apps`): one card per app, 2×2 desktop, stacked phone. Icon 64px, eyebrow kind,
-   name in display 28, one sentence, then the App Store badge (or the dashed "Binnenkort" / "Coming soon"
+   name in display 28, one sentence, the feature list, a row of phone screenshots (140px thumbnails,
+   tap to open a native popover with the large image, caption and Sluiten / Close; APP-1026), then the App Store badge (or the dashed "Binnenkort" / "Coming soon"
    state for an app that is not public; never a dead link) and "Open web-app" (outline, ↗).
 3. **Eén account voor alle apps** band (`teal-soft`), button to account.appelent.nl.
 4. **Waarmee we bouwen**: one line + pills (TanStack Start, Convex, Expo, Clerk, Cloudflare Workers,
