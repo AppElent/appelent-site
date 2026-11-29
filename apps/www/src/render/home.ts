@@ -1,5 +1,6 @@
-import { appStoreUrl, apps } from '../content/apps.ts'
+import { type AppId, appStoreUrl, apps } from '../content/apps.ts'
 import { owner, pending } from '../content/owner.ts'
+import { whatsNewUrl } from '../content/whats-new.ts'
 import { fmt } from '../i18n/index.ts'
 import { accountUrl } from '../routes.ts'
 import { type Html, html, placeholderComment } from './html.ts'
@@ -77,6 +78,7 @@ ${apps.map((app) => {
 ${Object.values(copy.apps[app.id].features).map((feature) => html`<li>${feature}</li>`)}
 </ul>
 ${shotGallery(ctx, app.id, app.name)}
+${appNews(ctx, app.id, app.name)}
 <div class="app-actions">
 ${pending.launchStatus ? placeholderComment('item 2', `App Store status of ${app.name} (${app.appStore}); confirm in content/apps.ts`) : ''}${store}
 <a class="btn btn-outline" href="${app.web}">${t.openWeb}<span class="sr-only">: ${app.name}</span>${arrowIcon}</a>
@@ -84,6 +86,22 @@ ${pending.launchStatus ? placeholderComment('item 2', `App Store status of ${app
 </article>`
 })}
 </div>
+</section>`
+}
+
+/** The latest What's new items, with a link to the portal's full list (APP-1029). */
+function appNews(ctx: PageContext, app: AppId, name: string): Html | '' {
+  const { copy, locale } = ctx
+  const items = ctx.news[app]
+  if (items.length === 0) return ''
+  const t = copy.home.apps
+  const id = `news-${app}`
+  return html`<section class="app-news" aria-labelledby="${id}">
+<h4 id="${id}" class="eyebrow eyebrow-teal-ink">${t.newsTitle}<span class="sr-only">: ${name}</span></h4>
+<ul>
+${items.map((item) => html`<li><strong>${item.title[locale]}</strong> <span>${item.body[locale]}</span></li>`)}
+</ul>
+<a class="text-link" href="${whatsNewUrl(app, locale)}">${t.newsAll}<span class="sr-only">: ${name}</span>${arrowIcon}</a>
 </section>`
 }
 
