@@ -108,11 +108,13 @@ export const en = {
         'Groups and their Members, recipes (also ones you import from a web address), meal plans, grocery and pantry lists, tasks, notes, calendars and events, a baby log, household finances, tastings and photos.',
       notes: {
         group:
-          'What you add to a Group is visible to every Member of that Group. Members see each other’s names, not email addresses. Photos open from a long, unguessable link that needs no sign-in.',
+          'What you add to a Group is visible to every Member of that Group. A recipe you share into a second Group is visible to that Group’s Members too. Members see each other’s names, not email addresses. Photos open from a long, unguessable link that needs no sign-in and does not expire, so anyone you pass it on to can open the photo.',
         health:
           'The baby log holds health data about a child. We process it based on explicit consent, given by entering it; only a parent or guardian should enter it. Delete it to withdraw consent.',
+        finances:
+          'Every figure in the household finances is one a Member typed in. Gather never connects to a bank, broker or other financial account.',
         integrations:
-          'If a Member connects Notion or Todoist, we store an access token for that service so Gather can read and update the connected list. When you import a recipe, our server fetches the page; the website sees our server, not you.',
+          'If a Member connects Notion or Todoist, we store an access token for that service so Gather can read and update the connected list. If a connected Todoist project is shared, Gather also reads the names and email addresses of its people to recognise which of them are Members; those email addresses are not stored or shown. When you import a recipe, our server fetches the page; the website sees our server, not you.',
       },
     },
     foundry: {
@@ -131,7 +133,7 @@ export const en = {
         health:
           'Nutrition and body data can be health data. We process it based on explicit consent, given by logging it; delete it to withdraw consent.',
         shared:
-          'In a shared workout, your display name and results are visible to the host and the other participants.',
+          'In a shared workout, your display name and results are visible to the host and the other participants. Guests give a name with their result.',
       },
     },
     fairway: {
@@ -146,6 +148,8 @@ export const en = {
       stores:
         'Rounds with scores per hole, putts, fairways and greens, your handicap index, home course and clubs, courses you edit, guest players you add and course corrections you send.',
       notes: {
+        guests:
+          'For a guest player you add to a round, we keep the name and handicap index you enter. Sharing a round makes an image on your phone; it goes only where you send it.',
         location:
           'When you mark a shot, its GPS position is saved with that round to work out your club distances. Other distances are calculated on your phone; your location is not stored or sent to us. With GPS while locked, Fairway receives your location in the background only while a round is open on the Play screen.',
       },
@@ -175,7 +179,7 @@ export const en = {
     title: 'Privacy policy',
     lead: 'One privacy policy for every app: what data we keep, why, and how you view or delete it.',
     scope: 'Gather · Foundry · Fairway · Arcade Club · appelent.nl',
-    updated: 'Updated 24 November 2026',
+    updated: 'Updated 28 November 2026',
     tocLabel: 'Contents',
     sections: {
       who: {
@@ -222,10 +226,12 @@ export const en = {
             'Convex: database and file storage, hosted in the EU (Ireland).',
           cloudflare: 'Cloudflare: hosting of the websites and web apps.',
           sentry:
-            'Sentry: crash and error reports (USA). A report holds technical details such as the error, the page, the device and the app version, never your email address, your name or what you enter. Reports from a website can carry your account’s internal ID. Foundry’s phone app records a small sample of sessions with all text and images masked.',
+            'Sentry: crash and error reports (USA). A report holds technical details such as the error, the page, the device and the app version, never your email address, your name or what you enter. Reports from a website can carry your account’s internal ID, and Foundry and Fairway also measure the loading time of a sample of pages (Foundry also in its phone app). Foundry’s phone app records a small sample of sessions with all text and images masked.',
           expo: 'Expo: building the phone apps and delivering their updates.',
           anthropic:
-            'Anthropic: AI help, only when you ask for it. Gather sends the text of a recipe page it cannot read, or a recipe’s ingredients to estimate its nutrition; Foundry sends your meal text or photos to recognise foods. Nothing is sent with your name or email address, and Anthropic does not use it to train models.',
+            'Anthropic: AI help, only when you ask for it. Gather sends the text of a recipe page it cannot read, or a recipe’s ingredients to estimate its nutrition; Foundry sends your meal text or photos to recognise foods, and keeps neither in your account. Nothing is sent with your name or email address, and Anthropic does not use it to train models. To enforce a daily limit on these requests, Gather keeps a count per day, which is deleted with your account.',
+          reports:
+            'Problem reports: when you report a problem from an app, we receive your message and, if you add one, a screenshot. Fairway also receives a name and email address if you fill them in so we can reply. Reports reach us through Sentry, except those from Gather’s web app, which go to GitHub.',
           github:
             'GitHub: problem reports from Gather’s web app become issues in its public code repository. Do not put personal details in a report.',
           googleFonts:
@@ -233,7 +239,7 @@ export const en = {
         },
         outro: {
           others:
-            'Some features contact another service under its own privacy policy: Apple Maps for Fairway’s hole maps, Open Food Facts when you scan or search a food in Foundry, Spotify when Arcade Club’s Music Timeline opens a song search, and Notion or Todoist when a Gather Member connects them. Course layouts come from OpenStreetMap; nothing about you is sent there.',
+            'Some features contact another service under its own privacy policy: Apple Maps for Fairway’s hole maps, Open Food Facts when you scan or search a food in Foundry, Spotify when Arcade Club’s Music Timeline opens a song search, and Notion or Todoist when a Gather Member connects them. The barcode or search text Foundry sends to Open Food Facts is not linked to your account. Course layouts come from OpenStreetMap; nothing about you is sent there.',
           transfers:
             'Transfers outside the European Economic Area rely on appropriate safeguards, such as the EU–US Data Privacy Framework or the European Commission’s Standard Contractual Clauses.',
           noAds:
@@ -245,13 +251,13 @@ export const en = {
         title: 'View and delete',
         body: {
           delete:
-            'In each app, under Account, you choose to delete only that app’s data or your whole AppElent account, which removes your sign-in and your data in every app. Soon you can also do this at account.appelent.nl. Deleting in an app takes effect right away; a request by email is handled within 30 days.',
+            'In each app, under Account, you choose to delete only that app’s data or your whole AppElent account, which removes your sign-in and your data in every app. Soon you can also do this at account.appelent.nl. Deleting in an app takes effect right away. Without the app, email {email} from the address on your account, with the subject “Delete my account” and the app’s name, or “all apps”; we confirm and handle it within 30 days.',
           groups:
             'In Gather, Groups where you are the only Member are deleted with everything in them. What you added to a Group you share stays with that Group, because it belongs to the household.',
           retention:
             'We keep your data for as long as you have an account. Error and problem reports are deleted within 90 days; a report filed on GitHub stays until it is removed, and we remove yours on request.',
           rights:
-            'You have the right to access, correct, delete or export your data, to restrict or object to its processing, and to withdraw consent. Gather and Foundry let you export your data yourself. For any other request, email {email}; we respond within one month.',
+            'You have the right to access, correct, delete or export your data, to restrict or object to its processing, and to withdraw consent. You can download your data yourself at account.appelent.nl, and also in each app. For any other request, email {email}; we respond within one month.',
           complaint:
             'You can also complain to the Dutch Data Protection Authority (Autoriteit Persoonsgegevens) or the data protection authority in your country.',
           security:
