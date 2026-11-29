@@ -587,6 +587,128 @@ a:hover {
   background: var(--teal);
 }
 
+/* Screenshots (APP-1026): a strip that scrolls sideways, bleeding to the
+   card's edges, and a native popover per screenshot to enlarge it. */
+
+.shots {
+  display: flex;
+  gap: 12px;
+  margin: 0 -24px;
+  padding: 4px 24px 12px;
+  list-style: none;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 24px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-strong) transparent;
+}
+
+.shots li {
+  flex: none;
+  scroll-snap-align: start;
+}
+
+.shot {
+  display: block;
+  width: 132px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-button);
+  background: var(--surface);
+  overflow: hidden;
+  cursor: zoom-in;
+  transition:
+    transform 150ms ease,
+    border-color 150ms ease;
+}
+
+.shot:hover {
+  border-color: var(--line-strong);
+  transform: translateY(-2px);
+}
+
+.shot img,
+.lightbox img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@media (min-width: 720px) {
+  .shot {
+    width: 140px;
+  }
+}
+
+.lightbox {
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 12px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--chalk);
+  overflow: visible;
+}
+
+.lightbox:popover-open {
+  display: flex;
+}
+
+.lightbox::backdrop {
+  background: rgba(13, 16, 24, 0.86);
+}
+
+.lightbox figure {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+}
+
+.lightbox picture {
+  display: block;
+  width: min(calc(100vw - 32px), calc((100vh - 176px) * 1320 / 2868), 480px);
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.4);
+}
+
+.lightbox figcaption {
+  max-width: 480px;
+  font-size: 15px;
+  line-height: 22px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.lightbox-close {
+  min-height: 44px;
+  padding: 0 18px;
+  border: 1px solid rgba(244, 246, 251, 0.5);
+  border-radius: 999px;
+  background: rgba(28, 35, 51, 0.72);
+  color: var(--chalk);
+  font: 600 15px / 20px var(--font-text);
+  cursor: pointer;
+}
+
+.lightbox-close:focus-visible {
+  outline-color: var(--teal);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shot {
+    transition: none;
+  }
+
+  .shot:hover {
+    transform: none;
+  }
+}
+
 .app-actions {
   display: flex;
   flex-wrap: wrap;

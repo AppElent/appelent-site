@@ -10,6 +10,7 @@ import { createRequire } from 'node:module'
 import { basename, dirname, extname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { apps } from '../src/content/apps.ts'
+import { shotFiles } from '../src/content/shots.ts'
 import { type Locale, locales } from '../src/i18n/index.ts'
 import { homePage } from '../src/render/home.ts'
 import { type AssetUrls, context } from '../src/render/layout.ts'
@@ -74,6 +75,12 @@ export function build(): void {
       nl: fingerprint(join(root, 'assets/badges/app-store-nl-nl.svg')),
       en: fingerprint(join(root, 'assets/badges/app-store-en-us.svg')),
     },
+    shots: Object.fromEntries(
+      shotFiles(locales).map((file) => [
+        file,
+        fingerprint(join(root, 'assets/shots', file)),
+      ]),
+    ),
   }
 
   const renderers: Record<PageId, typeof homePage> = {

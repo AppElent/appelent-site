@@ -1,10 +1,12 @@
 import { describe, expect, it } from 'vitest'
 import { apps } from '../src/content/apps.ts'
 import { owner, pending } from '../src/content/owner.ts'
+import { shotFiles, shots } from '../src/content/shots.ts'
 import { type Locale, locales, messages } from '../src/i18n/index.ts'
 import { homePage } from '../src/render/home.ts'
 import { type AssetUrls, context } from '../src/render/layout.ts'
 import { notFoundPage, privacyPage, supportPage } from '../src/render/pages.ts'
+import { shotCopy } from '../src/render/shots.ts'
 import { pagePaths, statusUrl } from '../src/routes.ts'
 
 const assets: AssetUrls = {
@@ -18,6 +20,9 @@ const assets: AssetUrls = {
     arcade: '/assets/a.png',
   },
   badges: { nl: '/assets/badge-nl.svg', en: '/assets/badge-en.svg' },
+  shots: Object.fromEntries(
+    shotFiles(locales).map((file) => [file, `/assets/${file}`]),
+  ),
 }
 
 const pages = {
@@ -120,6 +125,57 @@ describe.each(locales)('%s pages', (locale) => {
       apps.filter((a) => a.appStore === 'soon').length,
     )
     expect(out).toContain(copy.home.apps.soon)
+  })
+
+  it('shows at least three screenshots per app, each with alt text and a caption', () => {
+    const out = render('home', locale)
+    for (const app of apps) {
+      const own = shots.filter((shot) => shot.app === app.id)
+      expect(own.length, app.id).toBeGreaterThanOrEqual(3)
+      for (const shot of own) {
+        const text = shotCopy(copy, shot)
+        expect(text?.alt, `${app.id}.${shot.id}`).toBeTruthy()
+        expect(text?.caption, `${app.id}.${shot.id}`).toBeTruthy()
+        expect(out).toContain(`alt="${text?.alt.replace(/'/g, '&#39;')}"`)
+        expect(out).toContain(`<figcaption>${text?.caption}</figcaption>`)
+      }
+    }
+    expect(out).not.toMatch(/<img (?![^>]*\balt=)[^>]*>/)
+  })
+
+  it('opens every thumbnail in its own popover, with a close button', () => {
+    const out = render('home', locale)
+    const targets = [
+      ...out.matchAll(/class="shot" popovertarget="([^"]+)"/g),
+    ].map((m) => m[1])
+    expect(targets).toHaveLength(shots.length)
+    for (const id of targets) {
+      expect(out).toContain(`<div popover id="${id}" class="lightbox"`)
+      expect(out).toContain(
+        `popovertarget="${id}" popovertargetaction="hide">${copy.home.apps.shotClose}</button>`,
+      )
+    }
+  })
+
+  it('serves lazy AVIF and WebP screenshots in this locale, dark ones only where they exist', () => {
+    const out = render('home', locale)
+    const other = locales.find((l) => l !== locale)
+    const imgs = [...out.matchAll(/<picture>[\s\S]*?<\/picture>/g)].map(
+      (m) => m[0],
+    )
+    expect(imgs).toHaveLength(shots.length * 2)
+    for (const picture of imgs) {
+      expect(picture).toContain('type="image/avif"')
+      expect(picture).toContain('type="image/webp"')
+      expect(picture).toMatch(
+        /<img [^>]*width="1320" height="2868" loading="lazy" decoding="async">/,
+      )
+      expect(picture).not.toContain(`-${other}-`)
+    }
+    const darkShots = shots.filter((shot) => shot.dark).length
+    expect(
+      imgs.join('').split('media="(prefers-color-scheme: dark)"').length - 1,
+    ).toBe(darkShots * 2 * 2)
   })
 
   it('keeps the hero icon grid decorative', () => {

@@ -18,6 +18,8 @@ export interface AssetUrls {
   fonts: { text: string; display: string }
   appIcons: Record<(typeof apps)[number]['id'], string>
   badges: Record<Locale, string>
+  /** Screenshot file name in assets/shots/ → its fingerprinted URL. */
+  shots: Record<string, string>
 }
 
 export interface PageContext {

@@ -19,11 +19,20 @@ export interface FaqItem {
   a: string
 }
 
+export interface ShotCopy {
+  /** Shown under the enlarged screenshot. */
+  caption: string
+  /** What the screenshot shows, for screen readers. */
+  alt: string
+}
+
 export interface AppCopy {
   kind: string
   body: string
   /** Home page: what you can do with the app, one short line each. */
   features: Record<string, string>
+  /** Home page: the screenshots in content/shots.ts, keyed by shot id. */
+  shots: Record<string, ShotCopy>
   /** Privacy section 3: what the app keeps. */
   stores: string
   /** Privacy section 3: what is specific to this app. */
@@ -81,6 +90,8 @@ export const en = {
       soonSmall: 'App Store',
       soon: 'Coming soon',
       openWeb: 'Open web app',
+      shotsLabel: 'Screenshots of {app}',
+      shotClose: 'Close',
     },
     account: {
       title: 'One account for every app',
@@ -109,6 +120,28 @@ export const en = {
         groceries: 'Grocery lists per store that you check off together',
         home: 'Tasks, notes and a shared calendar for the whole household',
       },
+      shots: {
+        meals: {
+          caption: 'Meal planner',
+          alt: 'Gather’s meal planner for the week of 23 to 29 November, with shakshuka on Monday, penne carbonara on Tuesday and a button to plan the rest of the week.',
+        },
+        recipes: {
+          caption: 'Recipes',
+          alt: 'Gather’s recipe list for a sample household, with star ratings and tags such as vegetarian, quick and weeknight.',
+        },
+        recipe: {
+          caption: 'Recipe with nutrition',
+          alt: 'A shakshuka recipe in Gather with its rating, tags, nutrition per serving and the start of the ingredient list.',
+        },
+        groceries: {
+          caption: 'Shared grocery list',
+          alt: 'Gather’s shared grocery list with four open items, olive oil, feta, rolled oats and nappies, and two checked off.',
+        },
+        tasks: {
+          caption: 'Household tasks',
+          alt: 'A Gather task list called House with three open tasks: bleed the radiators, book the boiler service and replace the smoke alarm battery.',
+        },
+      },
       stores:
         'Groups and their Members, recipes (also ones you import from a web address), meal plans, grocery and pantry lists, tasks, notes, calendars and events, a baby log, household finances, tastings and photos.',
       notes: {
@@ -136,6 +169,28 @@ export const en = {
         nutrition: 'A food diary with goals and your own foods and recipes',
         progress: 'Your progress per exercise and an overview of your week',
       },
+      shots: {
+        home: {
+          caption: 'Your week at a glance',
+          alt: 'Foundry’s home screen with this week’s activities and time, a button to start an activity and recent rides, runs and strength sessions.',
+        },
+        session: {
+          caption: 'Workout summary',
+          alt: 'The summary of a Foundry strength session: duration, sets and volume, and each exercise with its sets and best set.',
+        },
+        progress: {
+          caption: 'Progress per exercise',
+          alt: 'Foundry’s progress screen for the barbell bench press, with a one-rep max chart and weekly volume bars.',
+        },
+        nutrition: {
+          caption: 'Food diary',
+          alt: 'Foundry’s food diary for today, with calories left, protein, carbs and fat, and breakfast logged item by item.',
+        },
+        week: {
+          caption: 'Nutrition week',
+          alt: 'Foundry’s week overview of nutrition, with energy per day, average macros and a row per day.',
+        },
+      },
       stores:
         'Workouts and sets, routines, WODs, 1RM and personal records, runs and rides, food diary, nutrition goals, body measurements and photos.',
       notes: {
@@ -154,6 +209,20 @@ export const en = {
         stats: 'Statistics and club distances across all your rounds',
         courses: 'Look up courses and send in corrections',
       },
+      shots: {
+        stats: {
+          caption: 'Statistics',
+          alt: 'Fairway’s statistics: a would-be handicap of 1.7 and averages over recent rounds for score, putts, fairways and greens.',
+        },
+        scorecard: {
+          caption: 'Live scorecard',
+          alt: 'Fairway’s scorecard during a round, with par and score for the holes played so far.',
+        },
+        round: {
+          caption: 'Round summary',
+          alt: 'The summary of a finished Fairway round: score 76, points, putts, fairways and greens, and how each hole went.',
+        },
+      },
       stores:
         'Rounds with scores per hole, putts, fairways and greens, your handicap index, home course and clubs, courses you edit, guest players you add and course corrections you send.',
       notes: {
@@ -171,6 +240,28 @@ export const en = {
         cards: 'Card games such as Toepen and Pesten',
         dice: 'Dice games such as Mexen and Liar’s Dice',
         join: 'Join with a QR code; guests need no account',
+      },
+      shots: {
+        play: {
+          caption: 'Pick a game',
+          alt: 'Arcade Club’s game list: Sudoku, Backgammon, Music Timeline, Beat the Clock, Card Club and Dice Club.',
+        },
+        cards: {
+          caption: 'Card Club',
+          alt: 'Arcade Club’s Card Club with the card games Pesten, Mau-Mau, Jokeren and Twenty-One.',
+        },
+        pesten: {
+          caption: 'Pesten against the computer',
+          alt: 'A game of Pesten in Arcade Club against three computer players, with the draw pile, the discard pile and your hand.',
+        },
+        sudoku: {
+          caption: 'Sudoku',
+          alt: 'A Killer Sudoku puzzle in Arcade Club with the number pad, notes and a hint button.',
+        },
+        backgammon: {
+          caption: 'Backgammon',
+          alt: 'A backgammon board in Arcade Club, with white to move and the game options below.',
+        },
       },
       stores:
         'Your display name, the rooms and games you host or join, and your moves and scores.',
