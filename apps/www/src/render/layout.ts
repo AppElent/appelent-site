@@ -1,5 +1,6 @@
 import { apps } from '../content/apps.ts'
 import { owner, pending } from '../content/owner.ts'
+import { type News, noNews } from '../content/whats-new.ts'
 import { type Locale, locales, type Messages, messages } from '../i18n/index.ts'
 import {
   accountUrl,
@@ -26,10 +27,16 @@ export interface PageContext {
   locale: Locale
   copy: Messages
   assets: AssetUrls
+  /** The latest What's new items per app, read by the build. */
+  news: News
 }
 
-export function context(locale: Locale, assets: AssetUrls): PageContext {
-  return { locale, copy: messages[locale], assets }
+export function context(
+  locale: Locale,
+  assets: AssetUrls,
+  news: News = noNews,
+): PageContext {
+  return { locale, copy: messages[locale], assets, news }
 }
 
 interface DocumentOptions {

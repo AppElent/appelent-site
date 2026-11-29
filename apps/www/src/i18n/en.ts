@@ -92,6 +92,8 @@ export const en = {
       openWeb: 'Open web app',
       shotsLabel: 'Screenshots of {app}',
       shotClose: 'Close',
+      newsTitle: 'What’s new',
+      newsAll: 'All that’s new',
     },
     account: {
       title: 'One account for every app',

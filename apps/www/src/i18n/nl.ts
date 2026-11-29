@@ -53,6 +53,8 @@ export const nl = {
       openWeb: 'Open web-app',
       shotsLabel: 'Screenshots van {app}',
       shotClose: 'Sluiten',
+      newsTitle: 'Wat is er nieuw',
+      newsAll: 'Alles wat nieuw is',
     },
     account: {
       title: 'Eén account voor alle apps',
