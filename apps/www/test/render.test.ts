@@ -150,7 +150,9 @@ describe.each(locales)('%s pages', (locale) => {
     ].map((m) => m[1])
     expect(targets).toHaveLength(shots.length)
     for (const id of targets) {
-      expect(out).toContain(`<div popover id="${id}" class="lightbox"`)
+      expect(out).toContain(
+        `<div popover id="${id}" class="lightbox" role="dialog" aria-label="`,
+      )
       expect(out).toContain(
         `popovertarget="${id}" popovertargetaction="hide">${copy.home.apps.shotClose}</button>`,
       )

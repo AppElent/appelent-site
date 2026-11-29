@@ -20,7 +20,7 @@ import { type Html, html } from './html.ts'
 import type { PageContext } from './layout.ts'
 
 const thumbSizes = '140px'
-const largeSizes = `min(calc(100vw - 32px), calc((100vh - 176px) * ${(shotSize.width / shotSize.height).toFixed(3)}))`
+const largeSizes = `min(calc(100vw - 32px), calc((100vh - 176px) * ${(shotSize.width / shotSize.height).toFixed(3)}), 480px)`
 
 /** The catalog's caption and alt text for a screenshot. */
 export function shotCopy(copy: Messages, shot: Shot): ShotCopy | undefined {
@@ -69,7 +69,7 @@ ${list.map((shot) => html`<li><button type="button" class="shot" popovertarget="
 </ul>
 ${list.map((shot) => {
   const caption = shotCopy(ctx.copy, shot)?.caption ?? ''
-  return html`<div popover id="${shotId(shot)}" class="lightbox" aria-label="${caption}">
+  return html`<div popover id="${shotId(shot)}" class="lightbox" role="dialog" aria-label="${caption}">
 <button type="button" class="lightbox-close" popovertarget="${shotId(shot)}" popovertargetaction="hide">${t.shotClose}</button>
 <figure>
 ${picture(ctx, shot, largeSizes)}

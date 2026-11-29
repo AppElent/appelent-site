@@ -594,7 +594,7 @@ a:hover {
   display: flex;
   gap: 12px;
   margin: 0 -24px;
-  padding: 4px 24px 12px;
+  padding: 8px 24px 12px;
   list-style: none;
   overflow-x: auto;
   overscroll-behavior-x: contain;
@@ -670,7 +670,7 @@ a:hover {
 
 .lightbox picture {
   display: block;
-  width: min(calc(100vw - 32px), calc((100vh - 176px) * 1320 / 2868), 480px);
+  width: min(calc(100vw - 32px), calc((100dvh - 176px) * 1320 / 2868), 480px);
   border-radius: var(--radius-card);
   overflow: hidden;
   box-shadow: 0 16px 48px rgba(0, 0, 0, 0.4);
