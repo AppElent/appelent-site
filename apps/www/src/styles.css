@@ -678,20 +678,20 @@ a:hover {
 
 .lightbox figcaption {
   max-width: 480px;
-  font-size: 15px;
-  line-height: 22px;
+  font-size: 16px;
+  line-height: 24px;
   font-weight: 600;
   text-align: center;
 }
 
 .lightbox-close {
   min-height: 44px;
-  padding: 0 18px;
+  padding: 0 16px;
   border: 1px solid rgba(244, 246, 251, 0.5);
-  border-radius: 999px;
+  border-radius: var(--radius-button);
   background: rgba(28, 35, 51, 0.72);
   color: var(--chalk);
-  font: 600 15px / 20px var(--font-text);
+  font: 600 14px / 20px var(--font-text);
   cursor: pointer;
 }
 
