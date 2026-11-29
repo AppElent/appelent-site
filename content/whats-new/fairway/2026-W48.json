@@ -1,10 +1,54 @@
 {
   "week": "2026-W48",
   "stage": "web",
-  "since": "2026-11-23",
+  "since": "2026-11-29",
   "version": "1.1.0",
   "unreleased": true,
   "new": [
+    {
+      "title": {
+        "nl": "Matchplay, skins, zessen en Texas Scramble",
+        "en": "Match play, skins, sixes and Texas Scramble"
+      },
+      "body": {
+        "nl": "Naast Stableford en strokeplay speel je nu matchplay, skins, zessen en Texas Scramble. De stand, de winnaar en de totalen rekenen per spelvorm.",
+        "en": "Besides Stableford and stroke play you now play match play, skins, sixes and Texas Scramble. The standing, the winner and the totals count per format."
+      },
+      "screenshots": []
+    },
+    {
+      "title": {
+        "nl": "Een hele flight op één scherm",
+        "en": "A whole flight on one screen"
+      },
+      "body": {
+        "nl": "Vul de scores van iedereen in je flight in op één scherm, met je eigen afslag, putts, bunker en strafslagen erbij.",
+        "en": "Enter everyone's score in your flight on one screen, with your own tee shot, putts, bunker and penalties."
+      },
+      "screenshots": []
+    },
+    {
+      "title": {
+        "nl": "Slagen per hole",
+        "en": "Strokes per hole"
+      },
+      "body": {
+        "nl": "Zie voor en tijdens een ronde op welke holes elke speler een extra slag krijgt.",
+        "en": "See before and during a round on which holes each player gets a stroke."
+      },
+      "screenshots": []
+    },
+    {
+      "title": {
+        "nl": "Sneller een ronde starten",
+        "en": "Set up a round faster"
+      },
+      "body": {
+        "nl": "Kies lussen, tee en spelvorm met tegels, en elke speler staat op één regel die je aantikt om te wijzigen. Start je op hole 10, dan gaat het na hole 18 verder op hole 1.",
+        "en": "Pick loops, tee and format with tiles, and each player is one row you tap to edit. Start on hole 10 and hole 18 leads to hole 1."
+      },
+      "screenshots": []
+    },
     {
       "title": {
         "nl": "Schud om een probleem te melden",
@@ -25,9 +69,44 @@
           }
         }
       ]
+    },
+    {
+      "title": {
+        "nl": "Naar je AppElent-account",
+        "en": "To your AppElent account"
+      },
+      "body": {
+        "nl": "Vanuit je accountinstellingen ga je met één tik naar je AppElent-account. Het privacybeleid opent de gedeelde pagina op appelent.nl.",
+        "en": "From your account settings one tap takes you to your AppElent account. The privacy policy opens the shared page on appelent.nl."
+      },
+      "screenshots": []
     }
   ],
   "fixed": [
+    {
+      "nl": "Totalen en winnaars kloppen met wat elke spelvorm telt.",
+      "en": "Totals and winners match what each format counts."
+    },
+    {
+      "nl": "Een ronde starten schrijft je handicap niet meer naar je profiel.",
+      "en": "Starting a round no longer writes your handicap to your profile."
+    },
+    {
+      "nl": "Greens in regulation en putts per 18 holes rekenen opgeraapte holes goed.",
+      "en": "Greens in regulation and putts per 18 holes handle picked-up holes correctly."
+    },
+    {
+      "nl": "Een score die op een ander toestel is aangepast, blijft staan.",
+      "en": "A score changed on another device stays as it is."
+    },
+    {
+      "nl": "VoiceOver noemt een wijziging in de stand één keer.",
+      "en": "VoiceOver announces a change in the standing once."
+    },
+    {
+      "nl": "Opent een pagina in je profiel niet, dan zegt de app dat.",
+      "en": "When a page in your profile cannot open, the app says so."
+    },
     {
       "nl": "\"Nog geen rondes\" staat onder de titel in plaats van onder de klok.",
       "en": "\"No rounds yet\" shows below the title instead of under the clock."
