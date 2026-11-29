@@ -1,6 +1,6 @@
-import { apps } from '../content/apps.ts'
+import { type AppId, apps } from '../content/apps.ts'
 import { owner, pending } from '../content/owner.ts'
-import type { PolicySection } from '../i18n/en.ts'
+import type { FaqItem, PolicySection } from '../i18n/en.ts'
 import { fmt } from '../i18n/index.ts'
 import { pagePaths, statusUrl } from '../routes.ts'
 import { type Html, html, placeholderComment } from './html.ts'
@@ -69,6 +69,8 @@ ${paragraphs(s.outro)}
 export function supportPage(ctx: PageContext): string {
   const { copy } = ctx
   const t = copy.support
+  // Widened so every app can be looked up; only some have their own questions.
+  const appFaq: Partial<Record<AppId, Record<string, FaqItem>>> = t.appFaq
   const main = html`<div class="narrow">
 <div class="page-head">
 <h1 class="display-2">${t.title}</h1>
@@ -89,6 +91,19 @@ ${Object.values(t.faq).map(
 </div>`,
 )}
 </section>
+${apps.map((app) => {
+  const items = appFaq[app.id]
+  if (!items) return ''
+  return html`<section id="faq-${app.id}" class="faq" aria-labelledby="faq-${app.id}-title">
+<h2 id="faq-${app.id}-title" class="section-title">${fmt(t.appFaqTitle, { app: app.name })}</h2>
+${Object.values(items).map(
+  (item) => html`<div class="faq-item">
+<h3 class="faq-q">${item.q}</h3>
+<p class="muted">${item.a}</p>
+</div>`,
+)}
+</section>`
+})}
 </div>`
 
   return document(ctx, {

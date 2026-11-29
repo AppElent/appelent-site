@@ -84,12 +84,16 @@ export const nl = {
       notes: {
         group:
           'Wat je aan een groep toevoegt, is zichtbaar voor alle leden van die groep. Een recept dat je met een tweede groep deelt, is ook zichtbaar voor de leden van die groep. Leden zien elkaars naam, niet elkaars e-mailadres. Foto’s openen via een lange, onraadbare link waarvoor je niet hoeft in te loggen en die niet verloopt, dus iedereen aan wie je de link doorgeeft, kan de foto openen.',
+        members:
+          'Elke groep heeft een uitnodigingscode die elk lid kan zien; wie de code heeft, kan lid worden, dus deel hem alleen met mensen die je erbij wilt. Wie een groep aanmaakt, is er beheerder van. Beheerders kunnen de groep hernoemen en aanpassen, de rol van leden wijzigen en de groep verwijderen.',
         health:
           'Het babylogboek bevat gezondheidsgegevens over een kind. We verwerken die op basis van uitdrukkelijke toestemming, die je geeft door ze in te voeren; alleen een ouder of voogd hoort ze in te voeren. Verwijder ze om je toestemming in te trekken.',
         finances:
           'Elk bedrag in de huishoudfinanciën heeft een lid zelf ingevuld. Gather koppelt nooit met een bank, broker of andere financiële rekening.',
         integrations:
           'Koppelt een lid Notion of Todoist, dan bewaren we een toegangstoken voor die dienst, zodat Gather de gekoppelde lijst kan lezen en bijwerken. Is een gekoppeld Todoist-project gedeeld, dan leest Gather ook de namen en e-mailadressen van de mensen erin, om te herkennen wie van hen lid is; die e-mailadressen worden niet bewaard of getoond. Importeer je een recept, dan haalt onze server de pagina op; de website ziet onze server, niet jou.',
+        devices:
+          'Log je op een Apple TV in bij Gather, dan bewaren we de naam van de tv, wanneer hij inlogde en wanneer hij voor het laatst werd gebruikt, zodat je hem vanaf je telefoon kunt uitloggen. Een gekoppelde Apple Watch toont één groep; daarvoor bewaren we welke groep en boodschappenlijst hij toont en wanneer hij voor het laatst werd gebruikt. Elke tv en watch krijgt een eigen sleutel, waarvan we alleen een vingerafdruk bewaren. Een tv of watch uitloggen, of je account verwijderen, beëindigt die sleutel; de sleutel van een watch eindigt ook als je op de telefoon uitlogt of de groep verlaat.',
       },
     },
     foundry: {
@@ -201,7 +205,7 @@ export const nl = {
             'Convex: database en bestandsopslag, gehost in de EU (Ierland).',
           cloudflare: 'Cloudflare: hosting van de websites en web-apps.',
           sentry:
-            'Sentry: crash- en foutrapporten (VS). Een rapport bevat technische gegevens zoals de fout, de pagina, het apparaat en de appversie, nooit je e-mailadres, je naam of wat je invoert. Rapporten van een website kunnen de interne ID van je account bevatten, en Foundry en Fairway meten ook de laadtijd van een steekproef van pagina’s (Foundry ook in de telefoon-app). De telefoon-app van Foundry neemt een kleine steekproef van sessies op, met alle tekst en afbeeldingen afgeschermd.',
+            'Sentry: crash- en foutrapporten (VS). Een rapport bevat technische gegevens zoals de fout, de pagina, het apparaat en de appversie, nooit je e-mailadres, je naam of wat je invoert. Een rapport van een telefoon-app bevat ook apparaatgegevens, zoals het model, de systeemversie en de taal, en een ID die Sentry voor die installatie van de app aanmaakt. Rapporten van een website, en van de telefoon-app van Foundry, kunnen de interne ID van je account bevatten, en Foundry en Fairway meten ook de laadtijd van een steekproef van pagina’s (Foundry ook in de telefoon-app). De telefoon-app van Foundry neemt een kleine steekproef van sessies op, met alle tekst en afbeeldingen afgeschermd.',
           expo: 'Expo: het bouwen van de telefoon-apps, het leveren van hun updates en, voor Gather, het doorgeven van pushmeldingen aan Apple. Een melding van Gather bevat de titel van de taak of afspraak, de naam van de Groep, het soort melding en, bij een taak die iemand je gaf, de naam van die persoon en de deadline. Hij staat op je vergrendelscherm, tenzij je dat in de instellingen van je telefoon uitzet.',
           apple:
             'Apple: de Apple Push Notification service bezorgt de pushmeldingen van Gather op je iPhone. Gather bewaart een pushtoken voor elke telefoon waarop je meldingen toestaat, met de taal van die telefoon, en verwijdert het als je uitlogt of je account verwijdert.',
@@ -210,7 +214,7 @@ export const nl = {
           reports:
             'Probleemmeldingen: meld je vanuit een app een probleem, dan ontvangen we je bericht en, als je die toevoegt, een schermafbeelding. Fairway ontvangt ook een naam en e-mailadres als je die invult, zodat we kunnen antwoorden. Meldingen komen bij ons binnen via Sentry, behalve die uit de web-app van Gather, die naar GitHub gaan.',
           github:
-            'GitHub: probleemmeldingen uit de web-app van Gather worden issues in de openbare coderepository. Zet geen persoonlijke gegevens in een melding.',
+            'GitHub: probleemmeldingen uit de web-app van Gather worden issues in de openbare coderepository, dus het bericht en het paginaadres zijn daar openbaar te zien. Zet geen persoonlijke gegevens in een melding.',
           googleFonts:
             'Google Fonts: de web-app van Gather laadt zijn lettertypen bij Google, dat je IP-adres ontvangt als een pagina laadt.',
         },
@@ -234,7 +238,7 @@ export const nl = {
           retention:
             'We bewaren je gegevens zolang je een account hebt. Fout- en probleemmeldingen worden binnen 90 dagen verwijderd; een melding op GitHub blijft staan tot hij wordt verwijderd, en op verzoek verwijderen we de jouwe.',
           rights:
-            'Je hebt het recht je gegevens in te zien, te corrigeren, te verwijderen of te exporteren, de verwerking te beperken of er bezwaar tegen te maken, en je toestemming in te trekken. Je downloadt je gegevens zelf op account.appelent.nl, en ook in elke app. Voor elk ander verzoek mail je {email}; we reageren binnen een maand.',
+            'Je hebt het recht je gegevens in te zien, te corrigeren, te verwijderen of te exporteren, de verwerking te beperken of er bezwaar tegen te maken, en je toestemming in te trekken. Je downloadt je gegevens zelf op account.appelent.nl, en ook in elke app, als JSON-bestand. In het bestand van Gather staan andere leden alleen met hun naam en zijn foto’s opgenomen als links. Voor elk ander verzoek mail je {email}; we reageren binnen een maand.',
           complaint:
             'Je kunt ook een klacht indienen bij de Autoriteit Persoonsgegevens of bij de toezichthouder in je eigen land.',
           security:
@@ -273,6 +277,23 @@ export const nl = {
       android: {
         q: 'Zijn de apps er ook voor Android?',
         a: 'Nog niet. De apps zijn er voor iPhone en in de browser.',
+      },
+    },
+    appFaqTitle: 'Vragen over {app}',
+    appFaq: {
+      foundry: {
+        oneRm: {
+          q: 'Hoe schat Foundry mijn 1RM?',
+          a: 'Uit je gelogde sets, met de formule van Epley: gewicht × (1 + herhalingen ÷ 30). Een single telt zoals hij is, en opwarmsets tellen niet mee.',
+        },
+        oneRmPlanning: {
+          q: 'Welke 1RM gebruikt Foundry om sets als percentage te plannen?',
+          a: 'Een gelogde single of een geteste 1RM die je zelf invult, de nieuwste van de twee. De schatting uit je andere sets wordt niet gebruikt om te plannen.',
+        },
+        food: {
+          q: 'Waar komt de voedingsdata vandaan?',
+          a: 'Uit de NEVO-tabel, Open Food Facts en producten die je zelf toevoegt. AI-hulp stelt invoer voor die je controleert voordat je opslaat.',
+        },
       },
     },
   },

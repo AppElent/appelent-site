@@ -14,6 +14,11 @@ export interface PolicySection {
   outro?: Record<string, string>
 }
 
+export interface FaqItem {
+  q: string
+  a: string
+}
+
 export interface AppCopy {
   kind: string
   body: string
@@ -109,12 +114,16 @@ export const en = {
       notes: {
         group:
           'What you add to a Group is visible to every Member of that Group. A recipe you share into a second Group is visible to that Group’s Members too. Members see each other’s names, not email addresses. Photos open from a long, unguessable link that needs no sign-in and does not expire, so anyone you pass it on to can open the photo.',
+        members:
+          'Every Group has an invite code that any Member can see; anyone who has it can join, so share it only with people you want in. Whoever creates a Group is its admin. Admins can rename and edit the Group, change Members’ roles and delete the Group.',
         health:
           'The baby log holds health data about a child. We process it based on explicit consent, given by entering it; only a parent or guardian should enter it. Delete it to withdraw consent.',
         finances:
           'Every figure in the household finances is one a Member typed in. Gather never connects to a bank, broker or other financial account.',
         integrations:
           'If a Member connects Notion or Todoist, we store an access token for that service so Gather can read and update the connected list. If a connected Todoist project is shared, Gather also reads the names and email addresses of its people to recognise which of them are Members; those email addresses are not stored or shown. When you import a recipe, our server fetches the page; the website sees our server, not you.',
+        devices:
+          'When you sign in to Gather on an Apple TV, we keep the TV’s name, when it signed in and when it was last used, so you can sign it out from your phone. A paired Apple Watch shows one Group; for it we keep which Group and grocery list it shows and when it was last used. Each TV and watch gets its own key, of which we keep only a fingerprint. Signing a TV or watch out, or deleting your account, ends its key; a watch’s key also ends when you sign out on the phone or leave the Group.',
       },
     },
     foundry: {
@@ -226,7 +235,7 @@ export const en = {
             'Convex: database and file storage, hosted in the EU (Ireland).',
           cloudflare: 'Cloudflare: hosting of the websites and web apps.',
           sentry:
-            'Sentry: crash and error reports (USA). A report holds technical details such as the error, the page, the device and the app version, never your email address, your name or what you enter. Reports from a website can carry your account’s internal ID, and Foundry and Fairway also measure the loading time of a sample of pages (Foundry also in its phone app). Foundry’s phone app records a small sample of sessions with all text and images masked.',
+            'Sentry: crash and error reports (USA). A report holds technical details such as the error, the page, the device and the app version, never your email address, your name or what you enter. A report from a phone app also holds device details, such as the model, system version and language, and an identifier Sentry creates for that installation of the app. Reports from a website, and from Foundry’s phone app, can carry your account’s internal ID, and Foundry and Fairway also measure the loading time of a sample of pages (Foundry also in its phone app). Foundry’s phone app records a small sample of sessions with all text and images masked.',
           expo: 'Expo: building the phone apps, delivering their updates, and, for Gather, passing push notifications on to Apple. A Gather notification contains the title of the task or event, the name of its Group, what kind of notification it is and, for a task someone gave you, that person’s name and the due date. It is shown on your lock screen unless you turn that off in your phone’s settings.',
           apple:
             'Apple: the Apple Push Notification service delivers Gather’s push notifications to your iPhone. Gather stores a push token for each phone where you allow notifications, with the phone’s language, and deletes it when you sign out or delete your account.',
@@ -235,7 +244,7 @@ export const en = {
           reports:
             'Problem reports: when you report a problem from an app, we receive your message and, if you add one, a screenshot. Fairway also receives a name and email address if you fill them in so we can reply. Reports reach us through Sentry, except those from Gather’s web app, which go to GitHub.',
           github:
-            'GitHub: problem reports from Gather’s web app become issues in its public code repository. Do not put personal details in a report.',
+            'GitHub: problem reports from Gather’s web app become issues in its public code repository, so the message and the page address are publicly visible there. Do not put personal details in a report.',
           googleFonts:
             'Google Fonts: Gather’s web app loads its fonts from Google, which receives your IP address when a page loads.',
         },
@@ -259,7 +268,7 @@ export const en = {
           retention:
             'We keep your data for as long as you have an account. Error and problem reports are deleted within 90 days; a report filed on GitHub stays until it is removed, and we remove yours on request.',
           rights:
-            'You have the right to access, correct, delete or export your data, to restrict or object to its processing, and to withdraw consent. You can download your data yourself at account.appelent.nl, and also in each app. For any other request, email {email}; we respond within one month.',
+            'You have the right to access, correct, delete or export your data, to restrict or object to its processing, and to withdraw consent. You can download your data yourself at account.appelent.nl, and also in each app, as a JSON file. In Gather’s file, other Members appear by name only and photos are included as links. For any other request, email {email}; we respond within one month.',
           complaint:
             'You can also complain to the Dutch Data Protection Authority (Autoriteit Persoonsgegevens) or the data protection authority in your country.',
           security:
@@ -300,6 +309,23 @@ export const en = {
         a: 'Not yet. The apps are on iPhone and in the browser.',
       },
     },
+    appFaqTitle: 'Questions about {app}',
+    appFaq: {
+      foundry: {
+        oneRm: {
+          q: 'How does Foundry estimate my 1RM?',
+          a: 'From your logged sets, with the Epley formula: weight × (1 + reps ÷ 30). A single counts as it is, and warm-up sets are left out.',
+        },
+        oneRmPlanning: {
+          q: 'Which 1RM does Foundry use to plan sets as a percentage?',
+          a: 'A logged single or a tested 1RM you enter, whichever is newer. The estimate from your other sets is not used for planning.',
+        },
+        food: {
+          q: 'Where does the food data come from?',
+          a: 'From the Dutch NEVO food table, Open Food Facts and foods you add yourself. AI help suggests entries you review before saving.',
+        },
+      },
+    } satisfies Partial<Record<AppId, Record<string, FaqItem>>>,
   },
   notFound: {
     eyebrow: '404',

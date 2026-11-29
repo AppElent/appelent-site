@@ -141,10 +141,13 @@ describe.each(locales)('%s pages', (locale) => {
     expect(out).toContain(owner.email)
   })
 
-  it('gives the support page a mail button and three questions', () => {
+  it('gives the support page a mail button, three questions and Foundry’s own', () => {
     const out = render('support', locale)
     expect(out).toContain(`href="mailto:${owner.email}"`)
-    expect(out.split('class="faq-item"').length - 1).toBe(3)
+    expect(out.split('class="faq-item"').length - 1).toBe(6)
+    expect(out).toContain('<section id="faq-foundry" class="faq"')
+    expect(out).toContain(copy.support.appFaq.foundry.oneRm.q)
+    expect(out).not.toContain('{app}')
     expect(out).toContain(
       `<a href="${statusUrl}">${copy.support.statusLink}</a>`,
     )
