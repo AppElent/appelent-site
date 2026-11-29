@@ -179,7 +179,7 @@ export const en = {
     title: 'Privacy policy',
     lead: 'One privacy policy for every app: what data we keep, why, and how you view or delete it.',
     scope: 'Gather · Foundry · Fairway · Arcade Club · appelent.nl',
-    updated: 'Updated 28 November 2026',
+    updated: 'Updated 29 November 2026',
     tocLabel: 'Contents',
     sections: {
       who: {
@@ -227,7 +227,9 @@ export const en = {
           cloudflare: 'Cloudflare: hosting of the websites and web apps.',
           sentry:
             'Sentry: crash and error reports (USA). A report holds technical details such as the error, the page, the device and the app version, never your email address, your name or what you enter. Reports from a website can carry your account’s internal ID, and Foundry and Fairway also measure the loading time of a sample of pages (Foundry also in its phone app). Foundry’s phone app records a small sample of sessions with all text and images masked.',
-          expo: 'Expo: building the phone apps and delivering their updates.',
+          expo: 'Expo: building the phone apps, delivering their updates, and, for Gather, passing push notifications on to Apple. A Gather notification contains the title of the task or event, the name of its Group, what kind of notification it is and, for a task someone gave you, that person’s name and the due date. It is shown on your lock screen unless you turn that off in your phone’s settings.',
+          apple:
+            'Apple: the Apple Push Notification service delivers Gather’s push notifications to your iPhone. Gather stores a push token for each phone where you allow notifications, with the phone’s language, and deletes it when you sign out or delete your account.',
           anthropic:
             'Anthropic: AI help, only when you ask for it. Gather sends the text of a recipe page it cannot read, or a recipe’s ingredients to estimate its nutrition; Foundry sends your meal text or photos to recognise foods, and keeps neither in your account. Nothing is sent with your name or email address, and Anthropic does not use it to train models. To enforce a daily limit on these requests, Gather keeps a count per day, which is deleted with your account.',
           reports:

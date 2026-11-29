@@ -154,7 +154,7 @@ export const nl = {
     title: 'Privacybeleid',
     lead: 'Eén privacybeleid voor alle apps: welke gegevens we bewaren, waarom, en hoe je ze inziet of verwijdert.',
     scope: 'Gather · Foundry · Fairway · Arcade Club · appelent.nl',
-    updated: 'Bijgewerkt op 28 november 2026',
+    updated: 'Bijgewerkt op 29 november 2026',
     tocLabel: 'Inhoud',
     sections: {
       who: {
@@ -202,7 +202,9 @@ export const nl = {
           cloudflare: 'Cloudflare: hosting van de websites en web-apps.',
           sentry:
             'Sentry: crash- en foutrapporten (VS). Een rapport bevat technische gegevens zoals de fout, de pagina, het apparaat en de appversie, nooit je e-mailadres, je naam of wat je invoert. Rapporten van een website kunnen de interne ID van je account bevatten, en Foundry en Fairway meten ook de laadtijd van een steekproef van pagina’s (Foundry ook in de telefoon-app). De telefoon-app van Foundry neemt een kleine steekproef van sessies op, met alle tekst en afbeeldingen afgeschermd.',
-          expo: 'Expo: het bouwen van de telefoon-apps en het leveren van hun updates.',
+          expo: 'Expo: het bouwen van de telefoon-apps, het leveren van hun updates en, voor Gather, het doorgeven van pushmeldingen aan Apple. Een melding van Gather bevat de titel van de taak of afspraak, de naam van de Groep, het soort melding en, bij een taak die iemand je gaf, de naam van die persoon en de deadline. Hij staat op je vergrendelscherm, tenzij je dat in de instellingen van je telefoon uitzet.',
+          apple:
+            'Apple: de Apple Push Notification service bezorgt de pushmeldingen van Gather op je iPhone. Gather bewaart een pushtoken voor elke telefoon waarop je meldingen toestaat, met de taal van die telefoon, en verwijdert het als je uitlogt of je account verwijdert.',
           anthropic:
             'Anthropic: hulp met AI, alleen als je erom vraagt. Gather stuurt de tekst van een receptpagina die het niet kan lezen, of de ingrediënten van een recept om de voedingswaarde te schatten; Foundry stuurt je maaltijdtekst of foto’s om voedingsmiddelen te herkennen en bewaart die niet in je account. Er gaat nooit je naam of e-mailadres mee, en Anthropic gebruikt het niet om modellen te trainen. Om een daglimiet op deze verzoeken te bewaken, houdt Gather een telling per dag bij, die met je account verdwijnt.',
           reports:
