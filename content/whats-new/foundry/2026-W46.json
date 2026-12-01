@@ -1,9 +1,9 @@
 {
   "week": "2026-W46",
-  "stage": "web",
-  "since": null,
-  "version": "1.1.0",
-  "unreleased": true,
+  "stage": "store",
+  "since": "2026-11-25",
+  "version": "1.0.0",
+  "unreleased": false,
   "new": [
     {
       "title": {

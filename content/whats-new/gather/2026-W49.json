@@ -1,0 +1,55 @@
+{
+  "week": "2026-W49",
+  "stage": "web",
+  "since": "2026-11-30",
+  "version": "1.1.0",
+  "unreleased": true,
+  "new": [
+    {
+      "title": {
+        "nl": "Verborgen suggesties terugzetten",
+        "en": "Bring back hidden suggestions"
+      },
+      "body": {
+        "nl": "Een suggestie die je verborg zet je terug via het menu van de lijst, onder Verborgen suggesties. Gather stelt ook geen naam meer voor die al op de lijst van een andere winkel staat.",
+        "en": "Bring back a suggestion you hid from the list's menu, under Hidden suggestions. Gather also stops suggesting a name that is already open on another store's list."
+      },
+      "screenshots": [
+        {
+          "file": "2026-w49-hidden-suggestions.webp",
+          "width": 598,
+          "height": 1298,
+          "alt": {
+            "nl": "Het menu van een boodschappenlijst met Verborgen suggesties",
+            "en": "A grocery list's menu with Hidden suggestions"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "nl": "Een receptfoto via je assistent",
+        "en": "A recipe photo through your assistant"
+      },
+      "body": {
+        "nl": "Een verbonden AI-assistent kan nu een foto aan een recept toevoegen of vervangen, als je dat vraagt.",
+        "en": "A connected AI assistant can now add or replace a photo on a recipe when you ask it to."
+      },
+      "screenshots": []
+    }
+  ],
+  "fixed": [
+    {
+      "nl": "Energie telt een uur dat twee bronnen allebei meten maar één keer.",
+      "en": "Energy counts an hour that two sources both measure only once."
+    },
+    {
+      "nl": "Voordat de telefoon je gegevens verwijdert, controleert hij of je recent bent ingelogd.",
+      "en": "Before the phone deletes your data, it checks that you signed in recently."
+    },
+    {
+      "nl": "Twee snelle tikken op een agendaweergave laten niet meer even een eerdere weergave zien.",
+      "en": "Two quick taps on a calendar view no longer flash an earlier view."
+    }
+  ]
+}

@@ -71,10 +71,20 @@
         "en": "Shared costs"
       },
       "body": {
-        "nl": "Houd samen kosten bij in een potje en zie live wie nog iets moet betalen. Afrekenen gaat met zo min mogelijk overboekingen, met een betaallink erbij.",
-        "en": "Track costs together in a pot and see live who still owes what. Settling up takes as few transfers as possible, with a payment link alongside."
+        "nl": "Houd samen kosten bij in een potje, zie live wie nog iets moet betalen en reken af met zo min mogelijk overboekingen, met een betaallink erbij. Voeg een foto van de bon toe en AI leest bedrag, datum en winkel; terugkerende kosten komen elke maand vanzelf in een potje.",
+        "en": "Track costs together in a pot, see live who still owes what, and settle up with as few transfers as possible, with a payment link alongside. Add a photo of a receipt and AI reads the amount, date and shop; recurring costs post into a pot every month."
       },
-      "screenshots": []
+      "screenshots": [
+        {
+          "file": "2026-w48-receipt-photo.webp",
+          "width": 402,
+          "height": 772,
+          "alt": {
+            "nl": "Een nieuwe uitgave met een foto van de bon en de knop Bon lezen",
+            "en": "A new expense with a photo of the receipt and the Read receipt button"
+          }
+        }
+      ]
     },
     {
       "title": {
@@ -181,6 +191,46 @@
     {
       "nl": "Merken en kleine typfouten komen bij het goede gangpad terecht.",
       "en": "Brands and small typos land in the right aisle."
+    },
+    {
+      "nl": "Een opgeslagen verdeling wordt een gesloten pot, die je altijd kunt heropenen.",
+      "en": "A saved split becomes a closed pot, which you can always reopen."
+    },
+    {
+      "nl": "Afspraken kunnen je herinneren, en je krijgt een melding als iemand je aan een afspraak toevoegt.",
+      "en": "Events can remind you, and you get a notice when someone adds you to one."
+    },
+    {
+      "nl": "De agenda toont geplande maaltijden en taken die aflopen naast je afspraken.",
+      "en": "The calendar shows planned meals and due tasks beside your events."
+    },
+    {
+      "nl": "De agenda heeft een eigen instellingenpagina en een nieuwe balk bovenaan.",
+      "en": "The calendar has its own settings page and a new bar at the top."
+    },
+    {
+      "nl": "Gather leest je HomeWizard rechtstreeks op je telefoon, als je thuis bent.",
+      "en": "Gather reads your HomeWizard straight from your phone when you are at home."
+    },
+    {
+      "nl": "Energie telt de uren van een omgezette omvormer niet dubbel mee.",
+      "en": "Energy no longer counts the hours of a re-pointed inverter twice."
+    },
+    {
+      "nl": "Notities kunnen foto's bevatten, en een foto in Drops komt in Notities terecht.",
+      "en": "Notes can hold photos, and a photo dropped into Drops ends up in Notes."
+    },
+    {
+      "nl": "Stuur regels uit een notitie naar je boodschappenlijst of een takenlijst.",
+      "en": "Send lines from a note to your grocery list or a task list."
+    },
+    {
+      "nl": "Boodschappen werkt ook offline, en je kunt items inspreken.",
+      "en": "Groceries works offline too, and you can add items by dictation."
+    },
+    {
+      "nl": "Een grote gedeelde groep verlaten lukt ook met veel gegevens.",
+      "en": "Leaving a large shared group works even with a lot of data."
     }
   ]
 }

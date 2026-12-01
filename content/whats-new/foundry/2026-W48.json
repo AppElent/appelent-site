@@ -147,6 +147,14 @@
     {
       "nl": "Foutmeldingen bij inloggen en aanmelden zijn altijd Nederlands op een Nederlandse pagina.",
       "en": "Sign-in and sign-up errors are always in Dutch on a Dutch page."
+    },
+    {
+      "nl": "Registreer je je op het web en wacht er een beveiligingscontrole, dan kun je die opnieuw starten in plaats van vast te lopen.",
+      "en": "When a security check waits during sign-up on the web, you can start it again instead of getting stuck."
+    },
+    {
+      "nl": "Logt een assistent eten of een 1RM voor je, dan vraagt hij eerst om de waarden te bevestigen.",
+      "en": "When an assistant logs food or a one-rep max for you, it asks you to confirm the values first."
     }
   ]
 }

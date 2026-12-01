@@ -110,6 +110,10 @@
     {
       "nl": "\"Nog geen rondes\" staat onder de titel in plaats van onder de klok.",
       "en": "\"No rounds yet\" shows below the title instead of under the clock."
+    },
+    {
+      "nl": "Lange flightnamen houden hele woorden, en de slagpunten blijven vrij van het scorevak.",
+      "en": "Long flight names keep whole words, and stroke dots stay clear of the score box."
     }
   ]
 }

@@ -1,0 +1,26 @@
+{
+  "week": "2026-W49",
+  "stage": "web",
+  "since": "2026-11-30",
+  "version": "1.1.0",
+  "unreleased": true,
+  "new": [
+    {
+      "title": {
+        "nl": "Je ronden in een AI-assistent",
+        "en": "Your rounds in an AI assistant"
+      },
+      "body": {
+        "nl": "Verbind een AI-assistent om je banen, ronden en statistieken te bekijken. Met jouw toestemming kan hij ook een eerdere ronde toevoegen of de scores en notities van een ronde aanpassen.",
+        "en": "Connect an AI assistant to look at your courses, rounds and stats. With your permission it can also add a past round or change its scores and notes."
+      },
+      "screenshots": []
+    }
+  ],
+  "fixed": [
+    {
+      "nl": "Voordat je gegevens worden verwijderd, controleert de app of je recent bent ingelogd.",
+      "en": "Before your data is deleted, the app checks that you signed in recently."
+    }
+  ]
+}
