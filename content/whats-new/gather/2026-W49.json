@@ -1,7 +1,7 @@
 {
   "week": "2026-W49",
   "stage": "web",
-  "since": "2026-11-30",
+  "since": "2026-12-01",
   "version": "1.1.0",
   "unreleased": true,
   "new": [
@@ -36,6 +36,17 @@
         "en": "A connected AI assistant can now add or replace a photo on a recipe when you ask it to."
       },
       "screenshots": []
+    },
+    {
+      "title": {
+        "nl": "Zie wat uit Misschien nodig komt",
+        "en": "See what came from Maybe needed"
+      },
+      "body": {
+        "nl": "Een product dat je toevoegt vanuit de strook Misschien nodig krijgt op je telefoon de regel Uit Misschien nodig, met de naam van wie het toevoegde als dat iemand anders was.",
+        "en": "An item you add from the Maybe needed strip gets the line From Maybe needed on your phone, with the name of whoever added it when that was someone else."
+      },
+      "screenshots": []
     }
   ],
   "fixed": [
@@ -50,6 +61,14 @@
     {
       "nl": "Twee snelle tikken op een agendaweergave laten niet meer even een eerdere weergave zien.",
       "en": "Two quick taps on a calendar view no longer flash an earlier view."
+    },
+    {
+      "nl": "De Gather-app op je Apple Watch heeft nu zijn eigen icoon.",
+      "en": "The Gather app on your Apple Watch now has its own icon."
+    },
+    {
+      "nl": "Receptfoto’s zijn alleen nog te zien voor leden van je groep, via een adres dat binnen een dag verloopt. Ze zitten daarom niet meer in je gegevensexport.",
+      "en": "Recipe photos can only be seen by members of your group, through an address that expires within a day. That is why they are no longer in your data export."
     }
   ]
 }
