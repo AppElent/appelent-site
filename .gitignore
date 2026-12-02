@@ -9,3 +9,6 @@ dist
 .DS_Store
 *.local
 .claude/settings.local.json
+
+# Agent screenshots; pnpm worktrees moves them to ~/Developer/.screenshots
+.screenshots/
