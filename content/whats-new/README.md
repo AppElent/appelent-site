@@ -45,7 +45,9 @@ reached: `web` (production web app), `app` (production app update) or `store`.
 ## Writing rules
 
 - Only what a user notices. Developer-only rows (CI, review rules, contracts,
-  `/version`) go in `sources.json` but not on the page.
+  `/version`) go in `sources.json` but not on the page. A week with only
+  developer-only rows gets a `sources.json` key and no week file; `sync` skips
+  it and `pending` stops listing its rows.
 - 3 to 6 `new` items with one or two plain sentences; the rest as one-line
   `fixed` bullets. Dutch first, plain words, no jargon.
 - One or two screenshots per `new` item, phone shots first. Check every
