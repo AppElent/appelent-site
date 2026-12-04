@@ -45,15 +45,18 @@ describe.each(appIds)('content/whats-new/%s', (app) => {
     ).toEqual([])
   })
 
+  // A week with only developer-only rows has a sources key and no week file.
   it('records the sources of every week', () => {
     const sources = JSON.parse(
       readFileSync(join(dir, 'sources.json'), 'utf8'),
     ) as Record<string, string[]>
-    expect(Object.keys(sources).sort()).toEqual(
-      weekFiles(app)
-        .map((f) => f.replace('.json', ''))
-        .sort(),
-    )
+    const keys = Object.keys(sources)
+    for (const file of weekFiles(app)) {
+      expect(keys, `${app}/${file}`).toContain(file.replace('.json', ''))
+    }
+    for (const key of keys) {
+      expect(key).toMatch(/^\d{4}-W\d{2}$/)
+    }
   })
 })
 
