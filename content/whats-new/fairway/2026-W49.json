@@ -1,7 +1,7 @@
 {
   "week": "2026-W49",
   "stage": "web",
-  "since": "2026-11-30",
+  "since": "2026-12-02",
   "version": "1.1.0",
   "unreleased": true,
   "new": [
@@ -13,6 +13,17 @@
       "body": {
         "nl": "Verbind een AI-assistent om je banen, ronden en statistieken te bekijken. Met jouw toestemming kan hij ook een eerdere ronde toevoegen of de scores en notities van een ronde aanpassen.",
         "en": "Connect an AI assistant to look at your courses, rounds and stats. With your permission it can also add a past round or change its scores and notes."
+      },
+      "screenshots": []
+    },
+    {
+      "title": {
+        "nl": "Je hole op je Apple Watch",
+        "en": "Your hole on your Apple Watch"
+      },
+      "body": {
+        "nl": "Tijdens een ronde toont de Smart Stack op je Apple Watch nu een eigen kaart met de hole, de par, je score tot nu toe en de afstanden tot voor, midden en achter van de green.",
+        "en": "During a round, the Smart Stack on your Apple Watch now shows its own card with the hole, the par, your score so far and the distances to the front, centre and back of the green."
       },
       "screenshots": []
     }
