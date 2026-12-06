@@ -1,0 +1,14 @@
+{
+  "week": "2026-W49",
+  "stage": "web",
+  "since": "2026-12-05",
+  "version": "1.1.0",
+  "unreleased": true,
+  "new": [],
+  "fixed": [
+    {
+      "nl": "Word Links begint elke puzzel door elkaar, zodat je geen groep meer in één oogopslag ziet. Je volgorde blijft bewaard als je de pagina herlaadt.",
+      "en": "Word Links starts every puzzle shuffled, so no group shows at a glance. Your order is kept when you reload the page."
+    }
+  ]
+}

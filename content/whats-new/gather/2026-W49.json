@@ -1,7 +1,7 @@
 {
   "week": "2026-W49",
   "stage": "web",
-  "since": "2026-12-03",
+  "since": "2026-12-04",
   "version": "1.1.0",
   "unreleased": true,
   "new": [
@@ -45,6 +45,28 @@
       "body": {
         "nl": "Een product dat je toevoegt vanuit de strook Misschien nodig krijgt op je telefoon de regel Uit Misschien nodig, met de naam van wie het toevoegde als dat iemand anders was.",
         "en": "An item you add from the Maybe needed strip gets the line From Maybe needed on your phone, with the name of whoever added it when that was someone else."
+      },
+      "screenshots": []
+    },
+    {
+      "title": {
+        "nl": "Je boodschappenlijst naar de AH-app",
+        "en": "Your grocery list to the AH app"
+      },
+      "body": {
+        "nl": "Op je iPhone zet Naar AH, in het menu van een boodschappenlijst, de open producten op Mijn lijst in de Albert Heijn-app. Je logt één keer in bij AH, en die login blijft alleen op je telefoon.",
+        "en": "On your iPhone, Naar AH in a grocery list’s menu puts the open items on My list in the Albert Heijn app. You sign in to AH once, and that login stays on your phone only."
+      },
+      "screenshots": []
+    },
+    {
+      "title": {
+        "nl": "Gather op je wijzerplaat",
+        "en": "Gather on your watch face"
+      },
+      "body": {
+        "nl": "De Apple Watch-app heeft nu widgets voor je wijzerplaat en de Smart Stack: de stroomprijs, een klantenkaart, boodschappen, vandaag, je volgende afspraak, het avondeten en de taken van vandaag.",
+        "en": "The Apple Watch app now has widgets for your watch face and the Smart Stack: the electricity price, a loyalty card, groceries, today, your next appointment, dinner tonight and today’s tasks."
       },
       "screenshots": []
     }
