@@ -1,7 +1,7 @@
 {
   "week": "2026-W49",
   "stage": "web",
-  "since": "2026-12-03",
+  "since": "2026-12-05",
   "version": "1.1.0",
   "unreleased": true,
   "new": [
@@ -26,12 +26,48 @@
         "en": "During a round, the Smart Stack on your Apple Watch now shows its own card with the hole, the par, your score so far and the distances to the front, centre and back of the green."
       },
       "screenshots": []
+    },
+    {
+      "title": {
+        "nl": "Fairway op je Apple Watch",
+        "en": "Fairway on your Apple Watch"
+      },
+      "body": {
+        "nl": "Tijdens een ronde toont je Apple Watch de hole, de par en de afstanden tot de green. Je slagen en putts vul je in met de Digital Crown; is je iPhone even buiten bereik, dan stuurt je horloge ze later alsnog.",
+        "en": "During a round your Apple Watch shows the hole, the par and the distances to the green. Enter your strokes and putts with the Digital Crown; when your iPhone is out of reach, your watch sends them later."
+      },
+      "screenshots": [
+        {
+          "file": "2026-w49-watch-score.webp",
+          "width": 422,
+          "height": 514,
+          "alt": {
+            "nl": "Hole 1 op de Apple Watch met de opgeslagen score",
+            "en": "Hole 1 on the Apple Watch with the saved score"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "nl": "Eerlijke statistieken",
+        "en": "Honest stats"
+      },
+      "body": {
+        "nl": "Statistieken tonen alleen nog waarden waar gespeelde holes achter zitten, met erbij op hoeveel rondes en holes ze rusten. Heb je nog geen handicap, dan zie je hoeveel rondes je nog nodig hebt.",
+        "en": "Stats only show values that played holes back up, with how many rounds and holes they rest on. Without a handicap yet, you see how many rounds you still need."
+      },
+      "screenshots": []
     }
   ],
   "fixed": [
     {
       "nl": "Voordat je gegevens worden verwijderd, controleert de app of je recent bent ingelogd.",
       "en": "Before your data is deleted, the app checks that you signed in recently."
+    },
+    {
+      "nl": "Het rondeoverzicht noemt een hole-in-one en telt een albatros apart.",
+      "en": "The round recap names a hole-in-one and counts an albatross on its own."
     }
   ]
 }

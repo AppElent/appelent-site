@@ -1,0 +1,22 @@
+{
+  "week": "2026-W49",
+  "stage": "web",
+  "since": "2026-12-05",
+  "version": "1.1.0",
+  "unreleased": true,
+  "new": [],
+  "fixed": [
+    {
+      "nl": "Titels staan weer in de gewone tekstkleur in plaats van limoengroen.",
+      "en": "Titles are back in the regular text colour instead of lime."
+    },
+    {
+      "nl": "Op iOS 26 staan de knoppen boven in het scherm weer in de accentkleur.",
+      "en": "On iOS 26 the buttons at the top of the screen are back in the accent colour."
+    },
+    {
+      "nl": "Tekst in een kaart raakt de rand niet meer, en op iOS 26 houdt de tabbalk altijd zijn labels.",
+      "en": "Text in a card no longer touches its edge, and on iOS 26 the tab bar always keeps its labels."
+    }
+  ]
+}
