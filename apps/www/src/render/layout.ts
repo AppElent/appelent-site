@@ -1,5 +1,6 @@
 import { apps } from '../content/apps.ts'
 import { owner, pending } from '../content/owner.ts'
+import type { Statuses } from '../content/status.ts'
 import { type News, noNews } from '../content/whats-new.ts'
 import { type Locale, locales, type Messages, messages } from '../i18n/index.ts'
 import {
@@ -29,14 +30,17 @@ export interface PageContext {
   assets: AssetUrls
   /** The latest What's new items per app, read by the build. */
   news: News
+  /** Stage, version and last update per app, read by the build. */
+  statuses: Statuses
 }
 
 export function context(
   locale: Locale,
   assets: AssetUrls,
   news: News = noNews,
+  statuses: Statuses = {},
 ): PageContext {
-  return { locale, copy: messages[locale], assets, news }
+  return { locale, copy: messages[locale], assets, news, statuses }
 }
 
 interface DocumentOptions {

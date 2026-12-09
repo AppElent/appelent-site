@@ -559,6 +559,10 @@ a:hover {
   border-radius: 22%;
 }
 
+.app-status span {
+  white-space: nowrap;
+}
+
 .app-features {
   display: flex;
   flex-direction: column;
