@@ -92,6 +92,13 @@ export const en = {
       openWeb: 'Open web app',
       shotsLabel: 'Screenshots of {app}',
       shotClose: 'Close',
+      stages: {
+        'in-development': 'In development',
+        testflight: 'TestFlight beta',
+        'app-store': 'App Store',
+      },
+      version: 'Version {version}',
+      lastUpdated: 'Last updated',
       newsTitle: 'What’s new',
       newsAll: 'All that’s new',
     },

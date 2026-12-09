@@ -1,5 +1,6 @@
 import { type AppId, appStoreUrl, apps } from '../content/apps.ts'
 import { owner, pending } from '../content/owner.ts'
+import { formatDay } from '../content/status.ts'
 import { whatsNewUrl } from '../content/whats-new.ts'
 import { fmt } from '../i18n/index.ts'
 import { accountUrl } from '../routes.ts'
@@ -73,6 +74,7 @@ ${apps.map((app) => {
 <h3 class="app-name">${app.name}</h3>
 </div>
 </div>
+${appStatus(ctx, app.id)}
 <p class="muted">${copy.apps[app.id].body}</p>
 <ul class="app-features">
 ${Object.values(copy.apps[app.id].features).map((feature) => html`<li>${feature}</li>`)}
@@ -87,6 +89,22 @@ ${pending.launchStatus ? placeholderComment('item 2', `App Store status of ${app
 })}
 </div>
 </section>`
+}
+
+/** One line: the app's stage, version and last update (APP-1391). */
+function appStatus(ctx: PageContext, app: AppId): Html | '' {
+  const status = ctx.statuses[app]
+  if (!status) return ''
+  const t = ctx.copy.home.apps
+  const { stage, version, lastUpdated } = status
+  const parts = [
+    html`${t.stages[stage]}`,
+    version && html`${fmt(t.version, { version })}`,
+    lastUpdated &&
+      html`${t.lastUpdated} <time datetime="${lastUpdated}">${formatDay(lastUpdated, ctx.locale)}</time>`,
+  ].filter((part) => part !== null)
+  // The line wraps between the parts only, with the dot at the line's end.
+  return html`<p class="app-status small muted">${parts.map((part, i) => html`<span>${part}${i < parts.length - 1 ? ' ·' : ''}</span> `)}</p>`
 }
 
 /** The latest What's new items, with a link to the portal's full list (APP-1029). */

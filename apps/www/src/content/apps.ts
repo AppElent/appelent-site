@@ -13,7 +13,8 @@ export interface App {
    * LAUNCH STATUS. Eric confirmed 24 Nov 2026: no app is in the App Store
    * yet, so every app is `soon`. `live` shows Apple's App Store badge;
    * `soon` shows the dashed "Binnenkort" / "Coming soon" state and no link.
-   * Flip an app by changing this one value.
+   * Flip an app by changing this one value, then run `pnpm app-status` so
+   * the card's status line says App Store too.
    */
   appStore: 'live' | 'soon'
 }

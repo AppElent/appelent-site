@@ -17,6 +17,9 @@ portal will take the repository root (APP-476).
   made by hand with `node scripts/shots.ts` from the store screenshot sets on Eric's Mac (it uses the
   `sharp` dev dependency); `src/content/shots.ts` lists them. Look at every source image first: demo
   data only.
+- The status line on each app card (stage, version, last update) comes from
+  `content/apps/status.json`, read at build time by `src/content/status.ts`. Never edit the file by
+  hand; `pnpm app-status` writes it (see [App status](#app-status)).
 - The favicon set in `public/` comes from developer-home `services/apex-favicon`, with the same
   one-day icon caching. That Worker stays live until the production cutover.
 
@@ -27,6 +30,26 @@ From the repository root: `pnpm verify` (Biome, typecheck, tests), `pnpm build`,
 
 In this folder: `pnpm smoke <origin> [commit]` checks a running site; `pnpm launch:check` lists
 open placeholders and fails while any remain.
+
+## App status
+
+From the repository root, on the Mac that keeps the local build records, with the `changelog.json`
+from developer-home's `changelog` branch downloaded:
+
+```sh
+pnpm app-status changelog.json   # --builds <dir> when the records are not in ~/Developer/.builds
+```
+
+- `stage`: `app-store` when the app is `live` in `src/content/apps.ts`, else `testflight` when a
+  production build was submitted, else `in-development`.
+- `version`: that of the newest submitted production build. Old records are pruned; then the newest
+  store build in the changelog counts. `null` when there is none.
+- `lastUpdated`: the newest day (UTC) a user-facing change reached the web app, a production update
+  or a store build. Preview builds do not count.
+- `updatedAt`: the day one of the other fields last changed, so a run without news changes nothing.
+
+The site is public: the file holds nothing else. `test/status.test.ts` checks it in `pnpm verify`,
+and the build fails on a file that breaks the schema.
 
 ## Content Eric confirmed (24 Nov 2026)
 

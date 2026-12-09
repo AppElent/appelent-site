@@ -11,6 +11,7 @@ import { basename, dirname, extname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { apps } from '../src/content/apps.ts'
 import { shotFiles } from '../src/content/shots.ts'
+import { loadStatuses, statusFile } from '../src/content/status.ts'
 import { loadNews, whatsNewDir } from '../src/content/whats-new.ts'
 import { type Locale, locales } from '../src/i18n/index.ts'
 import { homePage } from '../src/render/home.ts'
@@ -95,8 +96,9 @@ export function build(): void {
     writeFileSync(file, body)
   }
   const news = loadNews(whatsNewDir)
+  const statuses = loadStatuses(statusFile)
   for (const locale of locales) {
-    const ctx = context(locale as Locale, assets, news)
+    const ctx = context(locale as Locale, assets, news, statuses)
     for (const page of Object.keys(renderers) as PageId[]) {
       write(pagePaths[page][locale], renderers[page](ctx))
     }
