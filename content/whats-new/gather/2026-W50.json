@@ -1,0 +1,40 @@
+{
+  "week": "2026-W50",
+  "stage": "web",
+  "since": "2026-12-08",
+  "version": "1.1.0",
+  "unreleased": true,
+  "new": [
+    {
+      "title": {
+        "nl": "Winkellogo’s op je klantenkaart-widget",
+        "en": "Store logos on your loyalty-card widget"
+      },
+      "body": {
+        "nl": "De klantenkaart-widget op je Apple Watch toont nu het logo van de winkel in plaats van beginletters. In de brede widget staat ook de naam van de kaart, zoals Bonuskaart.",
+        "en": "The loyalty-card widget on your Apple Watch now shows the store’s logo instead of initials. The wide widget also shows the card’s name, such as Bonuskaart."
+      },
+      "screenshots": [
+        {
+          "file": "2026-w50-loyalty-logos.webp",
+          "width": 412,
+          "height": 404,
+          "alt": {
+            "nl": "De klantenkaart-widget op de Apple Watch met het Albert Heijn-logo en Bonuskaart",
+            "en": "The loyalty-card widget on the Apple Watch with the Albert Heijn logo and Bonuskaart"
+          }
+        }
+      ]
+    }
+  ],
+  "fixed": [
+    {
+      "nl": "Lukt inloggen bij AH voor Naar AH niet, dan zegt Gather nu waar het misging, en de stappen om de login te plakken kloppen ook als de AH-app op je telefoon staat.",
+      "en": "When signing in to AH for Naar AH fails, Gather now tells you where it went wrong, and the steps to paste the login also work when the AH app is on your phone."
+    },
+    {
+      "nl": "Bij het koppelen van een HomeWizard-meter begint het aftellen weer precies bij 0:30.",
+      "en": "When you pair a HomeWizard meter, the countdown starts at exactly 0:30 again."
+    }
+  ]
+}

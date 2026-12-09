@@ -1,0 +1,32 @@
+{
+  "week": "2026-W50",
+  "stage": "web",
+  "since": "2026-12-07",
+  "version": "1.1.0",
+  "unreleased": true,
+  "new": [
+    {
+      "title": {
+        "nl": "Trainen op je Apple Watch",
+        "en": "Train on your Apple Watch"
+      },
+      "body": {
+        "nl": "Start een routine of een lege training op je Apple Watch en log je sets met de Digital Crown, met een rusttimer en, als je wilt, een tik op je pols als de rust voorbij is. Zonder verbinding wachten je sets op je horloge tot hij weer online is.",
+        "en": "Start a routine or an empty session on your Apple Watch and log your sets with the Digital Crown, with a rest timer and, if you like, a tap on your wrist when rest is over. Without a connection, your sets wait on your watch until it is back online."
+      },
+      "screenshots": []
+    },
+    {
+      "title": {
+        "nl": "Je Apple Watch in je profiel",
+        "en": "Your Apple Watch in your profile"
+      },
+      "body": {
+        "nl": "Onder Profiel › Apple Watch zie je of je horloge gekoppeld is en wanneer het voor het laatst verbinding had. Daar kies je ook wat je horloge toont, en ontkoppel je het of koppel je het opnieuw.",
+        "en": "Under Profile › Apple Watch you see whether your watch is paired and when it last connected. There you also choose what your watch shows, and unpair or pair it again."
+      },
+      "screenshots": []
+    }
+  ],
+  "fixed": []
+}
