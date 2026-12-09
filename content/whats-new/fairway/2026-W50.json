@@ -1,0 +1,14 @@
+{
+  "week": "2026-W50",
+  "stage": "web",
+  "since": "2026-12-08",
+  "version": "1.1.0",
+  "unreleased": true,
+  "new": [],
+  "fixed": [
+    {
+      "nl": "Scores op je Apple Watch wachten na het uitloggen tot je volgende ronde, en een net opgeslagen score maakt niet meer plaats voor een oudere.",
+      "en": "Scores on your Apple Watch wait after you sign out until your next round, and a score you just saved no longer gives way to an older one."
+    }
+  ]
+}
