@@ -1,10 +1,63 @@
 {
   "week": "2026-W50",
   "stage": "web",
-  "since": "2026-12-08",
+  "since": "2026-12-09",
   "version": "1.1.0",
   "unreleased": true,
   "new": [
+    {
+      "title": {
+        "nl": "Elke dag weten wat er komt",
+        "en": "Know what’s coming every day"
+      },
+      "body": {
+        "nl": "Zet in de app bij Instellingen › Meldingen het Avondoverzicht aan voor een melding met de afspraken, het eten en de taken van morgen. Eten vanavond vertelt in de middag wat er op het menu staat, aan wie die avond meeëet. Je kiest zelf de tijden.",
+        "en": "In the app, turn on the Evening briefing in Settings › Notifications for a push with tomorrow’s events, dinner and tasks. Dinner tonight tells whoever eats along what’s on the menu in the afternoon. You choose the times."
+      },
+      "screenshots": []
+    },
+    {
+      "title": {
+        "nl": "Boodschappen die later terugkomen",
+        "en": "Groceries that come back later"
+      },
+      "body": {
+        "nl": "Een afgevinkte boodschap die zich herhaalt staat nu onder Komt later terug, met de dag waarop hij weer op de lijst komt. Zet hem met de plus nu al terug, of kies Niet meer herhalen.",
+        "en": "A checked grocery item that repeats now sits under Coming back later, with the day it returns to the list. Put it back now with the plus, or choose Stop repeating."
+      },
+      "screenshots": [
+        {
+          "file": "2026-w50-coming-back-later.webp",
+          "width": 440,
+          "height": 570,
+          "alt": {
+            "nl": "De boodschappenlijst met Zeep onder Komt later terug, terug op woensdag 16 december",
+            "en": "The grocery list with soap under Coming back later, back on Wednesday 16 December"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "nl": "Stroomprijzen op je Apple Watch",
+        "en": "Electricity prices on your Apple Watch"
+      },
+      "body": {
+        "nl": "Tik op de stroomwidget en je ziet de prijs van nu, alle uren van vandaag en het goedkoopste blok. Zodra de prijzen van morgen bekend zijn, staan die eronder.",
+        "en": "Tap the electricity widget to see the price now, every hour of today and the cheapest block. Once tomorrow’s prices are known, they appear below."
+      },
+      "screenshots": [
+        {
+          "file": "2026-w50-watch-power.webp",
+          "width": 395,
+          "height": 590,
+          "alt": {
+            "nl": "Het stroomscherm op de Apple Watch met de prijs van nu, de uren van vandaag en het goedkoopste blok",
+            "en": "The electricity screen on the Apple Watch with the price now, today’s hours and the cheapest block"
+          }
+        }
+      ]
+    },
     {
       "title": {
         "nl": "Winkellogo’s op je klantenkaart-widget",
@@ -35,6 +88,10 @@
     {
       "nl": "Bij het koppelen van een HomeWizard-meter begint het aftellen weer precies bij 0:30.",
       "en": "When you pair a HomeWizard meter, the countdown starts at exactly 0:30 again."
+    },
+    {
+      "nl": "De brede stroomwidget op je Apple Watch laat duidelijk zien welke prijs en welk uur van nu zijn, en noemt ook de prijs van het goedkoopste blok.",
+      "en": "The wide electricity widget on your Apple Watch clearly shows which price and hour are now, and also gives the price of the cheapest block."
     }
   ]
 }

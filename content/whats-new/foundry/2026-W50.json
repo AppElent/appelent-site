@@ -1,7 +1,7 @@
 {
   "week": "2026-W50",
   "stage": "web",
-  "since": "2026-12-07",
+  "since": "2026-12-09",
   "version": "1.1.0",
   "unreleased": true,
   "new": [
@@ -26,7 +26,81 @@
         "en": "Under Profile › Apple Watch you see whether your watch is paired and when it last connected. There you also choose what your watch shows, and unpair or pair it again."
       },
       "screenshots": []
+    },
+    {
+      "title": {
+        "nl": "Trainen en Geschiedenis op de website",
+        "en": "Train and History on the website"
+      },
+      "body": {
+        "nl": "De website heeft een nieuw menu met vijf onderdelen. Onder Trainen start je een training of routine en zie je wanneer je een routine voor het laatst deed; Geschiedenis toont al je afgeronde krachttrainingen per maand.",
+        "en": "The website has a new menu with five items. Under Train you start a session or routine and see when you last did a routine; History shows all your finished strength sessions by month."
+      },
+      "screenshots": []
+    },
+    {
+      "title": {
+        "nl": "Je voeding van de dag in één kaart",
+        "en": "Your day’s nutrition in one card"
+      },
+      "body": {
+        "nl": "Een ring toont hoeveel je hebt gegeten en hoeveel er nog over is, met je eiwitten, koolhydraten en vet ernaast. Ga je over je doel, dan zie je meteen met hoeveel.",
+        "en": "A ring shows how much you have eaten and how much is left, with your protein, carbs and fat next to it. If you go over your goal, you see right away by how much."
+      },
+      "screenshots": [
+        {
+          "file": "2026-w50-nutrition-day.webp",
+          "width": 350,
+          "height": 240,
+          "alt": {
+            "nl": "De voedingskaart van een dag zonder calorie-doel, met eiwitten, koolhydraten en vet",
+            "en": "The nutrition card for a day without a calorie goal, with protein, carbs and fat"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "nl": "Een lege week zegt nu meer",
+        "en": "An empty week now tells you more"
+      },
+      "body": {
+        "nl": "Heb je in een week niets gelogd, dan toont het weekoverzicht je gemiddelden van de week ervoor. Met één tik log je vandaag, of open je de maandag van die week in je dagboek.",
+        "en": "When you logged nothing in a week, the weekly review shows your averages from the week before. One tap logs today, or opens that week’s Monday in your diary."
+      },
+      "screenshots": [
+        {
+          "file": "2026-w50-empty-week.webp",
+          "width": 350,
+          "height": 322,
+          "alt": {
+            "nl": "Een week zonder logs met de gemiddelden van de week ervoor en de knop Open maandag in dagboek",
+            "en": "A week without logs, with the averages of the week before and a button to open Monday in the diary"
+          }
+        }
+      ]
     }
   ],
-  "fixed": []
+  "fixed": [
+    {
+      "nl": "Tijden staan er nu met eenheden, zoals 1 min 30 s rust, en je vooruitgang in volume zie je in kilo’s in plaats van procenten.",
+      "en": "Times now have units, such as 1 min 30 s of rest, and your progress in volume shows in kilos instead of percentages."
+    },
+    {
+      "nl": "Geschatte hoeveelheden in je voeding herken je aan een ~ bij het getal, in plaats van de tekst Bij benadering.",
+      "en": "Estimated amounts in your nutrition have a ~ by the number, instead of the word Approximate."
+    },
+    {
+      "nl": "Met extra grote tekst blijven de dagen, weken en de maandkalender in de app op één regel.",
+      "en": "With extra large text, the days, weeks and month calendar in the app stay on one line."
+    },
+    {
+      "nl": "De hele website is er nu in het Nederlands en Engels, ook de weken in je voortgang en de duur van een training.",
+      "en": "The whole website is now in Dutch and English, including the weeks in your progress and the length of a session."
+    },
+    {
+      "nl": "In de samenvatting van een training op de website staan je WODs niet meer tegen de knoppen aan.",
+      "en": "In a session summary on the website, your WODs no longer sit right against the buttons."
+    }
+  ]
 }
