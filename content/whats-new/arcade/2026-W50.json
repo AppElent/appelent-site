@@ -1,0 +1,73 @@
+{
+  "week": "2026-W50",
+  "stage": "web",
+  "since": "2026-12-09",
+  "version": "1.1.0",
+  "unreleased": true,
+  "new": [
+    {
+      "title": {
+        "nl": "Backgammon tegen de computer",
+        "en": "Backgammon against the computer"
+      },
+      "body": {
+        "nl": "Speel backgammon in je eentje tegen de computer: makkelijk, normaal of moeilijk. Je partij blijft op je apparaat bewaard, en de spelregels open je vanuit het spel.",
+        "en": "Play backgammon on your own against the computer: easy, normal or hard. Your game is kept on your device, and you can open the rules from the game."
+      },
+      "screenshots": [
+        {
+          "file": "2026-w50-backgammon-computer.webp",
+          "width": 840,
+          "height": 517,
+          "alt": {
+            "nl": "Backgammon tegen de computer met de keuze makkelijk, normaal of moeilijk",
+            "en": "Backgammon against the computer with a choice of easy, normal or hard"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "nl": "Kies hoe sterk de computer speelt",
+        "en": "Choose how well the computer plays"
+      },
+      "body": {
+        "nl": "Bij bijna alle kaart- en dobbelspellen tegen de computer kies je nu makkelijk, normaal of moeilijk. Kies je niets, dan speelt hij op moeilijk, net als eerst.",
+        "en": "In almost every card and dice game against the computer you now choose easy, normal or hard. If you choose nothing, it plays on hard, as before."
+      },
+      "screenshots": [
+        {
+          "file": "2026-w50-computer-strength.webp",
+          "width": 840,
+          "height": 740,
+          "alt": {
+            "nl": "Een nieuw potje Pesten met drie tegenstanders en de sterkte van de computer op normaal",
+            "en": "A new game of Pesten with three opponents and the computer strength set to normal"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "nl": "Tips bij je eerste potje",
+        "en": "Tips in your first game"
+      },
+      "body": {
+        "nl": "Speel je voor het eerst Pesten, Yatzy of Backgammon tegen de computer, dan helpen hooguit drie korte tips je op weg. Heb je dat spel al eens uitgespeeld met je account, dan blijven ze weg; bij de spelregels zet je ze weer aan.",
+        "en": "When you first play Pesten, Yatzy or Backgammon against the computer, up to three short tips get you started. If your account has already finished that game, they stay away; you can turn them back on in the rules."
+      },
+      "screenshots": [
+        {
+          "file": "2026-w50-first-game-tip.webp",
+          "width": 840,
+          "height": 1379,
+          "alt": {
+            "nl": "Een tip onder het backgammonbord bij een eerste potje tegen de computer",
+            "en": "A tip below the backgammon board in a first game against the computer"
+          }
+        }
+      ]
+    }
+  ],
+  "fixed": []
+}

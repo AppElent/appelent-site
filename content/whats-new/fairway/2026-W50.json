@@ -1,14 +1,61 @@
 {
   "week": "2026-W50",
   "stage": "web",
-  "since": "2026-12-08",
+  "since": "2026-12-09",
   "version": "1.1.0",
   "unreleased": true,
-  "new": [],
+  "new": [
+    {
+      "title": {
+        "nl": "Je grootste lek",
+        "en": "Your biggest leak"
+      },
+      "body": {
+        "nl": "Vanaf vijf rondes zie je bij Statistieken waar je de meeste slagen verliest, vergeleken met je vijf beste rondes. Tik erop voor het verloop per ronde en de holes die je het meest kosten.",
+        "en": "From five rounds on, Stats shows where you lose the most strokes, compared with your five best rounds. Tap it for the trend per round and the holes that cost you most."
+      },
+      "screenshots": [
+        {
+          "file": "2026-w50-biggest-leak.webp",
+          "width": 562,
+          "height": 670,
+          "alt": {
+            "nl": "Statistieken met Je grootste lek: dubbel bogey of slechter op par 4, zo’n 3,5 slag per ronde",
+            "en": "Stats with Your biggest leak: double bogey or worse on par 4s, about 3.5 strokes per round"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "nl": "Eén kleur per score",
+        "en": "One colour per score"
+      },
+      "body": {
+        "nl": "Birdie, par, bogey en de rest hebben nu overal dezelfde kleur: in je statistieken, de terugblik op je ronde en de scorekaart.",
+        "en": "Birdie, par, bogey and the rest now have the same colour everywhere: in your stats, your round recap and the scorecard."
+      },
+      "screenshots": [
+        {
+          "file": "2026-w50-score-colours.webp",
+          "width": 402,
+          "height": 378,
+          "alt": {
+            "nl": "De terugblik op een ronde en de scorekaart met dezelfde kleur per score",
+            "en": "A round recap and the scorecard with the same colour per score"
+          }
+        }
+      ]
+    }
+  ],
   "fixed": [
     {
       "nl": "Scores op je Apple Watch wachten na het uitloggen tot je volgende ronde, en een net opgeslagen score maakt niet meer plaats voor een oudere.",
       "en": "Scores on your Apple Watch wait after you sign out until your next round, and a score you just saved no longer gives way to an older one."
+    },
+    {
+      "nl": "Hindernissen tijdens het spelen staan er nu zonder pijltjes, zoals Water L · 208 / 225 voorbij: de afstand tot het water en de afstand om erover te slaan.",
+      "en": "Hazards during play now show without arrows, such as Water L · 208 / 225 over: the distance to the water and the distance to carry it."
     }
   ]
 }
