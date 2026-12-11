@@ -1,17 +1,47 @@
 {
   "week": "2026-W50",
   "stage": "web",
-  "since": "2026-12-09",
+  "since": "2026-12-10",
   "version": "1.1.0",
   "unreleased": true,
   "new": [
+    {
+      "title": {
+        "nl": "Kies je producten voor Albert Heijn",
+        "en": "Choose your products for Albert Heijn"
+      },
+      "body": {
+        "nl": "Maak op je iPhone van een boodschappenlijst een Albert Heijn-lijst en kies per boodschap één keer het AH-product. Naar AH zet die producten daarna op Mijn lijst; wat je niet kiest, gaat mee als tekst.",
+        "en": "On your iPhone, make a grocery list an Albert Heijn list and choose the AH product for an item once. To AH then puts those products on My list; anything you don’t choose goes along as text."
+      },
+      "screenshots": [
+        {
+          "file": "2026-w50-ah-review.webp",
+          "width": 396,
+          "height": 690,
+          "alt": {
+            "nl": "Het scherm Naar AH met zeven boodschappen, waarvan één met een gekozen AH-product",
+            "en": "The To AH screen with seven groceries, one of them with a chosen AH product"
+          }
+        },
+        {
+          "file": "2026-w50-ah-product.webp",
+          "width": 396,
+          "height": 536,
+          "alt": {
+            "nl": "De keuze uit vijf AH-producten voor halfvolle melk, met inhoud en prijs",
+            "en": "A choice of five AH products for semi-skimmed milk, with size and price"
+          }
+        }
+      ]
+    },
     {
       "title": {
         "nl": "Elke dag weten wat er komt",
         "en": "Know what’s coming every day"
       },
       "body": {
-        "nl": "Zet in de app bij Instellingen › Meldingen het Avondoverzicht aan voor een melding met de afspraken, het eten en de taken van morgen. Eten vanavond vertelt in de middag wat er op het menu staat, aan wie die avond meeëet. Je kiest zelf de tijden.",
+        "nl": "Zet in de app bij Instellingen › Meldingen het Avondoverzicht aan voor een melding met de afspraken, het eten en de taken van morgen. Eten vanavond vertelt in de middag wat er op het menu staat, aan wie die avond mee-eet. Je kiest zelf de tijden.",
         "en": "In the app, turn on the Evening briefing in Settings › Notifications for a push with tomorrow’s events, dinner and tasks. Dinner tonight tells whoever eats along what’s on the menu in the afternoon. You choose the times."
       },
       "screenshots": []
@@ -60,12 +90,23 @@
     },
     {
       "title": {
-        "nl": "Winkellogo’s op je klantenkaart-widget",
-        "en": "Store logos on your loyalty-card widget"
+        "nl": "Je verbruik van vandaag op je Apple Watch",
+        "en": "Today’s usage on your Apple Watch"
       },
       "body": {
-        "nl": "De klantenkaart-widget op je Apple Watch toont nu het logo van de winkel in plaats van beginletters. In de brede widget staat ook de naam van de kaart, zoals Bonuskaart.",
-        "en": "The loyalty-card widget on your Apple Watch now shows the store’s logo instead of initials. The wide widget also shows the card’s name, such as Bonuskaart."
+        "nl": "Draai bij de stroomprijzen de Digital Crown omlaag en je ziet wat je vandaag hebt verbruikt en wat dat kost, per uur in staven. Heb je zonnepanelen, dan staat de opwek erbij.",
+        "en": "From the electricity prices, turn the Digital Crown down to see what you have used today and what it costs, with a bar for every hour. If you have solar panels, their production is there too."
+      },
+      "screenshots": []
+    },
+    {
+      "title": {
+        "nl": "Winkellogo’s bij je klantenkaarten",
+        "en": "Store logos on your loyalty cards"
+      },
+      "body": {
+        "nl": "De klantenkaart-widget op je Apple Watch toont nu het logo van de winkel in plaats van beginletters. In de brede widget staat ook de naam van de kaart, zoals Bonuskaart. In de watch-app staan de logo’s ook in de lijst met kaarten.",
+        "en": "The loyalty-card widget on your Apple Watch now shows the store’s logo instead of initials. The wide widget also shows the card’s name, such as Bonuskaart. The logos are also in the list of cards in the watch app."
       },
       "screenshots": [
         {
@@ -92,6 +133,18 @@
     {
       "nl": "De brede stroomwidget op je Apple Watch laat duidelijk zien welke prijs en welk uur van nu zijn, en noemt ook de prijs van het goedkoopste blok.",
       "en": "The wide electricity widget on your Apple Watch clearly shows which price and hour are now, and also gives the price of the cheapest block."
+    },
+    {
+      "nl": "De prijsstaven op je Apple Watch beginnen nu bij nul, zodat een klein prijsverschil er ook klein uitziet.",
+      "en": "The price bars on your Apple Watch now start at zero, so a small price difference also looks small."
+    },
+    {
+      "nl": "De stroomwidget geeft je Apple Watch nu door wanneer stroom het goedkoopst is, zodat hij rond die uren in de Smart Stack naar boven kan komen.",
+      "en": "The electricity widget now tells your Apple Watch when power is cheapest, so it can come up in the Smart Stack around those hours."
+    },
+    {
+      "nl": "Met heel grote tekst kun je het hele welkomstscherm lezen door te scrollen, en blijft de tekst op knoppen netjes in het midden.",
+      "en": "With very large text you can read the whole welcome screen by scrolling, and the text on buttons stays neatly centred."
     }
   ]
 }

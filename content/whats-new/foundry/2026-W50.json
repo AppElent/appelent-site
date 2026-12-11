@@ -1,7 +1,7 @@
 {
   "week": "2026-W50",
   "stage": "web",
-  "since": "2026-12-09",
+  "since": "2026-12-10",
   "version": "1.1.0",
   "unreleased": true,
   "new": [
@@ -13,6 +13,17 @@
       "body": {
         "nl": "Start een routine of een lege training op je Apple Watch en log je sets met de Digital Crown, met een rusttimer en, als je wilt, een tik op je pols als de rust voorbij is. Zonder verbinding wachten je sets op je horloge tot hij weer online is.",
         "en": "Start a routine or an empty session on your Apple Watch and log your sets with the Digital Crown, with a rest timer and, if you like, a tap on your wrist when rest is over. Without a connection, your sets wait on your watch until it is back online."
+      },
+      "screenshots": []
+    },
+    {
+      "title": {
+        "nl": "Vandaag op je Apple Watch",
+        "en": "Today on your Apple Watch"
+      },
+      "body": {
+        "nl": "Op je horloge zie je hoeveel calorieën en eiwitten je vandaag nog over hebt en hoe vaak je deze week hebt getraind. Je start er ook meteen de routine die je het langst niet hebt gedaan.",
+        "en": "Your watch shows how many calories and how much protein you have left today, and how often you trained this week. You can also start the routine you haven’t done for the longest right there."
       },
       "screenshots": []
     },
@@ -101,6 +112,18 @@
     {
       "nl": "In de samenvatting van een training op de website staan je WODs niet meer tegen de knoppen aan.",
       "en": "In a session summary on the website, your WODs no longer sit right against the buttons."
+    },
+    {
+      "nl": "Rond je een training af op een ander apparaat, dan blijven de naam, de duur en je aantal sets op je telefoon staan, ook met grote tekst.",
+      "en": "When you finish a session on another device, your phone keeps showing its name, length and number of sets, also with large text."
+    },
+    {
+      "nl": "Bij een vraag als Deze training verwijderen? staat op je iPhone nu ook in het Nederlands de juiste knop: Behouden.",
+      "en": "On iPhone, the button to cancel a question such as deleting a session is now also translated when you use the app in Dutch."
+    },
+    {
+      "nl": "Je Apple Watch schrijft nu 1 oefening en 1 set, in plaats van 1 oefeningen en 1 sets.",
+      "en": "Your Apple Watch now says 1 exercise and 1 set, instead of 1 exercises and 1 sets."
     }
   ]
 }
