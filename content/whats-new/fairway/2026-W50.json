@@ -1,10 +1,82 @@
 {
   "week": "2026-W50",
   "stage": "web",
-  "since": "2026-12-09",
+  "since": "2026-12-10",
   "version": "1.1.0",
   "unreleased": true,
   "new": [
+    {
+      "title": {
+        "nl": "Richten met één ring",
+        "en": "Aim with one ring"
+      },
+      "body": {
+        "nl": "Tik op de kaart of sleep de ring naar de plek waar je heen wilt slaan. Je ziet meteen hoe ver dat is, met welke club, en wat er dan nog over is. Links staan de afstanden tot de green, bunkers en water; tik erop en de ring springt erheen.",
+        "en": "Tap the map or drag the ring to where you want to hit. You see right away how far that is, with which club, and what is left after it. On the left are the distances to the green, bunkers and water; tap one and the ring jumps there."
+      },
+      "screenshots": [
+        {
+          "file": "2026-w50-target-ring.webp",
+          "width": 402,
+          "height": 630,
+          "alt": {
+            "nl": "De ring op hole 8, met 256 meter met de driver en daarna nog 132 meter",
+            "en": "The ring on hole 8, with 256 metres with the driver and 132 metres left after it"
+          }
+        },
+        {
+          "file": "2026-w50-target-ring-green.webp",
+          "width": 402,
+          "height": 630,
+          "alt": {
+            "nl": "De ring op de green van hole 8, van dichtbij",
+            "en": "The ring on the green of hole 8, up close"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "nl": "Alle holes met je gemiddelden",
+        "en": "All holes with your averages"
+      },
+      "body": {
+        "nl": "Tik tijdens een ronde op de naam van de hole en je ziet alle holes van de baan, met je gemiddelde slagen, fairways, greens en putts uit eerdere rondes. Tik op een hole om erheen te gaan.",
+        "en": "During a round, tap the hole’s name to see every hole of the course, with your average strokes, fairways, greens and putts from earlier rounds. Tap a hole to go there."
+      },
+      "screenshots": [
+        {
+          "file": "2026-w50-hole-list.webp",
+          "width": 804,
+          "height": 1000,
+          "alt": {
+            "nl": "De lijst met holes, met per hole de gemiddelde score, fairways, greens en putts",
+            "en": "The list of holes, with the average score, fairways, greens and putts per hole"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "nl": "Het verloop van je handicap",
+        "en": "Your handicap trend"
+      },
+      "body": {
+        "nl": "Statistieken toont nu hoe je handicap zich over je laatste 20 rondes ontwikkelt en welke rondes meetellen. Daaronder zie je hoe je scoort op par 3, par 4 en par 5.",
+        "en": "Stats now shows how your handicap develops over your last 20 rounds and which rounds count. Below it you see how you score on par 3s, par 4s and par 5s."
+      },
+      "screenshots": [
+        {
+          "file": "2026-w50-handicap-trend.webp",
+          "width": 780,
+          "height": 796,
+          "alt": {
+            "nl": "Een grafiek van de laatste 20 rondes, met de handicaplijn en de acht rondes die meetellen",
+            "en": "A chart of the last 20 rounds, with the handicap line and the eight rounds that count"
+          }
+        }
+      ]
+    },
     {
       "title": {
         "nl": "Je grootste lek",
@@ -54,8 +126,36 @@
       "en": "Scores on your Apple Watch wait after you sign out until your next round, and a score you just saved no longer gives way to an older one."
     },
     {
-      "nl": "Hindernissen tijdens het spelen staan er nu zonder pijltjes, zoals Water L · 208 / 225 voorbij: de afstand tot het water en de afstand om erover te slaan.",
-      "en": "Hazards during play now show without arrows, such as Water L · 208 / 225 over: the distance to the water and the distance to carry it."
+      "nl": "Loopt er nog een ronde als je een nieuwe wilt beginnen, dan kun je die daar nu ook stoppen, niet alleen hervatten.",
+      "en": "If a round is still open when you want to start a new one, you can now stop it right there, not only resume it."
+    },
+    {
+      "nl": "De kaart met je hole op je toegangsscherm en Apple Watch zet je nu ook tijdens het spelen aan: kies GPS bij vergrendeld scherm in het menu van je ronde.",
+      "en": "You can now also turn on the hole card on your Lock Screen and Apple Watch during play: choose GPS while locked in your round’s menu."
+    },
+    {
+      "nl": "Zoom je tijdens het spelen helemaal in, dan blijft de hole naar boven wijzen, en je kunt de kaart ook verschuiven terwijl hij nog beweegt.",
+      "en": "When you zoom all the way in during play, the hole keeps pointing up, and you can also move the map while it is still moving."
+    },
+    {
+      "nl": "Bekijk je een andere hole en valt de GPS even weg, dan blijft de hole die je speelt gewoon staan.",
+      "en": "When you look at another hole and GPS drops out for a moment, the hole you are playing stays the same."
+    },
+    {
+      "nl": "Met grote tekst op je iPhone staan woorden, getallen en keuzes weer helemaal in beeld: op Home, bij Statistieken, in je profiel en bij het instellen van een ronde.",
+      "en": "With large text on your iPhone, words, numbers and choices show in full again: on Home, in Stats, in your profile and when you set up a round."
+    },
+    {
+      "nl": "Gaat er iets mis, dan lees je nu in gewone taal wat er niet lukte, in plaats van een technische foutmelding.",
+      "en": "When something goes wrong, you now read in plain words what failed, instead of a technical error."
+    },
+    {
+      "nl": "Op een kleine iPhone blijft de knop bij het inloggen boven het toetsenbord, en past Achter op het toegangsscherm op één regel.",
+      "en": "On a small iPhone, the sign-in button stays above the keyboard, and the distance labels on the Lock Screen fit on one line."
+    },
+    {
+      "nl": "Een lege tas toont zijn tekst en knop weer onder de titel, en een ronde die je aan het stoppen bent open je niet meer per ongeluk.",
+      "en": "An empty bag shows its text and button below the title again, and you no longer open a round by accident while it is being stopped."
     }
   ]
 }
