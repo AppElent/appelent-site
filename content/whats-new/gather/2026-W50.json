@@ -1,10 +1,31 @@
 {
   "week": "2026-W50",
   "stage": "web",
-  "since": "2026-12-10",
+  "since": "2026-12-13",
   "version": "1.1.0",
   "unreleased": true,
   "new": [
+    {
+      "title": {
+        "nl": "Je stroomverbruik en de prijs per uur",
+        "en": "Your electricity usage and hourly prices"
+      },
+      "body": {
+        "nl": "Vergelijk je verbruik per dag, week, maand of jaar en tik op een staaf om te zien hoeveel stroom je hebt gebruikt en teruggeleverd. Bij Prijzen kies je op je telefoon en op de website of je btw en energiebelasting meetelt.",
+        "en": "Compare usage by day, week, month or year and tap a bar to see how much electricity you used and sent back to the grid. In Prices on your phone or the web, choose whether to include VAT and energy tax."
+      },
+      "screenshots": [
+        {
+          "file": "2026-w50-price-options.webp",
+          "width": 375,
+          "height": 667,
+          "alt": {
+            "nl": "Menu boven de uurprijzen met drie keuzes voor btw en energiebelasting",
+            "en": "Menu above the hourly prices with three options for VAT and energy tax"
+          }
+        }
+      ]
+    },
     {
       "title": {
         "nl": "Kies je producten voor Albert Heijn",
@@ -69,12 +90,12 @@
     },
     {
       "title": {
-        "nl": "Stroomprijzen op je Apple Watch",
-        "en": "Electricity prices on your Apple Watch"
+        "nl": "Stroomprijzen en verbruik op je Apple Watch",
+        "en": "Electricity prices and usage on your Apple Watch"
       },
       "body": {
-        "nl": "Tik op de stroomwidget en je ziet de prijs van nu, alle uren van vandaag en het goedkoopste blok. Zodra de prijzen van morgen bekend zijn, staan die eronder.",
-        "en": "Tap the electricity widget to see the price now, every hour of today and the cheapest block. Once tomorrow’s prices are known, they appear below."
+        "nl": "Tik op de stroomwidget voor de uurprijzen van vandaag en morgen zodra ze bekend zijn, met het goedkoopste blok erbij. Draai aan de Digital Crown voor je verbruik, kosten en opwek per uur.",
+        "en": "Tap the electricity widget for today’s hourly prices, the cheapest block and tomorrow’s prices as soon as they’re available. Turn the Digital Crown to see usage, costs and solar generation by the hour."
       },
       "screenshots": [
         {
@@ -87,17 +108,6 @@
           }
         }
       ]
-    },
-    {
-      "title": {
-        "nl": "Je verbruik van vandaag op je Apple Watch",
-        "en": "Today’s usage on your Apple Watch"
-      },
-      "body": {
-        "nl": "Draai bij de stroomprijzen de Digital Crown omlaag en je ziet wat je vandaag hebt verbruikt en wat dat kost, per uur in staven. Heb je zonnepanelen, dan staat de opwek erbij.",
-        "en": "From the electricity prices, turn the Digital Crown down to see what you have used today and what it costs, with a bar for every hour. If you have solar panels, their production is there too."
-      },
-      "screenshots": []
     },
     {
       "title": {
