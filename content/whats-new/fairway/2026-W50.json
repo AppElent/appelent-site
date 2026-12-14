@@ -1,7 +1,7 @@
 {
   "week": "2026-W50",
   "stage": "web",
-  "since": "2026-12-10",
+  "since": "2026-12-11",
   "version": "1.1.0",
   "unreleased": true,
   "new": [
@@ -104,8 +104,8 @@
         "en": "One colour per score"
       },
       "body": {
-        "nl": "Birdie, par, bogey en de rest hebben nu overal dezelfde kleur: in je statistieken, de terugblik op je ronde en de scorekaart.",
-        "en": "Birdie, par, bogey and the rest now have the same colour everywhere: in your stats, your round recap and the scorecard."
+        "nl": "Na je ronde zie je meteen je score en punten. Op de scorekaart herken je birdies, pars en bogeys aan dezelfde kleuren als in je statistieken.",
+        "en": "See your score and points as soon as you finish a round. Birdies, pars and bogeys on the scorecard use the same colours as in your stats."
       },
       "screenshots": [
         {
@@ -156,6 +156,26 @@
     {
       "nl": "Een lege tas toont zijn tekst en knop weer onder de titel, en een ronde die je aan het stoppen bent open je niet meer per ongeluk.",
       "en": "An empty bag shows its text and button below the title again, and you no longer open a round by accident while it is being stopped."
+    },
+    {
+      "nl": "De hole en de ring blijven naast de afstanden in beeld en ook met grote tekst kun je alle slagnummers lezen.",
+      "en": "The hole and target ring stay clear of the distances, and shot numbers remain legible even with large text."
+    },
+    {
+      "nl": "Verander je de tekstgrootte, dan past het open scherm zich meteen aan en kun je door het hele scoreformulier scrollen.",
+      "en": "When you change the text size, the open screen adjusts straight away and you can scroll through the entire scoring form."
+    },
+    {
+      "nl": "VoiceOver leest de tabbladen meteen in je nieuwe taal en vertelt op Home welke hole je speelt en of je ronde een simulatie is.",
+      "en": "VoiceOver reads the tabs in your new language straight away and tells you on Home which hole you’re playing and whether the round is a simulation."
+    },
+    {
+      "nl": "Fairway wacht op je antwoord bij de vraag om locatietoegang en toont GPS bij vergrendeld scherm als uit zodra je Altijd intrekt.",
+      "en": "Fairway waits for your response to the location prompt and shows GPS while locked as off when you revoke Always access."
+    },
+    {
+      "nl": "Bij het inloggen en het melden van een fout op de baan blijven de links en de verzendknop boven het toetsenbord.",
+      "en": "Sign-in links and the send button for course corrections stay above the keyboard."
     }
   ]
 }
