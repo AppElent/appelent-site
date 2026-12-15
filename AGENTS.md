@@ -1,0 +1,7 @@
+# AppElent Site
+
+## Factory workflow
+
+Follow the [factory runbook](https://github.com/AppElent/developer-home/blob/main/RUNBOOK.md) at `~/Developer/developer-home/RUNBOOK.md` for ownership, delivery, review and approvals.
+
+Linear team `APP`, www uses `app:site`, account uses `app:account`. Use `<type>/app-123-short-slug`. Link the issue in the PR, explain the risk and match the `blast-radius:*` label. Attach UI evidence when relevant. Never read production secrets or approve production deployments.
