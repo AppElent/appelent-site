@@ -56,7 +56,7 @@ const shipped: Record<AppId, string[]> = {
     'courseSuggestions',
     'settings',
   ],
-  arcade: ['gameSeats', 'drafts', 'quizSets'],
+  arcade: ['gameSeats', 'drafts', 'quizSets', 'dailySudokus'],
 }
 
 describe('count-key catalog', () => {
@@ -71,6 +71,13 @@ describe('count-key catalog', () => {
       }
     },
   )
+
+  it('labels Arcade Club’s Daily Sudokus in Dutch and English', () => {
+    expect(countLabel('arcade', 'dailySudokus', 'nl')).toBe(
+      'Dagelijkse sudoku’s',
+    )
+    expect(countLabel('arcade', 'dailySudokus', 'en')).toBe('Daily Sudokus')
+  })
 
   it('reads an unknown key as words', () => {
     expect(countLabel('arcade', 'sessionAnswers', 'nl')).toBe('Session answers')
@@ -92,6 +99,9 @@ describe('count-key catalog', () => {
     expect(countKeyForTable('fairway', 'courses')).toBe('courseCopies')
     expect(countKeyForTable('fairway', 'userSettings')).toBe('settings')
     expect(countKeyForTable('arcade', 'sessionParticipants')).toBe('gameSeats')
+    expect(countKeyForTable('arcade', 'sudokuDailyResults')).toBe(
+      'dailySudokus',
+    )
     expect(countKeyForTable('foundry', 'workoutSessions')).toBe(
       'workoutSessions',
     )

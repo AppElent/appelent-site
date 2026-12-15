@@ -179,8 +179,13 @@ export const apps: Record<AppId, AppInfo> = {
       gameSeats: { nl: 'Deelnames', en: 'Seats taken' },
       drafts: { nl: 'Concepten', en: 'Drafts' },
       quizSets: { nl: 'Quizsets', en: 'Quiz sets' },
+      dailySudokus: { nl: 'Dagelijkse sudoku’s', en: 'Daily Sudokus' },
     },
-    tableKeys: { sessionParticipants: 'gameSeats', contentDrafts: 'drafts' },
+    tableKeys: {
+      sessionParticipants: 'gameSeats',
+      contentDrafts: 'drafts',
+      sudokuDailyResults: 'dailySudokus',
+    },
     note: {
       nl: 'Je krijgt je spellen en scores als JSON.',
       en: 'You get your games and scores as JSON.',
