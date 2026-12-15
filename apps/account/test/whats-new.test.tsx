@@ -1,6 +1,6 @@
 import { screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { describe, expect, it } from 'vitest'
+import { assert, describe, expect, it } from 'vitest'
 import { FakePortalClient } from '../src/portal/fake.ts'
 import { AppPage } from '../src/screens/AppPage.tsx'
 import { WhatsNew } from '../src/screens/WhatsNew.tsx'
@@ -51,6 +51,21 @@ const show = (path = '/', locale: 'nl' | 'en' = 'nl') =>
   })
 
 describe('WhatsNew', () => {
+  it('shows a committed screenshot with its local URL, size and alt text', async () => {
+    const week = digests.gather.find((w) =>
+      w.new.some((item) => item.screenshots.length > 0),
+    )
+    assert.isDefined(week)
+    const shot = week.new.flatMap((item) => item.screenshots)[0]
+    assert.isDefined(shot)
+    renderScreen(<WhatsNew app="gather" weeks={[week]} />, { clients: {} })
+    const img = await screen.findByRole('img', { name: shot.alt.nl })
+    expect(img.getAttribute('src')).toMatch(/^\/.*\.webp/)
+    expect(img).toHaveAttribute('alt', shot.alt.nl)
+    expect(img).toHaveAttribute('width', String(shot.width))
+    expect(img).toHaveAttribute('height', String(shot.height))
+  })
+
   it('opens the newest week and collapses the older ones', async () => {
     show()
     const newest = await screen.findByRole('region', {
@@ -164,14 +179,9 @@ describe('AppPage tabs', () => {
     ).toHaveAttribute('href', '/apps/gather')
     expect(screen.getByRole('link', { name: /Open Gather/ })).toBeVisible()
     const newest = digests.gather[0]
-    expect(newest).toBeDefined()
-    expect(
-      await screen.findByText(newest?.new[0]?.title.nl ?? ''),
-    ).toBeInTheDocument()
-    // Screenshots come from this origin, with their size and alt text.
-    const img = screen.getAllByRole('img').find((el) => el.tagName === 'IMG')
-    expect(img?.getAttribute('src')).toMatch(/^\/.*\.webp/)
-    expect(img).toHaveAttribute('alt')
+    const text = newest?.new[0]?.title.nl ?? newest?.fixed[0]?.nl
+    assert.isDefined(text)
+    expect(await screen.findByText(text)).toBeVisible()
   })
 
   it('marks the data tab on the data view', async () => {
