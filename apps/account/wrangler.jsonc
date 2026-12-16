@@ -2,7 +2,7 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   // The account portal (account.appelent.nl): TanStack Start on a Worker.
   // The build picks the Wrangler environment from CLOUDFLARE_ENV (developer-home
-  // standards/deployments.md) and writes dist/server/wrangler.json.
+  // toolkit/standards/deployments.md) and writes dist/server/wrangler.json.
   //
   // The top-level config is production on account.appelent.nl; `staging` is
   // account-stg.appelent.nl. test/wrangler.test.ts and scripts/guard-worker.ts

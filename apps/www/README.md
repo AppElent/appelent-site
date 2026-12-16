@@ -79,7 +79,7 @@ One-time setup for the workflow (repository admin):
 5. Optional: `gh variable set SMOKE_URL --env staging -R AppElent/appelent-site --body https://www-stg.appelent.nl`
    (the workflow defaults to it).
 6. Once a pull request has a green `check`, add the `main` ruleset from developer-home
-   `standards/deployments/templates/main-ruleset.json`.
+   `toolkit/standards/deployments/templates/main-ruleset.json`.
 
 By hand, signed in to Cloudflare: `pnpm deploy:staging` (build, guard, deploy).
 

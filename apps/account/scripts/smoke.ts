@@ -1,4 +1,4 @@
-// Smoke-checks a running portal (developer-home standards/deployments.md):
+// Smoke-checks a running portal (developer-home toolkit/standards/deployments.md):
 //   node scripts/smoke.ts https://account-stg.appelent.nl [expected-commit]
 // Signed-out checks only: every route renders in both languages, unknown paths
 // are 404s, and every page carries the strict CSP and security headers. With

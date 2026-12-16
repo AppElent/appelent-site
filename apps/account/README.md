@@ -17,7 +17,7 @@ your sign-in. Built from the approved design in
 - No portal database. The browser opens one `ConvexHttpClient` per app (Gather, Foundry, Fairway,
   Arcade Club), signed in with the Clerk `convex` token, and calls that app's
   `accountPortal.summary` and `accountPortal.exportPage` (developer-home
-  `standards/account-portal.md`, contract 1). Every response is validated in
+  `toolkit/standards/account-portal.md`, contract 1). Every response is validated in
   `src/portal/contract.ts`. A missing function, a network error, a timeout or a malformed answer
   shows that app as unreachable; the others keep working.
 - The download runs in the browser: each used app is exported page by page, then zipped

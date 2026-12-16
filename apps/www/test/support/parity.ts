@@ -1,4 +1,4 @@
-// Copied from developer-home standards/i18n/examples/test-utils.ts; only change:
+// Copied from developer-home toolkit/standards/i18n/examples/test-utils.ts; only change:
 // `m[1] ?? ""` for this package's noUncheckedIndexedAccess.
 
 import { describe, expect, it } from 'vitest'

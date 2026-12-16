@@ -2,7 +2,7 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   // The appelent.nl public site: a Worker in front of the static build in
   // dist/ (pnpm build). Production is the top-level config and the staging
-  // Worker is env.staging (developer-home standards/deployments.md).
+  // Worker is env.staging (developer-home toolkit/standards/deployments.md).
   //
   // Production (APP-480 cutover) runs on appelent.nl and www.appelent.nl as
   // zone routes, not custom domains: both hosts already have proxied DNS
