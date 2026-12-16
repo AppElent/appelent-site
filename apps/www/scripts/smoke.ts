@@ -1,4 +1,4 @@
-// Smoke-checks a deployed origin (developer-home standards/deployments.md):
+// Smoke-checks a deployed origin (developer-home toolkit/standards/deployments.md):
 //   node scripts/smoke.ts https://www-stg.appelent.nl [expected-commit]
 // Checks the routes and statuses from designs/site/site_final.md and, when a
 // commit is given, that /version.json reports it. Retries while the edge

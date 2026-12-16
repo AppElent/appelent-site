@@ -1,5 +1,5 @@
 name: CI
-# Adapted from developer-home standards/baseline/templates/ci.yml. Two apps:
+# Adapted from developer-home toolkit/standards/baseline/templates/ci.yml. Two apps:
 # apps/www (static site) and apps/account (TanStack Start portal, APP-481);
 # neither has a Convex backend of its own. Pull requests, plus
 # deploy.yml's `checks` job, which calls this workflow before it deploys.

@@ -1,4 +1,4 @@
-// Copied from developer-home standards/i18n/examples/core.ts (i18n standard
+// Copied from developer-home toolkit/standards/i18n/examples/core.ts (i18n standard
 // 3.0.0): only the helpers a static site needs. No React provider: pages are
 // rendered at build time, one file per locale.
 

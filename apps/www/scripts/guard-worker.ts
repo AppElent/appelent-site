@@ -1,4 +1,4 @@
-// Deploy guard (developer-home standards/deployments.md, "Guard Worker name"):
+// Deploy guard (developer-home toolkit/standards/deployments.md, "Guard Worker name"):
 //   node scripts/guard-worker.ts <environment> <expected-worker>
 // Fails when the Worker wrangler would deploy for <environment> is not
 // <expected-worker>, and when any env block other than production routes

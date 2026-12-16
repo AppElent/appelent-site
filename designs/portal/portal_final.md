@@ -14,7 +14,7 @@ stand-ins; the build uses each app's `icon.png` (as `apps/www/assets/apps/`).
 
 No portal database (data model: none). The browser opens one Convex client per app with the Clerk
 session's `convex` token and calls that app's `convex/accountPortal.ts`
-([account portal standard](https://github.com/AppElent/developer-home/blob/main/standards/account-portal.md), APP-482).
+([account portal standard](https://github.com/AppElent/developer-home/blob/main/toolkit/standards/account-portal.md), APP-482).
 Sign-in and profile are Clerk components (`SignIn`, `UserProfile`) themed with the tokens. Strict CSP,
 no third-party scripts beyond Clerk.
 

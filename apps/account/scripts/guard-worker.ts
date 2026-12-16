@@ -1,4 +1,4 @@
-// Deploy guard (developer-home standards/deployments.md, "Guard Worker name"):
+// Deploy guard (developer-home toolkit/standards/deployments.md, "Guard Worker name"):
 //   node scripts/guard-worker.ts <expected-worker>
 // Run after `CLOUDFLARE_ENV=<env> pnpm build`. Fails when the built Worker
 // (dist/server/wrangler.json, what `wrangler deploy` ships) is not

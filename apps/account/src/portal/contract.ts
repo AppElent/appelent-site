@@ -1,4 +1,4 @@
-// The account portal contract (developer-home standards/account-portal.md,
+// The account portal contract (developer-home toolkit/standards/account-portal.md,
 // version 1.0.0): what each app's `convex/accountPortal.ts` returns. Every
 // response is checked here before the UI sees it; anything else counts as the
 // app being unreachable.

@@ -1,6 +1,6 @@
 name: Deploy
 
-# Adapted from developer-home standards/deployments/templates/deploy.yml.
+# Adapted from developer-home toolkit/standards/deployments/templates/deploy.yml.
 # A merge to main: checks → staging (www-stg.appelent.nl) → smoke check →
 # production (appelent.nl) → smoke check, and checks → account-staging (account-stg.appelent.nl, APP-481) → smoke check
 # → account-production (account.appelent.nl) → smoke check.

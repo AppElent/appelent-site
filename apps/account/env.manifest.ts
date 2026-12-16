@@ -1,8 +1,8 @@
 // The account portal's environment manifest (developer-home
-// standards/environments.md). Values live in Infisical, never here.
+// toolkit/standards/environments.md). Values live in Infisical, never here.
 //
 // The portal has no Convex backend of its own. Its browser calls each app's
-// `accountPortal` functions (developer-home standards/account-portal.md), so
+// `accountPortal` functions (developer-home toolkit/standards/account-portal.md), so
 // the only build values are the shared Clerk key and one public Convex URL per
 // app. Which deployment each URL points at follows the app's own manifest:
 //
