@@ -2,25 +2,25 @@
   "gather": {
     "stage": "testflight",
     "version": "1.0.0",
-    "lastUpdated": "2026-12-14",
-    "updatedAt": "2026-12-15"
+    "lastUpdated": "2026-12-15",
+    "updatedAt": "2026-12-16"
   },
   "foundry": {
     "stage": "testflight",
     "version": "1.0.0",
-    "lastUpdated": "2026-12-11",
-    "updatedAt": "2026-12-12"
+    "lastUpdated": "2026-12-15",
+    "updatedAt": "2026-12-16"
   },
   "fairway": {
     "stage": "testflight",
     "version": "1.0.0",
-    "lastUpdated": "2026-12-11",
-    "updatedAt": "2026-12-12"
+    "lastUpdated": "2026-12-15",
+    "updatedAt": "2026-12-16"
   },
   "arcade": {
     "stage": "testflight",
     "version": "1.0.0",
-    "lastUpdated": "2026-12-11",
-    "updatedAt": "2026-12-12"
+    "lastUpdated": "2026-12-15",
+    "updatedAt": "2026-12-16"
   }
 }
