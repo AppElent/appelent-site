@@ -166,6 +166,8 @@ export const nl = {
       notes: {
         health:
           'Voedings- en lichaamsgegevens kunnen gezondheidsgegevens zijn. We verwerken ze op basis van uitdrukkelijke toestemming, die je geeft door ze vast te leggen; verwijder ze om je toestemming in te trekken.',
+        appleHealth:
+          'Op de iPhone kun je hardloop- en fietsritten en je gewicht importeren uit Apple Gezondheid. Foundry vraagt leestoegang tot trainingen, hartslag en lichaamsgewicht, laat zien wat het vond en bewaart alleen wat jij bevestigt: elke run of rit met tijd, duur, afstand, hoogtemeters en hartslag, en één gewicht per dag. Geïmporteerde items horen bij je account, net als wat je zelf vastlegt. Foundry schrijft nooit naar Apple Gezondheid en gebruikt gezondheidsgegevens niet voor advertenties en deelt ze met niemand. Je wijzigt de toegang in de app Instellingen, onder Gezondheid.',
         shared:
           'Bij een gedeelde training zijn je weergavenaam en resultaten zichtbaar voor de organisator en de andere deelnemers. Gasten geven een naam op bij hun resultaat.',
       },

@@ -205,6 +205,8 @@ export const en = {
       notes: {
         health:
           'Nutrition and body data can be health data. We process it based on explicit consent, given by logging it; delete it to withdraw consent.',
+        appleHealth:
+          'On iPhone you can import runs, rides and weight from Apple Health. Foundry asks for read access to workouts, heart rate and body weight, shows what it found, and saves only what you confirm: each run or ride with its time, duration, distance, climb and heart rate, and one weight per day. Imported items are part of your account like ones you log yourself. Foundry never writes to Apple Health and does not use Health data for advertising or share it with anyone. Change access in the Settings app, under Health.',
         shared:
           'In a shared workout, your display name and results are visible to the host and the other participants. Guests give a name with their result.',
       },
