@@ -6,6 +6,10 @@ name: Deploy
 # → account-production (account.appelent.nl) → smoke check.
 # A manual "Run workflow" redeploys main the same way; any other ref fails.
 #
+# To roll back, revert on main; never re-run an older run. Each deploy job
+# fails a re-run once main has a newer commit with its own run (APP-1855).
+# Runs from before that guard existed have no guard: never re-run them.
+#
 # No Convex backend in phase 1, so no deploy key or `convex deploy`.
 #
 # The public site's production job (APP-480 cutover) runs only after staging
@@ -38,7 +42,8 @@ jobs:
     environment:
       name: staging
       url: https://www-stg.appelent.nl
-    permissions: { contents: read }
+    # actions: read lets the stale re-run guard list deploy.yml's runs.
+    permissions: { contents: read, actions: read }
     env:
       # Scoped to the `staging` GitHub Environment.
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
@@ -56,6 +61,36 @@ jobs:
         run: |
           echo "::error::Deploys run from main only (got ${GITHUB_REF})."
           exit 1
+
+      # "Re-run jobs" on an older run keeps its older commit, which would put an
+      # older Worker back. Fail a re-run when a newer commit on main has its own
+      # push run of deploy.yml. GitHub starts no run for a push that only
+      # touches paths-ignore, so a failed deploy can still be retried after such
+      # commits. A first attempt is never blocked. "Re-run failed jobs" can
+      # re-run a production job alone, so every job guards itself.
+      - name: Guard stale re-run
+        if: github.run_attempt != '1'
+        working-directory: .
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ENVIRONMENT_NAME: staging (www-stg.appelent.nl)
+        run: |
+          workflow=${GITHUB_WORKFLOW_REF%@*}
+          workflow=${workflow##*/}
+          if ! runs=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/$workflow/runs?branch=main&event=push&per_page=100"); then
+            echo "::error::Could not list the runs of $workflow to check for a newer commit. Check that the job has actions: read, then re-run."
+            exit 1
+          fi
+          if ! newer=$(jq -er --argjson n "$GITHUB_RUN_NUMBER" --arg sha "$GITHUB_SHA" \
+            '[.workflow_runs[] | select(.run_number > $n and .head_sha != $sha)] | max_by(.run_number) // {} | "\(.head_sha // "") \(.run_number // "")"' <<< "$runs"); then
+            echo "::error::Could not read the runs of $workflow to check for a newer commit."
+            exit 1
+          fi
+          read -r sha number <<< "$newer" || true
+          if [ -n "$sha" ]; then
+            echo "::error::This run deploys $GITHUB_SHA, but main has the newer commit $sha with its own run #$number. Re-running this one would roll $ENVIRONMENT_NAME back; re-run run #$number instead, or run this workflow on main. To roll back, revert on main."
+            exit 1
+          fi
 
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       - uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4.3.0
@@ -95,7 +130,8 @@ jobs:
     environment:
       name: production
       url: https://appelent.nl
-    permissions: { contents: read }
+    # actions: read lets the stale re-run guard list deploy.yml's runs.
+    permissions: { contents: read, actions: read }
     env:
       # Scoped to the `production` GitHub Environment.
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
@@ -112,6 +148,36 @@ jobs:
         run: |
           echo "::error::Deploys run from main only (got ${GITHUB_REF})."
           exit 1
+
+      # "Re-run jobs" on an older run keeps its older commit, which would put an
+      # older Worker back. Fail a re-run when a newer commit on main has its own
+      # push run of deploy.yml. GitHub starts no run for a push that only
+      # touches paths-ignore, so a failed deploy can still be retried after such
+      # commits. A first attempt is never blocked. "Re-run failed jobs" can
+      # re-run a production job alone, so every job guards itself.
+      - name: Guard stale re-run
+        if: github.run_attempt != '1'
+        working-directory: .
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ENVIRONMENT_NAME: production (appelent.nl)
+        run: |
+          workflow=${GITHUB_WORKFLOW_REF%@*}
+          workflow=${workflow##*/}
+          if ! runs=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/$workflow/runs?branch=main&event=push&per_page=100"); then
+            echo "::error::Could not list the runs of $workflow to check for a newer commit. Check that the job has actions: read, then re-run."
+            exit 1
+          fi
+          if ! newer=$(jq -er --argjson n "$GITHUB_RUN_NUMBER" --arg sha "$GITHUB_SHA" \
+            '[.workflow_runs[] | select(.run_number > $n and .head_sha != $sha)] | max_by(.run_number) // {} | "\(.head_sha // "") \(.run_number // "")"' <<< "$runs"); then
+            echo "::error::Could not read the runs of $workflow to check for a newer commit."
+            exit 1
+          fi
+          read -r sha number <<< "$newer" || true
+          if [ -n "$sha" ]; then
+            echo "::error::This run deploys $GITHUB_SHA, but main has the newer commit $sha with its own run #$number. Re-running this one would roll $ENVIRONMENT_NAME back; re-run run #$number instead, or run this workflow on main. To roll back, revert on main."
+            exit 1
+          fi
 
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       - uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4.3.0
@@ -157,7 +223,8 @@ jobs:
     environment:
       name: staging
       url: https://account-stg.appelent.nl
-    permissions: { contents: read }
+    # actions: read lets the stale re-run guard list deploy.yml's runs.
+    permissions: { contents: read, actions: read }
     env:
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
       CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
@@ -179,6 +246,36 @@ jobs:
         run: |
           echo "::error::Deploys run from main only (got ${GITHUB_REF})."
           exit 1
+
+      # "Re-run jobs" on an older run keeps its older commit, which would put an
+      # older Worker back. Fail a re-run when a newer commit on main has its own
+      # push run of deploy.yml. GitHub starts no run for a push that only
+      # touches paths-ignore, so a failed deploy can still be retried after such
+      # commits. A first attempt is never blocked. "Re-run failed jobs" can
+      # re-run a production job alone, so every job guards itself.
+      - name: Guard stale re-run
+        if: github.run_attempt != '1'
+        working-directory: .
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ENVIRONMENT_NAME: staging (account-stg.appelent.nl)
+        run: |
+          workflow=${GITHUB_WORKFLOW_REF%@*}
+          workflow=${workflow##*/}
+          if ! runs=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/$workflow/runs?branch=main&event=push&per_page=100"); then
+            echo "::error::Could not list the runs of $workflow to check for a newer commit. Check that the job has actions: read, then re-run."
+            exit 1
+          fi
+          if ! newer=$(jq -er --argjson n "$GITHUB_RUN_NUMBER" --arg sha "$GITHUB_SHA" \
+            '[.workflow_runs[] | select(.run_number > $n and .head_sha != $sha)] | max_by(.run_number) // {} | "\(.head_sha // "") \(.run_number // "")"' <<< "$runs"); then
+            echo "::error::Could not read the runs of $workflow to check for a newer commit."
+            exit 1
+          fi
+          read -r sha number <<< "$newer" || true
+          if [ -n "$sha" ]; then
+            echo "::error::This run deploys $GITHUB_SHA, but main has the newer commit $sha with its own run #$number. Re-running this one would roll $ENVIRONMENT_NAME back; re-run run #$number instead, or run this workflow on main. To roll back, revert on main."
+            exit 1
+          fi
 
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       - uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4.3.0
@@ -211,7 +308,8 @@ jobs:
     environment:
       name: production
       url: https://account.appelent.nl
-    permissions: { contents: read }
+    # actions: read lets the stale re-run guard list deploy.yml's runs.
+    permissions: { contents: read, actions: read }
     env:
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
       CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
@@ -232,6 +330,36 @@ jobs:
         run: |
           echo "::error::Deploys run from main only (got ${GITHUB_REF})."
           exit 1
+
+      # "Re-run jobs" on an older run keeps its older commit, which would put an
+      # older Worker back. Fail a re-run when a newer commit on main has its own
+      # push run of deploy.yml. GitHub starts no run for a push that only
+      # touches paths-ignore, so a failed deploy can still be retried after such
+      # commits. A first attempt is never blocked. "Re-run failed jobs" can
+      # re-run a production job alone, so every job guards itself.
+      - name: Guard stale re-run
+        if: github.run_attempt != '1'
+        working-directory: .
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ENVIRONMENT_NAME: production (account.appelent.nl)
+        run: |
+          workflow=${GITHUB_WORKFLOW_REF%@*}
+          workflow=${workflow##*/}
+          if ! runs=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/$workflow/runs?branch=main&event=push&per_page=100"); then
+            echo "::error::Could not list the runs of $workflow to check for a newer commit. Check that the job has actions: read, then re-run."
+            exit 1
+          fi
+          if ! newer=$(jq -er --argjson n "$GITHUB_RUN_NUMBER" --arg sha "$GITHUB_SHA" \
+            '[.workflow_runs[] | select(.run_number > $n and .head_sha != $sha)] | max_by(.run_number) // {} | "\(.head_sha // "") \(.run_number // "")"' <<< "$runs"); then
+            echo "::error::Could not read the runs of $workflow to check for a newer commit."
+            exit 1
+          fi
+          read -r sha number <<< "$newer" || true
+          if [ -n "$sha" ]; then
+            echo "::error::This run deploys $GITHUB_SHA, but main has the newer commit $sha with its own run #$number. Re-running this one would roll $ENVIRONMENT_NAME back; re-run run #$number instead, or run this workflow on main. To roll back, revert on main."
+            exit 1
+          fi
 
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       - uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4.3.0
