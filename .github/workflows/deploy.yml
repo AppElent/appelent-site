@@ -45,8 +45,7 @@ jobs:
     # actions: read lets the stale re-run guard list deploy.yml's runs.
     permissions: { contents: read, actions: read }
     env:
-      # Scoped to the `staging` GitHub Environment.
-      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      # Secrets go on the steps that use them (deployments.md 3.3.0).
       CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
       # The custom domain. Staging has no workers.dev URL to fall back to.
       SMOKE_URL: ${{ vars.SMOKE_URL || 'https://www-stg.appelent.nl' }}
@@ -100,6 +99,8 @@ jobs:
         working-directory: .
 
       - name: Check environment
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
         run: |
           missing=""
           [ -n "$CLOUDFLARE_API_TOKEN" ] || missing="$missing CLOUDFLARE_API_TOKEN (secret)"
@@ -118,6 +119,8 @@ jobs:
         run: node scripts/guard-worker.ts staging "$EXPECTED_WORKER"
 
       - name: Deploy Worker
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
         run: pnpm exec wrangler deploy --env staging
 
       - name: Smoke check
@@ -133,8 +136,7 @@ jobs:
     # actions: read lets the stale re-run guard list deploy.yml's runs.
     permissions: { contents: read, actions: read }
     env:
-      # Scoped to the `production` GitHub Environment.
-      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      # Secrets go on the steps that use them (deployments.md 3.3.0).
       CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
       SMOKE_URL: ${{ vars.WWW_SMOKE_URL || 'https://appelent.nl' }}
       EXPECTED_WORKER: appelent-www
@@ -187,6 +189,8 @@ jobs:
         working-directory: .
 
       - name: Check environment
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
         run: |
           missing=""
           [ -n "$CLOUDFLARE_API_TOKEN" ] || missing="$missing CLOUDFLARE_API_TOKEN (secret)"
@@ -207,6 +211,8 @@ jobs:
         run: node scripts/guard-worker.ts production "$EXPECTED_WORKER"
 
       - name: Deploy Worker
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
         run: pnpm exec wrangler deploy
 
       - name: Smoke check
@@ -226,7 +232,7 @@ jobs:
     # actions: read lets the stale re-run guard list deploy.yml's runs.
     permissions: { contents: read, actions: read }
     env:
-      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      # Secrets go on the steps that use them (deployments.md 3.3.0).
       CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
       VITE_CLERK_PUBLISHABLE_KEY: ${{ vars.VITE_CLERK_PUBLISHABLE_KEY }}
       VITE_GATHER_CONVEX_URL: ${{ vars.VITE_GATHER_CONVEX_URL }}
@@ -286,6 +292,8 @@ jobs:
 
       # Every name in env.manifest.ts for staging, present in this job.
       - name: Check environment
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
         run: node scripts/env.mjs check staging --ci
 
       - run: pnpm build
@@ -296,6 +304,8 @@ jobs:
         run: node scripts/guard-worker.ts "$EXPECTED_WORKER"
 
       - name: Deploy Worker
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
         run: pnpm exec wrangler deploy
 
       - name: Smoke check
@@ -311,7 +321,7 @@ jobs:
     # actions: read lets the stale re-run guard list deploy.yml's runs.
     permissions: { contents: read, actions: read }
     env:
-      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      # Secrets go on the steps that use them (deployments.md 3.3.0).
       CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
       VITE_CLERK_PUBLISHABLE_KEY: ${{ vars.VITE_CLERK_PUBLISHABLE_KEY }}
       VITE_GATHER_CONVEX_URL: ${{ vars.VITE_GATHER_CONVEX_URL }}
@@ -370,6 +380,8 @@ jobs:
 
       # Every name in env.manifest.ts for production, present in this job.
       - name: Check environment
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
         run: node scripts/env.mjs check production --ci
 
       - run: pnpm build
@@ -379,6 +391,8 @@ jobs:
         run: node scripts/guard-worker.ts "$EXPECTED_WORKER"
 
       - name: Deploy Worker
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
         run: pnpm exec wrangler deploy
 
       - name: Smoke check
