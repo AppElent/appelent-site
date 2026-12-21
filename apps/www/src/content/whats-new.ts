@@ -21,6 +21,7 @@ import {
   type ShownStage,
   shownStage,
   type WeekDigest,
+  weekDate,
 } from '../../../account/src/whats-new/digest.ts'
 import type { Locale } from '../i18n/index.ts'
 import { origin } from '../routes.ts'
@@ -68,11 +69,13 @@ export function latestNews(
   weeks: readonly WeekDigest[],
   count = newsPerApp,
 ): NewsItem[] {
-  // A week split per release lists its newest release first.
+  // A week split per release lists its newest release first: by the date it
+  // shows, then by version.
   return [...weeks]
     .sort(
       (a, b) =>
         b.week.localeCompare(a.week) ||
+        weekDate(b).localeCompare(weekDate(a)) ||
         compareVersions(b.version ?? '0.0.0', a.version ?? '0.0.0'),
     )
     .flatMap((w) =>

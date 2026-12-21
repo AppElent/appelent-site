@@ -7,8 +7,9 @@
 //       The user-facing rows no digest has handled yet, per app and week
 //       file, as JSON. Default: from the Monday four weeks back. A week whose
 //       rows went into more than one release gets one key per release:
-//       `<week>` for the newest, `<week>.v<version>` for an older version,
-//       `<week>.web-<YYYY-MM-DD>` for another web-only deploy.
+//       `<week>` for the first, `<week>.v<version>` or
+//       `<week>.web-<YYYY-MM-DD>` for another. A release keeps its file; a
+//       change without a version waits until it is on the web.
 //   pnpm whats-new shot <app> <week> <slug> <url-or-file>
 //       Copies one screenshot into content/whats-new/<app>/img/, resized to
 //       WebP under 150 KB, and prints the `screenshots[]` entry to paste.
@@ -38,6 +39,7 @@ import {
   MAX_SCREENSHOT_BYTES,
   type Stage,
   stages,
+  weekOfFile,
   weekStart,
 } from '../src/whats-new/digest.ts'
 
@@ -147,33 +149,50 @@ export function releaseOf(row: ChangelogRow): string | null {
 }
 
 /**
- * The week file each row of one week goes in, one file per release. The
- * newest release keeps `<week>`; an older version gets `<week>.v<version>`, a
- * web deploy that is not the newest release `<week>.web-<YYYY-MM-DD>`. Pass
- * every row of the week, handled ones too, so the newest is the same each day.
+ * The week file each row of one week goes in, one file per release, or null
+ * for a row without a version that is not on the web yet (it waits). A
+ * release keeps the file it already has in `sources`, so a file never changes
+ * release. A new release takes `<week>` while no release has it (the newest
+ * first), else `<week>.v<version>` or `<week>.web-<YYYY-MM-DD>`. Pass every
+ * user-facing row of the week, handled ones too.
  */
 export function releaseFiles(
   week: string,
   rows: readonly ChangelogRow[],
-): Map<ChangelogRow, string> {
-  const versions = rows
-    .map((row) => row.version)
-    .filter((v): v is string => typeof v === 'string')
-    .sort(compareVersions)
-  const webDays = rows
-    .filter((row) => !row.version)
-    .map(webDay)
-    .filter((d): d is string => d !== null)
-    .sort()
-  // A versioned week names its file after the newest version; a web-only week
-  // after its last deploy.
-  const newest =
-    versions.at(-1) ?? (webDays.length ? `web-${webDays.at(-1)}` : null)
+  sources: Record<string, readonly string[]> = {},
+): Map<ChangelogRow, string | null> {
+  const fileOf = new Map<string, string>()
+  for (const [file, ids] of Object.entries(sources))
+    if (weekOfFile(file) === week) for (const id of ids) fileOf.set(id, file)
+  const files = new Map<string, string>()
+  for (const row of rows) {
+    const release = releaseOf(row)
+    const file = fileOf.get(row.id)
+    if (release && file && !files.has(release)) files.set(release, file)
+  }
+  const newestFirst = [
+    ...new Set(rows.map(releaseOf).filter((r): r is string => r !== null)),
+  ].sort((a, b) => {
+    const web = (r: string) => r.startsWith('web-')
+    if (web(a) !== web(b)) return web(a) ? 1 : -1
+    return web(a) ? b.localeCompare(a) : compareVersions(b, a)
+  })
+  for (const release of newestFirst) {
+    if (files.has(release)) continue
+    const taken = new Set(files.values())
+    files.set(
+      release,
+      !taken.has(week)
+        ? week
+        : release.startsWith('web-')
+          ? `${week}.${release}`
+          : `${week}.v${release}`,
+    )
+  }
   return new Map(
     rows.map((row) => {
       const release = releaseOf(row)
-      if (release === null || release === newest) return [row, week]
-      return [row, row.version ? `${week}.v${release}` : `${week}.${release}`]
+      return [row, release ? (files.get(release) ?? week) : null]
     }),
   )
 }
@@ -189,7 +208,8 @@ export function mixedReleases(rows: readonly ChangelogRow[]): string[] {
 export function pending(rows: ChangelogRow[], since: string) {
   const out: Record<string, Record<string, unknown[]>> = {}
   for (const app of appIds) {
-    const handled = new Set(Object.values(readSources(app)).flat())
+    const sources = readSources(app)
+    const handled = new Set(Object.values(sources).flat())
     // Every user-facing row of a week, handled or not, decides its file names.
     const byWeek = new Map<string, ChangelogRow[]>()
     for (const row of rows) {
@@ -198,8 +218,9 @@ export function pending(rows: ChangelogRow[], since: string) {
       byWeek.set(week, [...(byWeek.get(week) ?? []), row])
     }
     for (const [week, list] of byWeek) {
-      for (const [row, file] of releaseFiles(week, list)) {
-        if (handled.has(row.id) || row.mergedAt.slice(0, 10) < since) continue
+      for (const [row, file] of releaseFiles(week, list, sources)) {
+        if (file === null || handled.has(row.id)) continue
+        if (row.mergedAt.slice(0, 10) < since) continue
         out[app] ??= {}
         out[app][file] ??= []
         out[app][file].push({
@@ -230,8 +251,11 @@ export function sync(rows: ChangelogRow[]): {
     for (const [name, ids] of Object.entries(sources)) {
       const path = join(CONTENT, app, `${name}.json`)
       if (!existsSync(path)) continue
-      const found = ids.map((id) => byId.get(id)).filter((r) => r !== undefined)
-      const versions = mixedReleases(found.filter((row) => row.userFacing))
+      // Developer-only rows are listed but never decide what readers see.
+      const found = ids
+        .map((id) => byId.get(id))
+        .filter((r): r is ChangelogRow => r?.userFacing === true)
+      const versions = mixedReleases(found)
       if (versions.length)
         mixed.push(`${app}/${name}.json: ${versions.join(', ')}`)
       const facts = weekFacts(found)

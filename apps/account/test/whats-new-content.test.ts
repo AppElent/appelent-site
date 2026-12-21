@@ -139,27 +139,23 @@ describe('one file per release', () => {
       version,
       stages: { web: web ? { at: web } : null },
     }) as ChangelogRow
-  const files = (rows: ChangelogRow[]) => [
-    ...releaseFiles('2026-W48', rows).values(),
+  const files = (rows: ChangelogRow[], sources = {}) => [
+    ...releaseFiles('2026-W48', rows, sources).values(),
   ]
 
-  it('sends an older version of the week to its own file', () => {
+  it('sends an older version of a new week to its own file', () => {
     const rows = [row('a', '1.1.0'), row('b', '1.0.0')]
     expect(files(rows)).toEqual(['2026-W48', '2026-W48.v1.0.0'])
     expect(mixedReleases(rows)).toEqual(['1.0.0', '1.1.0'])
   })
 
-  it('makes each web-only deploy its own release', () => {
+  it('makes each web-only deploy its own release, and waits for the web', () => {
     const rows = [
       row('a', null, '2026-11-23T09:00:00Z'),
       row('b', null, '2026-11-25T09:00:00Z'),
       row('c', null, null),
     ]
-    expect(files(rows)).toEqual([
-      '2026-W48.web-2026-11-23',
-      '2026-W48',
-      '2026-W48',
-    ])
+    expect(files(rows)).toEqual(['2026-W48.web-2026-11-23', '2026-W48', null])
     expect(mixedReleases(rows)).toEqual(['web-2026-11-23', 'web-2026-11-25'])
   })
 
@@ -168,11 +164,20 @@ describe('one file per release', () => {
     expect(files(rows)).toEqual(['2026-W48', '2026-W48.web-2026-11-24'])
   })
 
-  it('names files from the whole week, handled rows included', () => {
-    // Read once with only the 1.0.0 row left, it would take `2026-W48`.
-    const rows = [row('a', '1.1.0'), row('b', '1.0.0')]
-    expect(releaseFiles('2026-W48', rows).get(rows[1] as ChangelogRow)).toBe(
-      '2026-W48.v1.0.0',
-    )
+  it('keeps a written release in its file', () => {
+    // Monday's deploy is written up in 2026-W48; Wednesday's gets its own.
+    const monday = row('a', null, '2026-11-23T09:00:00Z')
+    const wednesday = row('b', null, '2026-11-25T09:00:00Z')
+    expect(files([monday, wednesday], { '2026-W48': ['a'] })).toEqual([
+      '2026-W48',
+      '2026-W48.web-2026-11-25',
+    ])
+    // A new 1.0.0 row joins the existing 1.0 file, whatever else is handled.
+    expect(
+      files([row('c', '1.1.0'), row('d', '1.0.0'), row('e', '1.0.0')], {
+        '2026-W48': ['c'],
+        '2026-W48.v1.0.0': ['d'],
+      }),
+    ).toEqual(['2026-W48', '2026-W48.v1.0.0', '2026-W48.v1.0.0'])
   })
 })

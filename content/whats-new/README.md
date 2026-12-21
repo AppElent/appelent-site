@@ -27,10 +27,11 @@ every week reached, and its date the newest week's. `releasesOf` in
 
 So the weekly files stay the unit you write. A file holds one release: when a
 week's changes went into more than one release, the week gets one file per
-release, `<yyyy>-W<ww>.json` for the newest, `<yyyy>-W<ww>.v<version>.json` for
-an older version and `<yyyy>-W<ww>.web-<YYYY-MM-DD>.json` for another web-only
-deploy (`pending` already lists the rows that way, and `sync` warns about a
-file that mixes releases). The existing files map onto releases 1.0
+release: `<yyyy>-W<ww>.json` for the first, then `<yyyy>-W<ww>.v<version>.json`
+or `<yyyy>-W<ww>.web-<YYYY-MM-DD>.json`. A release keeps its file once
+written. `pending` already lists the rows that way (a change without a version
+waits until it is on the web), and `sync` warns about a file that mixes
+releases. Release facts come from the user-facing rows only. The existing files map onto releases 1.0
 and 1.1 through their `version`; only 2026-W48, which had both, was split.
 
 ```

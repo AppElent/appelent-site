@@ -58,6 +58,20 @@ describe('latestNews', () => {
       '2026-W47',
     ])
   })
+
+  it('takes a week’s web deploys newest first', () => {
+    const deploy = (since: string, title: string) => ({
+      ...week('2026-W48', [title]),
+      since,
+    })
+    const items = latestNews([
+      deploy('2026-11-26', 'thu'),
+      deploy('2026-11-23', 'mon'),
+      deploy('2026-11-24', 'tue'),
+      deploy('2026-11-25', 'wed'),
+    ])
+    expect(items.map((i) => i.title.en)).toEqual(['thu', 'wed', 'tue'])
+  })
 })
 
 describe('readWeeks', () => {
