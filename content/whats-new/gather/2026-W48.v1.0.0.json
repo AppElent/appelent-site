@@ -14,7 +14,26 @@
         "nl": "Taken, notities, de maaltijdplanner en gedeelde kosten werken nu ook op de website, in dezelfde stijl als de telefoon. Start laat de dag van je groep zien.",
         "en": "Tasks, notes, the meal planner and shared costs now work on the website too, in the phone's style. Start shows your group's day."
       },
-      "screenshots": []
+      "screenshots": [
+        {
+          "file": "2026-w48-web-start.webp",
+          "width": 390,
+          "height": 844,
+          "alt": {
+            "nl": "Start op het web met de dag van een voorbeeldhuishouden: te late taken en wat er vandaag gebeurde",
+            "en": "Start on the web with a sample household's day: overdue tasks and what happened today"
+          }
+        },
+        {
+          "file": "2026-w48-web-recipes.webp",
+          "width": 390,
+          "height": 844,
+          "alt": {
+            "nl": "De receptenlijst op het web, met sterren en labels per recept",
+            "en": "The recipe list on the web, with stars and labels for each recipe"
+          }
+        }
+      ]
     },
     {
       "title": {
