@@ -9,6 +9,7 @@ import {
   type NewsAppId,
   newsApps,
   releaseAnchor,
+  releaseStage,
   whatsNewPaths,
 } from '../content/whats-new.ts'
 import { fmt, type Locale } from '../i18n/index.ts'
@@ -44,14 +45,16 @@ function releaseTitle(ctx: PageContext, release: Release): string {
 
 function releaseSection(
   ctx: PageContext,
+  app: NewsAppId,
   release: Release,
   media: NewsMedia,
 ): Html {
   const { locale } = ctx
   const t = ctx.copy.whatsNew
   const id = releaseAnchor(release)
-  const stage = release.stage
-    ? fmt(t.stages[release.stage], { date: formatDate(release.date, locale) })
+  const shown = releaseStage(app, release)
+  const stage = shown
+    ? fmt(t.stages[shown], { date: formatDate(release.date, locale) })
     : t.stages.coming
   return html`<section class="card release" id="${id}" aria-labelledby="${id}-title">
 <div class="release-head">
@@ -118,7 +121,7 @@ ${media.icon ? html`<img class="app-icon" src="${media.icon}" alt="" width="64" 
 </div>
 ${
   releases.length
-    ? html`<div class="releases">${releases.map((r) => releaseSection(ctx, r, media))}</div>`
+    ? html`<div class="releases">${releases.map((r) => releaseSection(ctx, app, r, media))}</div>`
     : html`<section class="card"><p class="muted">${fmt(t.empty, { app: name })}</p></section>`
 }
 </div>`

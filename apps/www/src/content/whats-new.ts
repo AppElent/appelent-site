@@ -12,10 +12,14 @@ import { readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import {
+  compareVersions,
+  isWeekFile,
   type Localized,
   parseWeek,
   type Release,
   releasesOf,
+  type ShownStage,
+  shownStage,
   type WeekDigest,
 } from '../../../account/src/whats-new/digest.ts'
 import type { Locale } from '../i18n/index.ts'
@@ -44,8 +48,6 @@ export const whatsNewDir = fileURLToPath(
   new URL('../../../../content/whats-new/', import.meta.url),
 )
 
-const WEEK_FILE = /^\d{4}-W\d{2}\.json$/
-
 /** Every week file of one app that the portal would show. */
 export function readWeeks(dir: string, app: NewsAppId): WeekDigest[] {
   let files: string[]
@@ -54,15 +56,11 @@ export function readWeeks(dir: string, app: NewsAppId): WeekDigest[] {
   } catch {
     return []
   }
-  return files
-    .filter((file) => WEEK_FILE.test(file))
-    .flatMap((file) => {
-      const raw: unknown = JSON.parse(
-        readFileSync(join(dir, app, file), 'utf8'),
-      )
-      const { digest, problems } = parseWeek(raw, file.replace(/\.json$/, ''))
-      return problems.length === 0 ? [digest] : []
-    })
+  return files.filter(isWeekFile).flatMap((file) => {
+    const raw: unknown = JSON.parse(readFileSync(join(dir, app, file), 'utf8'))
+    const { digest, problems } = parseWeek(raw, file.replace(/\.json$/, ''))
+    return problems.length === 0 ? [digest] : []
+  })
 }
 
 /** The newest `count` new items, newest week first, in the week's own order. */
@@ -70,8 +68,13 @@ export function latestNews(
   weeks: readonly WeekDigest[],
   count = newsPerApp,
 ): NewsItem[] {
+  // A week split per release lists its newest release first.
   return [...weeks]
-    .sort((a, b) => b.week.localeCompare(a.week))
+    .sort(
+      (a, b) =>
+        b.week.localeCompare(a.week) ||
+        compareVersions(b.version ?? '0.0.0', a.version ?? '0.0.0'),
+    )
     .flatMap((w) =>
       w.new.map((item) => ({
         week: w.week,
@@ -114,6 +117,14 @@ export const releaseImages = (releases: readonly Release[]): string[] => [
   ),
 ]
 
+/** Whether the app is live in the App Store; until then a store build is TestFlight. */
+export const inAppStore = (app: NewsAppId) =>
+  apps.find((a) => a.id === app)?.appStore === 'live'
+
+/** The stage a release shows on the page and in the feed. */
+export const releaseStage = (app: NewsAppId, release: Release) =>
+  shownStage(release.stage, inAppStore(app))
+
 /** The public What's new page of an app. */
 export function whatsNewPaths(app: NewsAppId): Record<Locale, string> {
   return { nl: `/apps/${app}/whats-new`, en: `/en/apps/${app}/whats-new` }
@@ -151,7 +162,12 @@ export interface Feed {
   releases: {
     id: string
     version: string | null
-    stage: Release['stage']
+    /**
+     * How far every change got: `web`, `app` (an app update), `testflight`
+     * (a store build, while the app is not in the App Store), `store` (in the
+     * App Store), or null: not out yet.
+     */
+    stage: ShownStage | null
     unreleased: boolean
     date: string
     page: Record<Locale, string>
@@ -189,7 +205,7 @@ export function feed(
     releases: releases.map((r) => ({
       id: r.id,
       version: r.version,
-      stage: r.stage,
+      stage: releaseStage(app, r),
       unreleased: r.unreleased,
       date: r.date,
       page: absolute(paths, `#${releaseAnchor(r)}`),

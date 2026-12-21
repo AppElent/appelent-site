@@ -1,0 +1,75 @@
+{
+  "week": "2026-W48",
+  "stage": "store",
+  "since": "2026-11-25",
+  "version": "1.0.0",
+  "unreleased": false,
+  "new": [
+    {
+      "title": {
+        "nl": "Een vernieuwde training",
+        "en": "A rebuilt workout screen"
+      },
+      "body": {
+        "nl": "Het trainingsscherm is opnieuw opgebouwd: je volgende set staat onderaan klaar, met je vorige keer ernaast, en de set-editor heeft grote cijfers.",
+        "en": "The workout screen is rebuilt: your next set waits at the bottom next to last time's numbers, and the set editor has large figures."
+      },
+      "screenshots": [
+        {
+          "file": "2026-w48-session-lift.webp",
+          "width": 796,
+          "height": 856,
+          "alt": {
+            "nl": "De training met de volgende set onderaan",
+            "en": "The workout with the next set at the bottom"
+          }
+        },
+        {
+          "file": "2026-w48-set-editor.webp",
+          "width": 796,
+          "height": 856,
+          "alt": {
+            "nl": "De set-editor met gewicht en herhalingen",
+            "en": "The set editor with weight and reps"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "nl": "Een notitie bij een set",
+        "en": "A note on a set"
+      },
+      "body": {
+        "nl": "Schrijf een korte notitie bij een set. Je ziet hem terug in de geschiedenis, de samenvatting en de export.",
+        "en": "Add a short note to a set. You see it again in the history, the recap and the export."
+      },
+      "screenshots": []
+    },
+    {
+      "title": {
+        "nl": "Naar je AppElent-account",
+        "en": "To your AppElent account"
+      },
+      "body": {
+        "nl": "Vanuit je accountinstellingen ga je met één tik naar je AppElent-account.",
+        "en": "From your account settings one tap takes you to your AppElent account."
+      },
+      "screenshots": []
+    }
+  ],
+  "fixed": [
+    {
+      "nl": "Sets die een assistent of ander toestel logt, vinken je geplande sets af in plaats van extra sets toe te voegen.",
+      "en": "Sets logged by an assistant or another device tick off your planned sets instead of adding extra ones."
+    },
+    {
+      "nl": "Steppers en de scores van een WOD passen netjes op kleine telefoons.",
+      "en": "Steppers and WOD scores fit neatly on small phones."
+    },
+    {
+      "nl": "Foutmeldingen bij inloggen en aanmelden zijn altijd Nederlands op een Nederlandse pagina.",
+      "en": "Sign-in and sign-up errors are always in Dutch on a Dutch page."
+    }
+  ]
+}

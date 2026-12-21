@@ -1,0 +1,99 @@
+{
+  "week": "2026-W48",
+  "stage": "store",
+  "since": "2026-11-25",
+  "version": "1.0.0",
+  "unreleased": false,
+  "new": [
+    {
+      "title": {
+        "nl": "Alles ook op het web",
+        "en": "Everything on the web too"
+      },
+      "body": {
+        "nl": "Taken, notities, de maaltijdplanner en gedeelde kosten werken nu ook op de website, in dezelfde stijl als de telefoon. Start laat de dag van je groep zien.",
+        "en": "Tasks, notes, the meal planner and shared costs now work on the website too, in the phone's style. Start shows your group's day."
+      },
+      "screenshots": [
+        {
+          "file": "2026-w48-web-start.webp",
+          "width": 390,
+          "height": 846,
+          "alt": {
+            "nl": "Start op het web",
+            "en": "Start on the web"
+          }
+        },
+        {
+          "file": "2026-w48-web-recipes.webp",
+          "width": 187,
+          "height": 406,
+          "alt": {
+            "nl": "Recepten op het web in de donkere modus",
+            "en": "Recipes on the web in dark mode"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "nl": "Sneller toevoegen en zoeken",
+        "en": "Faster adding and searching"
+      },
+      "body": {
+        "nl": "Notities, afspraken en boodschappen begin je in een invoerveld boven het toetsenbord. Zoeken verfijn je op module, wie, wanneer en status.",
+        "en": "Notes, events and groceries start in a composer above the keyboard. Narrow search by module, who, when and status."
+      },
+      "screenshots": [
+        {
+          "file": "2026-w48-note-composer.webp",
+          "width": 645,
+          "height": 1400,
+          "alt": {
+            "nl": "Een notitie typen boven het toetsenbord",
+            "en": "Typing a note above the keyboard"
+          }
+        },
+        {
+          "file": "2026-w48-search-filter.webp",
+          "width": 645,
+          "height": 1400,
+          "alt": {
+            "nl": "Zoeken in taken met filters",
+            "en": "Searching tasks with filters"
+          }
+        }
+      ]
+    }
+  ],
+  "fixed": [
+    {
+      "nl": "Taken, Boodschappen, Maaltijdplanner en Babylog hebben een tandwiel met hun eigen instellingen.",
+      "en": "Tasks, Groceries, Meal planner and Baby log have a gear with their own settings."
+    },
+    {
+      "nl": "Een groep heeft een tijdzone, zodat \"vandaag\" voor iedereen hetzelfde is.",
+      "en": "A group has a time zone, so \"today\" is the same for everyone."
+    },
+    {
+      "nl": "Zoeken vindt ook oude notities, recepten, taken en afspraken.",
+      "en": "Search also finds old notes, recipes, tasks and events."
+    },
+    {
+      "nl": "Schud je telefoon of tik op Probleem melden om feedback te sturen.",
+      "en": "Shake your phone or tap Report a problem to send feedback."
+    },
+    {
+      "nl": "Scrollen door de agenda volgt je vinger en schiet niet meer jaren door.",
+      "en": "Scrolling the agenda follows your finger instead of racing through years."
+    },
+    {
+      "nl": "Met VoiceOver kun je items verplaatsen en hoor je waar ze terechtkomen.",
+      "en": "With VoiceOver you can move items and hear where they went."
+    },
+    {
+      "nl": "Het weekmenu noemt mensen bij hun voornaam, en meer afkeuren worden herkend.",
+      "en": "The week menu names people by their first name, and more dislikes are recognised."
+    }
+  ]
+}

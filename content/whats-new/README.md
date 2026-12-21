@@ -19,19 +19,25 @@ Where they show:
 
 A release is every week file with the same `version` (the version `sync`
 stamps from the changelog: the app version the changes ship in). A week without
-a version is a web-only release of its date. Inside a release each week shows
+a version is a web-only release, named after the day its last change reached
+the web: the web changes of one week are one web update. Inside a release each week shows
 only as its date (`since`, the day it reached its stage, else the Sunday that
 ends the week); weeks with the same date merge. The release's stage is the one
 every week reached, and its date the newest week's. `releasesOf` in
 `apps/account/src/whats-new/digest.ts` does this for every reader.
 
-So the weekly files stay the unit you write, and no week was migrated: the
-existing files map onto releases 1.0 and 1.1 through their `version`.
+So the weekly files stay the unit you write. A file holds one release: when a
+week's changes went into more than one version, the week gets one file per
+release, `<yyyy>-W<ww>.json` for the newest and `<yyyy>-W<ww>.v<version>.json`
+for each older one (`pending` already lists the rows that way, and `sync` warns
+about a file that mixes versions). The existing files map onto releases 1.0
+and 1.1 through their `version`; only 2026-W48, which had both, was split.
 
 ```
-content/whats-new/<app>/<yyyy>-W<ww>.json   the digest the page shows (nl and en)
-content/whats-new/<app>/img/*.webp          its screenshots, under 150 KB each
-content/whats-new/<app>/sources.json        week -> changelog row ids it covers
+content/whats-new/<app>/<yyyy>-W<ww>.json             the digest the page shows (nl and en)
+content/whats-new/<app>/<yyyy>-W<ww>.v<version>.json  an older release of that week
+content/whats-new/<app>/img/*.webp                    its screenshots, under 150 KB each
+content/whats-new/<app>/sources.json                  file name -> changelog row ids it covers
 ```
 
 `<app>` is `gather`, `foundry`, `fairway`, `arcade` or `helm`. Helm has no
@@ -64,7 +70,10 @@ site's own origin, no hotlinking). `sources.json` is never bundled.
 
 `stage`, `since`, `version` and `unreleased` are written by `pnpm whats-new
 sync`; never edit them by hand. `stage` is what every change of the week
-reached: `web` (production web app), `app` (production app update) or `store`.
+reached: `web` (production web app), `app` (production app update) or `store`
+(a store build). A store build reads as "in the TestFlight beta" until the app
+is live in the App Store (`appStore` in `apps/www/src/content/apps.ts`), then as
+"in the App Store".
 
 ## Writing rules
 
@@ -85,7 +94,7 @@ reached: `web` (production web app), `app` (production app update) or `store`.
 From the repository root, with developer-home's `changelog.json` downloaded:
 
 ```sh
-pnpm whats-new pending changelog.json        # new rows per app and week
+pnpm whats-new pending changelog.json        # new rows per app and week file
 pnpm whats-new shot gather 2026-W48 slug URL # one screenshot, prints its entry
 # write or extend the week files, add every handled row id to sources.json
 pnpm whats-new sync changelog.json           # stage, since, version
@@ -93,8 +102,9 @@ pnpm verify                                  # the content test checks it all
 ```
 
 Then open a pull request `docs(whats-new): <app> digest <week>`, tier `low`.
-`sync` puts each week in its release; when an app version reaches the App
-Store, its weeks move from "on the web" to "in the App Store" by themselves.
+`sync` puts each week in its release; when an app version gets a store build,
+its weeks move from "on the web" to "in the TestFlight beta" (or "in the App
+Store", once the app is live there) by themselves.
 A new version starts a new release on the page: no other step.
 
 ## The feed
@@ -131,7 +141,8 @@ a five-minute cache. Schema 1 (`apps/www/src/content/whats-new.ts`, `Feed`):
 ```
 
 `releases` is newest first. `id` is the version, or `web-YYYY-MM-DD` for a
-web-only release (then `version` is null). `stage` is `web`, `app`, `store`
-or null (not out yet). An app shows the release of its own version once after
+web-only release (then `version` is null). `stage` is `web`, `app`,
+`testflight` (a store build while the app is not in the App Store), `store` (in
+the App Store) or null (not out yet). An app shows the release of its own version once after
 an update, and the whole list in its settings, linking to `page` for the rest.
 Adding fields keeps schema 1; anything else raises it.

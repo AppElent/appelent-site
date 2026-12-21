@@ -441,6 +441,7 @@ export const en = {
     stages: {
       web: 'On the web since {date}',
       app: 'In the app since {date}',
+      testflight: 'In the TestFlight beta since {date}',
       store: 'In the App Store since {date}',
       coming: 'Coming soon',
     },

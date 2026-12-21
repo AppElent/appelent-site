@@ -91,6 +91,10 @@ const nl = {
         since ? `Op het web sinds ${since}` : 'Op het web',
       app: (since: string | null) =>
         since ? `In de app sinds ${since}` : 'In de app',
+      testflight: (since: string | null) =>
+        since
+          ? `In de TestFlight-beta sinds ${since}`
+          : 'In de TestFlight-beta',
       store: (since: string | null) =>
         since ? `In de App Store sinds ${since}` : 'In de App Store',
     },
@@ -239,6 +243,10 @@ const en: Messages = {
     stage: {
       web: (since) => (since ? `On the web since ${since}` : 'On the web'),
       app: (since) => (since ? `In the app since ${since}` : 'In the app'),
+      testflight: (since) =>
+        since
+          ? `In the TestFlight beta since ${since}`
+          : 'In the TestFlight beta',
       store: (since) =>
         since ? `In the App Store since ${since}` : 'In the App Store',
     },

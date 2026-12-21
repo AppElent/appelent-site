@@ -8,12 +8,18 @@ import {
   appIds,
   type ChangelogRow,
   CONTENT,
+  mixedVersions,
+  releaseFiles,
   weekFacts,
 } from '../scripts/whats-new.ts'
-import { MAX_SCREENSHOT_BYTES, parseWeek } from '../src/whats-new/digest.ts'
+import {
+  isWeekFile,
+  MAX_SCREENSHOT_BYTES,
+  parseWeek,
+} from '../src/whats-new/digest.ts'
 
 const weekFiles = (app: string) =>
-  readdirSync(join(CONTENT, app)).filter((f) => /^\d{4}-W\d{2}\.json$/.test(f))
+  readdirSync(join(CONTENT, app)).filter(isWeekFile)
 
 describe.each(appIds)('content/whats-new/%s', (app) => {
   const dir = join(CONTENT, app)
@@ -56,7 +62,7 @@ describe.each(appIds)('content/whats-new/%s', (app) => {
       expect(keys, `${app}/${file}`).toContain(file.replace('.json', ''))
     }
     for (const key of keys) {
-      expect(key).toMatch(/^\d{4}-W\d{2}$/)
+      expect(isWeekFile(`${key}.json`), key).toBe(true)
     }
   })
 })
@@ -119,5 +125,21 @@ describe('weekFacts', () => {
       version: '1.1.0',
       unreleased: false,
     })
+  })
+})
+
+describe('one file per release', () => {
+  const row = (id: string, version: string | null) =>
+    ({ id, version }) as ChangelogRow
+
+  it('sends an older version of the week to its own file', () => {
+    const rows = [row('a', '1.1.0'), row('b', '1.0.0'), row('c', null)]
+    expect([...releaseFiles('2026-W48', rows).values()]).toEqual([
+      '2026-W48',
+      '2026-W48.v1.0.0',
+      '2026-W48',
+    ])
+    expect(mixedVersions(rows)).toEqual(['1.0.0', '1.1.0'])
+    expect(mixedVersions([row('a', '1.1.0'), row('c', null)])).toEqual([])
   })
 })

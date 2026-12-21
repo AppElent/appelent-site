@@ -28,8 +28,8 @@ const weeks: WeekDigest[] = [
   },
   {
     week: '2026-W46',
-    stage: null,
-    since: null,
+    stage: 'store',
+    since: '2026-11-15',
     version: '1.0.0',
     unreleased: false,
     new: [
@@ -83,6 +83,10 @@ describe('WhatsNew', () => {
     expect(within(newest).getByText('Links zijn beter leesbaar.')).toBeVisible()
 
     const older = screen.getByRole('region', { name: 'Versie 1.0' })
+    // Gather is not in the App Store yet: its store build is TestFlight.
+    expect(
+      within(older).getByText('In de TestFlight-beta sinds 15 nov'),
+    ).toBeVisible()
     expect(within(older).getByText('1 wijziging')).toBeVisible()
     expect(within(older).queryByText('Klantenkaarten')).not.toBeInTheDocument()
     await userEvent.click(

@@ -192,6 +192,11 @@ describe('an app’s What’s new page', () => {
       expect(newer).toBeGreaterThan(0)
       expect(older).toBeGreaterThan(newer)
       expect(out).toContain(`>${t.notInStore}<`)
+      // Gather is not in the App Store yet: its store build is TestFlight.
+      expect(out).toContain(
+        `>${t.stages.testflight.replace('{date}', formatDate('2026-11-25', locale))}<`,
+      )
+      expect(out).not.toContain(t.stages.store.replace(' {date}', ''))
       expect(out).toContain(
         `<time datetime="2026-12-11">${formatDate('2026-12-11', locale)}</time>`,
       )
@@ -236,6 +241,7 @@ describe('the feed', () => {
       'https://appelent.nl/assets/2026-w50-energy.webp',
     )
     expect(next?.updates[0]?.fixed).toEqual([text('Links are easier to read')])
+    expect(out.releases.map((r) => r.stage)).toEqual(['web', 'testflight'])
   })
 
   it('has a release for every committed app with digests, Helm included', () => {

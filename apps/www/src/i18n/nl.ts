@@ -402,6 +402,7 @@ export const nl = {
     stages: {
       web: 'Op het web sinds {date}',
       app: 'In de app sinds {date}',
+      testflight: 'In de TestFlight-beta sinds {date}',
       store: 'In de App Store sinds {date}',
       coming: 'Komt binnenkort',
     },

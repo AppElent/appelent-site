@@ -3,18 +3,20 @@
 // and from-date through the URL query.
 import { useNavigate, useSearch } from '@tanstack/react-router'
 import { useId, useState } from 'react'
+import { apps as siteApps } from '../../../www/src/content/apps.ts'
 import { useLocale, useMessages } from '../i18n/locale-context.tsx'
 import { formatShortDay, formatWeekDay } from '../i18n/messages.ts'
 import { type AppId, apps } from '../portal/apps.ts'
 import { digests, screenshotUrl } from '../whats-new/content.ts'
 import {
-  applyFilters,
   type Filters,
+  filterReleases,
   parseFilters,
   type Release,
   type ReleaseUpdate,
   releasesOf,
   shortVersion,
+  shownStage,
   type TypeFilter,
   toFilters,
   toSearch,
@@ -41,7 +43,8 @@ export function WhatsNew({
       replace: true,
     } as never)
 
-  const shown = applyFilters(weeks, filters)
+  // Grouped from every week first, so a filter never moves a release's date.
+  const shown = filterReleases(releasesOf(weeks), filters)
   const filtered =
     filters.type !== 'all' || filters.version !== null || filters.from !== null
 
@@ -74,7 +77,7 @@ export function WhatsNew({
           ) : null}
         </section>
       ) : (
-        releasesOf(shown).map((release, i) => (
+        shown.map((release, i) => (
           <ReleaseSection
             key={release.id}
             app={app}
@@ -170,6 +173,10 @@ function ReleaseSection({
   const headingId = useId()
   const bodyId = useId()
   const since = formatShortDay(release.date, locale)
+  const stage = shownStage(
+    release.stage,
+    siteApps.find((a) => a.id === app)?.appStore === 'live',
+  )
   const count = release.updates.reduce(
     (n, u) => n + u.new.length + u.fixed.length,
     0,
@@ -182,9 +189,7 @@ function ReleaseSection({
             ? t.releaseTitle(shortVersion(release.version))
             : t.webRelease(formatWeekDay(release.date, locale))}
         </h2>
-        {release.stage ? (
-          <span className="pill">{t.stage[release.stage](since)}</span>
-        ) : null}
+        {stage ? <span className="pill">{t.stage[stage](since)}</span> : null}
         {release.version && release.unreleased ? (
           <span className="muted news-meta">
             {t.versionLine(shortVersion(release.version), true)}
@@ -223,7 +228,10 @@ function Update({ app, update }: { app: AppId; update: ReleaseUpdate }) {
         <time dateTime={update.date}>{formatWeekDay(update.date, locale)}</time>
       </h3>
       {update.new.map((item) => (
-        <article key={item.title.en} className="card news-item">
+        <article
+          key={`${item.title.en}\n${item.body.en}`}
+          className="card news-item"
+        >
           <div className="news-item-text">
             <span className="news-label">{t.newLabel}</span>
             <h4 className="news-item-title">{item.title[locale]}</h4>
@@ -254,7 +262,7 @@ function Update({ app, update }: { app: AppId; update: ReleaseUpdate }) {
           <span className="news-label news-label-quiet">{t.fixedLabel}</span>
           <ul>
             {update.fixed.map((line) => (
-              <li key={line.en}>{line[locale]}</li>
+              <li key={`${line.en}\n${line.nl}`}>{line[locale]}</li>
             ))}
           </ul>
         </article>

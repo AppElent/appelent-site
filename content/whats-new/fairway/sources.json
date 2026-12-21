@@ -41,8 +41,6 @@
   ],
   "2026-W48": [
     "golf-app#172",
-    "golf-app#94",
-    "golf-app#119",
     "golf-app#170",
     "golf-app#167",
     "golf-app#162",
@@ -60,7 +58,11 @@
     "golf-app#151",
     "golf-app#150",
     "golf-app#149",
-    "golf-app#147",
+    "golf-app#147"
+  ],
+  "2026-W48.v1.0.0": [
+    "golf-app#94",
+    "golf-app#119",
     "golf-app#145",
     "golf-app#129",
     "golf-app#144",
