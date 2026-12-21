@@ -7,6 +7,7 @@
 //   the clean URL.
 // - `/account` 302s to account.appelent.nl; www.appelent.nl 301s to the apex.
 // - Unknown paths get the 404 page of the visitor's language, status 404.
+// - The apps' What's new feeds may be read from any origin (CORS).
 // - Cache and security headers on every response. Icon caching follows the
 //   developer-home apex-favicon Worker (a day), which this Worker absorbs.
 
@@ -37,6 +38,9 @@ const iconPaths = new Set([
   '/apple-touch-icon.png',
   '/icon-512.png',
 ])
+
+/** The apps' What's new feeds (APP-1947), read cross-origin by the web apps. */
+const feedPath = /^\/apps\/[a-z]+\/whats-new\.json$/
 
 const securityHeaders: Record<string, string> = {
   'Content-Security-Policy':
@@ -166,6 +170,9 @@ function withCache(response: Response, path: string): Response {
     out.headers.set('Cache-Control', 'public, max-age=31536000, immutable')
   } else if (iconPaths.has(path)) {
     out.headers.set('Cache-Control', 'public, max-age=86400')
+  } else if (feedPath.test(path)) {
+    out.headers.set('Cache-Control', 'public, max-age=300')
+    out.headers.set('Access-Control-Allow-Origin', '*')
   } else {
     out.headers.set('Cache-Control', 'public, max-age=0, must-revalidate')
   }

@@ -429,6 +429,26 @@ export const en = {
       },
     } satisfies Partial<Record<AppId, Record<string, FaqItem>>>,
   },
+  whatsNew: {
+    title: 'What’s new in {app}',
+    metaTitle: 'What’s new in {app} · AppElent',
+    description:
+      'Every release of {app}, newest first: what is new and what was fixed.',
+    lead: 'Every release, newest first. Only what you notice as a user.',
+    openWeb: 'Open {app}',
+    version: 'Version {version}',
+    webRelease: 'Web update of {date}',
+    stages: {
+      web: 'On the web since {date}',
+      app: 'In the app since {date}',
+      store: 'In the App Store since {date}',
+      coming: 'Coming soon',
+    },
+    notInStore: 'Not in the App Store yet',
+    newLabel: 'New',
+    fixedLabel: 'Fixed and improved',
+    empty: 'Nothing to report about {app} yet.',
+  },
   notFound: {
     eyebrow: '404',
     title: 'This page does not exist.',

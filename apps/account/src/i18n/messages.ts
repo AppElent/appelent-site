@@ -84,7 +84,8 @@ const nl = {
     versionOption: (v: string, coming: boolean) =>
       coming ? `${v} (komt nog)` : v,
     from: 'Vanaf',
-    weekOf: (day: string) => `Week van ${day}`,
+    releaseTitle: (v: string) => `Versie ${v}`,
+    webRelease: (day: string) => `Webupdate van ${day}`,
     stage: {
       web: (since: string | null) =>
         since ? `Op het web sinds ${since}` : 'Op het web',
@@ -98,8 +99,8 @@ const nl = {
     newLabel: 'Nieuw',
     fixedLabel: 'Opgelost en verbeterd',
     changes: (n: number) => (n === 1 ? '1 wijziging' : `${n} wijzigingen`),
-    showWeek: 'Toon deze week',
-    hideWeek: 'Verberg deze week',
+    showRelease: 'Toon deze versie',
+    hideRelease: 'Verberg deze versie',
     footnote:
       'Alleen wat je als gebruiker merkt. Bijgewerkt elke dag; screenshots komen uit de wijziging zelf.',
     empty: (app: string) => `Nog niets te melden over ${app}.`,
@@ -233,7 +234,8 @@ const en: Messages = {
     allVersions: 'All versions',
     versionOption: (v, coming) => (coming ? `${v} (coming)` : v),
     from: 'From',
-    weekOf: (day) => `Week of ${day}`,
+    releaseTitle: (v) => `Version ${v}`,
+    webRelease: (day) => `Web update of ${day}`,
     stage: {
       web: (since) => (since ? `On the web since ${since}` : 'On the web'),
       app: (since) => (since ? `In the app since ${since}` : 'In the app'),
@@ -245,8 +247,8 @@ const en: Messages = {
     newLabel: 'New',
     fixedLabel: 'Fixed and improved',
     changes: (n) => (n === 1 ? '1 change' : `${n} changes`),
-    showWeek: 'Show this week',
-    hideWeek: 'Hide this week',
+    showRelease: 'Show this version',
+    hideRelease: 'Hide this version',
     footnote:
       'Only what you notice as a user. Updated every day; screenshots come from the change itself.',
     empty: (app) => `Nothing to report about ${app} yet.`,

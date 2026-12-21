@@ -1,5 +1,6 @@
-// The "Wat is er nieuw" tab of an app page (APP-628): the weekly digests,
-// newest first, filtered by type, version and from-date through the URL query.
+// The "Wat is er nieuw" tab of an app page (APP-628): the weekly digests
+// grouped per release (APP-1947), newest first, filtered by type, version
+// and from-date through the URL query.
 import { useNavigate, useSearch } from '@tanstack/react-router'
 import { useId, useState } from 'react'
 import { useLocale, useMessages } from '../i18n/locale-context.tsx'
@@ -10,13 +11,15 @@ import {
   applyFilters,
   type Filters,
   parseFilters,
+  type Release,
+  type ReleaseUpdate,
+  releasesOf,
   shortVersion,
   type TypeFilter,
   toFilters,
   toSearch,
   versionsOf,
   type WeekDigest,
-  weekStart,
 } from '../whats-new/digest.ts'
 
 export function WhatsNew({
@@ -71,8 +74,13 @@ export function WhatsNew({
           ) : null}
         </section>
       ) : (
-        shown.map((week, i) => (
-          <Week key={week.week} app={app} week={week} open={i === 0} />
+        releasesOf(shown).map((release, i) => (
+          <ReleaseSection
+            key={release.id}
+            app={app}
+            release={release}
+            open={i === 0}
+          />
         ))
       )}
       <p className="news-foot muted">{t.footnote}</p>
@@ -146,13 +154,13 @@ function FilterBar({
   )
 }
 
-function Week({
+function ReleaseSection({
   app,
-  week,
+  release,
   open: openFirst,
 }: {
   app: AppId
-  week: WeekDigest
+  release: Release
   open: boolean
 }) {
   const t = useMessages().news
@@ -161,20 +169,25 @@ function Week({
   const open = openFirst !== toggled
   const headingId = useId()
   const bodyId = useId()
-  const since = week.since ? formatShortDay(week.since, locale) : null
-  const count = week.new.length + week.fixed.length
+  const since = formatShortDay(release.date, locale)
+  const count = release.updates.reduce(
+    (n, u) => n + u.new.length + u.fixed.length,
+    0,
+  )
   return (
     <section className="news-week" aria-labelledby={headingId}>
       <div className="news-week-head">
         <h2 id={headingId} className="news-week-title">
-          {t.weekOf(formatWeekDay(weekStart(week.week), locale))}
+          {release.version
+            ? t.releaseTitle(shortVersion(release.version))
+            : t.webRelease(formatWeekDay(release.date, locale))}
         </h2>
-        {week.stage ? (
-          <span className="pill">{t.stage[week.stage](since)}</span>
+        {release.stage ? (
+          <span className="pill">{t.stage[release.stage](since)}</span>
         ) : null}
-        {week.version ? (
+        {release.version && release.unreleased ? (
           <span className="muted news-meta">
-            {t.versionLine(shortVersion(week.version), week.unreleased)}
+            {t.versionLine(shortVersion(release.version), true)}
           </span>
         ) : null}
         {open ? null : (
@@ -183,45 +196,9 @@ function Week({
       </div>
       {open ? (
         <div id={bodyId} className="stack">
-          {week.new.map((item) => (
-            <article key={item.title.en} className="card news-item">
-              <div className="news-item-text">
-                <span className="news-label">{t.newLabel}</span>
-                <h3 className="news-item-title">{item.title[locale]}</h3>
-                <p className="muted">{item.body[locale]}</p>
-              </div>
-              {item.screenshots.length > 0 ? (
-                <div className="news-shots">
-                  {item.screenshots.map((shot) => {
-                    const src = screenshotUrl(app, shot.file)
-                    return src ? (
-                      <img
-                        key={shot.file}
-                        src={src}
-                        width={shot.width}
-                        height={shot.height}
-                        alt={shot.alt[locale]}
-                        loading="lazy"
-                        decoding="async"
-                      />
-                    ) : null
-                  })}
-                </div>
-              ) : null}
-            </article>
+          {release.updates.map((update) => (
+            <Update key={update.date} app={app} update={update} />
           ))}
-          {week.fixed.length > 0 ? (
-            <article className="card news-item news-fixed">
-              <span className="news-label news-label-quiet">
-                {t.fixedLabel}
-              </span>
-              <ul>
-                {week.fixed.map((line) => (
-                  <li key={line.en}>{line[locale]}</li>
-                ))}
-              </ul>
-            </article>
-          ) : null}
         </div>
       ) : null}
       <button
@@ -231,8 +208,57 @@ function Week({
         aria-controls={open ? bodyId : undefined}
         onClick={() => setToggled((v) => !v)}
       >
-        {open ? t.hideWeek : t.showWeek}
+        {open ? t.hideRelease : t.showRelease}
       </button>
     </section>
+  )
+}
+
+function Update({ app, update }: { app: AppId; update: ReleaseUpdate }) {
+  const t = useMessages().news
+  const { locale } = useLocale()
+  return (
+    <>
+      <h3 className="news-update-date muted">
+        <time dateTime={update.date}>{formatWeekDay(update.date, locale)}</time>
+      </h3>
+      {update.new.map((item) => (
+        <article key={item.title.en} className="card news-item">
+          <div className="news-item-text">
+            <span className="news-label">{t.newLabel}</span>
+            <h4 className="news-item-title">{item.title[locale]}</h4>
+            <p className="muted">{item.body[locale]}</p>
+          </div>
+          {item.screenshots.length > 0 ? (
+            <div className="news-shots">
+              {item.screenshots.map((shot) => {
+                const src = screenshotUrl(app, shot.file)
+                return src ? (
+                  <img
+                    key={shot.file}
+                    src={src}
+                    width={shot.width}
+                    height={shot.height}
+                    alt={shot.alt[locale]}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                ) : null
+              })}
+            </div>
+          ) : null}
+        </article>
+      ))}
+      {update.fixed.length > 0 ? (
+        <article className="card news-item news-fixed">
+          <span className="news-label news-label-quiet">{t.fixedLabel}</span>
+          <ul>
+            {update.fixed.map((line) => (
+              <li key={line.en}>{line[locale]}</li>
+            ))}
+          </ul>
+        </article>
+      ) : null}
+    </>
   )
 }

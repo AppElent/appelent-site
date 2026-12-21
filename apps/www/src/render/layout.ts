@@ -46,6 +46,8 @@ export function context(
 interface DocumentOptions {
   /** The page, or null for the 404 page (no alternates, noindex). */
   page: PageId | null
+  /** The page's path per locale, for a page that is not a `PageId` (an app's What's new). */
+  paths?: Record<Locale, string>
   title: string
   description: string
   main: Html
@@ -56,9 +58,10 @@ const themeColors = { light: '#f6f7fb', dark: '#12161f' }
 export function document(ctx: PageContext, options: DocumentOptions): string {
   const { locale, copy, assets } = ctx
   const { page } = options
-  const self = page ? origin + pagePaths[page][locale] : null
-  const xDefault = page
-    ? origin + (page === 'home' ? pagePaths.home.nl : pagePaths[page].en)
+  const paths = options.paths ?? (page ? pagePaths[page] : null)
+  const self = paths ? origin + paths[locale] : null
+  const xDefault = paths
+    ? origin + (page === 'home' ? pagePaths.home.nl : paths.en)
     : null
 
   const head = html`<meta charset="utf-8">
@@ -69,9 +72,9 @@ export function document(ctx: PageContext, options: DocumentOptions): string {
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="${themeColors.light}">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="${themeColors.dark}">
 ${
-  page
+  paths
     ? html`<link rel="canonical" href="${self}">
-${locales.map((l) => html`<link rel="alternate" hreflang="${l}" href="${origin + pagePaths[page][l]}">\n`)}<link rel="alternate" hreflang="x-default" href="${xDefault}">`
+${locales.map((l) => html`<link rel="alternate" hreflang="${l}" href="${origin + paths[l]}">\n`)}<link rel="alternate" hreflang="x-default" href="${xDefault}">`
     : html`<meta name="robots" content="noindex">`
 }
 <link rel="icon" href="/favicon.ico" sizes="32x32">
@@ -94,7 +97,7 @@ ${self ? html`<meta property="og:url" content="${self}">` : ''}
 ${head.__html}
 </head>
 <body>
-${header(ctx, page).__html}
+${header(ctx, page, paths).__html}
 <main id="main" class="wrap main">
 ${options.main.__html}
 </main>
@@ -104,14 +107,18 @@ ${footer(ctx).__html}
 `
 }
 
-function header(ctx: PageContext, page: PageId | null): Html {
+function header(
+  ctx: PageContext,
+  page: PageId | null,
+  paths: Record<Locale, string> | null,
+): Html {
   const { locale, copy, assets } = ctx
   const home = pagePaths.home[locale]
   const navColor = (target: PageId) => (page === target ? 'is-current' : '')
   const current = (target: PageId) =>
     page === target && target !== 'home' ? html` aria-current="page"` : ''
   // The 404 page has no counterpart, so its switch goes to each home page.
-  const switchTarget = (l: Locale) => pagePaths[page ?? 'home'][l]
+  const switchTarget = (l: Locale) => (paths ?? pagePaths.home)[l]
 
   return html`<a class="skip" href="#main">${copy.shell.skip}</a>
 <header class="wrap site-header">

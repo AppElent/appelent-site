@@ -18,7 +18,8 @@ const weekFiles = (app: string) =>
 describe.each(appIds)('content/whats-new/%s', (app) => {
   const dir = join(CONTENT, app)
 
-  it('has at least the backfilled weeks', () => {
+  // Helm joined after the backfill (APP-1947).
+  it.skipIf(app === 'helm')('has at least the backfilled weeks', () => {
     expect(weekFiles(app).length).toBeGreaterThanOrEqual(3)
   })
 

@@ -39,6 +39,17 @@ const checks: Check[] = [
     contains: '<html lang="nl">',
   },
   { path: '/en/does-not-exist', status: 404, contains: '<html lang="en">' },
+  { path: '/apps/gather/whats-new', status: 200, contains: 'id="release-' },
+  {
+    path: '/en/apps/foundry/whats-new',
+    status: 200,
+    contains: '<html lang="en">',
+  },
+  {
+    path: '/apps/helm/whats-new.json',
+    status: 200,
+    contains: '"schemaVersion": 1',
+  },
   { path: '/favicon.ico', status: 200 },
   { path: '/apple-touch-icon.png', status: 200 },
 ]

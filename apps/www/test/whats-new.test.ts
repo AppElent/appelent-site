@@ -2,13 +2,20 @@ import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
-import { leaks, type WeekDigest } from '../../account/src/whats-new/digest.ts'
+import {
+  leaks,
+  releasesOf,
+  type WeekDigest,
+} from '../../account/src/whats-new/digest.ts'
 import { appIds } from '../src/content/apps.ts'
 import { shotFiles } from '../src/content/shots.ts'
 import {
+  feed,
   latestNews,
   loadNews,
+  loadReleases,
   type News,
+  newsAppIds,
   newsPerApp,
   noNews,
   readWeeks,
@@ -17,6 +24,7 @@ import {
 import { locales, messages } from '../src/i18n/index.ts'
 import { homePage } from '../src/render/home.ts'
 import { type AssetUrls, context } from '../src/render/layout.ts'
+import { formatDate, whatsNewPage } from '../src/render/whats-new.ts'
 
 const text = (en: string) => ({ nl: `${en} (nl)`, en })
 
@@ -111,7 +119,7 @@ describe('home page What’s new', () => {
         `<strong>${locale === 'en' ? 'Energy &lt;beta&gt;' : 'Energy &lt;beta&gt; (nl)'}</strong>`,
       )
       expect(out).toContain(
-        `href="https://account.appelent.nl/apps/gather/whats-new?lang=${locale}">${t.newsAll}`,
+        `href="${locale === 'en' ? '/en' : ''}/apps/gather/whats-new">${t.newsAll}`,
       )
       // An app without digests shows no empty panel.
       expect(out).not.toContain('news-foundry')
@@ -120,5 +128,119 @@ describe('home page What’s new', () => {
 
   it('renders no panel at all without news', () => {
     expect(homePage(context('nl', assets))).not.toContain('class="app-news"')
+  })
+})
+
+const releaseWeeks: WeekDigest[] = [
+  {
+    ...week('2026-W47', ['Loyalty cards']),
+    stage: 'store',
+    since: '2026-11-25',
+    version: '1.0.0',
+  },
+  {
+    ...week('2026-W50', ['Energy <prices>']),
+    since: '2026-12-11',
+    version: '1.1.0',
+    unreleased: true,
+    fixed: [text('Links are easier to read')],
+  },
+]
+releaseWeeks[1]?.new[0]?.screenshots.push({
+  file: '2026-w50-energy.webp',
+  width: 600,
+  height: 1300,
+  alt: text('The energy screen'),
+})
+
+describe('an app’s What’s new page', () => {
+  const assets: AssetUrls = {
+    css: '/c.css',
+    mark: '/m.svg',
+    fonts: { text: '/t.woff2', display: '/d.woff2' },
+    appIcons: { gather: '/g', foundry: '/f', fairway: '/w', arcade: '/a' },
+    badges: { nl: '/nl.svg', en: '/en.svg' },
+    shots: {},
+  }
+  const releases = releasesOf(releaseWeeks)
+  const media = {
+    icon: '/assets/gather.png',
+    shots: { '2026-w50-energy.webp': '/assets/energy.abc.webp' },
+  }
+
+  it.each(locales)(
+    '%s: lists every release, newest first, by date',
+    (locale) => {
+      const out = whatsNewPage(
+        context(locale, assets),
+        'gather',
+        releases,
+        media,
+      )
+      const t = messages[locale].whatsNew
+      const prefix = locale === 'en' ? '/en' : ''
+      expect(out).toContain(`<html lang="${locale}">`)
+      expect(out).toContain(
+        `<link rel="canonical" href="https://appelent.nl${prefix}/apps/gather/whats-new">`,
+      )
+      expect(out).toContain(
+        'hreflang="en" href="https://appelent.nl/en/apps/gather/whats-new"',
+      )
+      expect(out).not.toContain('noindex')
+      const newer = out.indexOf('id="release-1.1.0"')
+      const older = out.indexOf('id="release-1.0.0"')
+      expect(newer).toBeGreaterThan(0)
+      expect(older).toBeGreaterThan(newer)
+      expect(out).toContain(`>${t.notInStore}<`)
+      expect(out).toContain(
+        `<time datetime="2026-12-11">${formatDate('2026-12-11', locale)}</time>`,
+      )
+      expect(out).not.toMatch(/W\d\d|[Ww]eek/)
+      expect(out).toContain(
+        locale === 'en'
+          ? 'Energy &lt;prices&gt;'
+          : 'Energy &lt;prices&gt; (nl)',
+      )
+      expect(out).toContain(
+        'src="/assets/energy.abc.webp" width="600" height="1300"',
+      )
+      expect(out).toContain('href="https://gather.appelent.nl"')
+    },
+  )
+
+  it('says so when an app has no releases yet', () => {
+    const out = whatsNewPage(context('nl', assets), 'helm', [], {
+      icon: null,
+      shots: {},
+    })
+    expect(out).toContain('Nog niets te melden over Helm.')
+  })
+
+  it('formats dates in the page language', () => {
+    expect(formatDate('2026-12-11', 'nl')).toBe('11 december 2026')
+    expect(formatDate('2026-12-11', 'en')).toBe('11 December 2026')
+  })
+})
+
+describe('the feed', () => {
+  it('carries the releases with absolute links and screenshot URLs', () => {
+    const out = feed('gather', releasesOf(releaseWeeks), (f) => `/assets/${f}`)
+    expect(out.schemaVersion).toBe(1)
+    expect(out.page.en).toBe('https://appelent.nl/en/apps/gather/whats-new')
+    expect(out.releases.map((r) => r.version)).toEqual(['1.1.0', '1.0.0'])
+    const [next] = out.releases
+    expect(next?.page.nl).toBe(
+      'https://appelent.nl/apps/gather/whats-new#release-1.1.0',
+    )
+    expect(next?.updates[0]?.new[0]?.screenshots[0]?.url).toBe(
+      'https://appelent.nl/assets/2026-w50-energy.webp',
+    )
+    expect(next?.updates[0]?.fixed).toEqual([text('Links are easier to read')])
+  })
+
+  it('has a release for every committed app with digests, Helm included', () => {
+    const all = loadReleases(whatsNewDir)
+    expect(Object.keys(all).sort()).toEqual([...newsAppIds].sort())
+    for (const app of appIds) expect(all[app].length).toBeGreaterThan(0)
   })
 })

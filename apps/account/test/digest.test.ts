@@ -5,6 +5,7 @@ import {
   leaks,
   parseFilters,
   parseWeek,
+  releasesOf,
   shortVersion,
   toFilters,
   toSearch,
@@ -158,5 +159,56 @@ describe('parseWeek', () => {
     expect(leaks('Go to https://github.com')).toMatch(/link/)
     expect(leaks('Mail sam@example.com')).toMatch(/email/)
     expect(leaks('Version 1.0.0 is out, 10.000 points')).toBeNull()
+  })
+})
+
+describe('releasesOf', () => {
+  it('groups weeks per version, newest release and update first', () => {
+    const releases = releasesOf([
+      week('2026-W46', {
+        version: '1.0.0',
+        stage: 'store',
+        since: '2026-11-25',
+        unreleased: false,
+      }),
+      week('2026-W47', {
+        version: '1.0.0',
+        stage: 'store',
+        since: '2026-11-25',
+        unreleased: false,
+      }),
+      week('2026-W48', { since: '2026-11-29' }),
+      week('2026-W50', { since: '2026-12-11' }),
+    ])
+    expect(releases.map((r) => r.id)).toEqual(['1.1.0', '1.0.0'])
+    const [next, first] = releases
+    expect(next?.stage).toBe('web')
+    expect(next?.unreleased).toBe(true)
+    expect(next?.date).toBe('2026-12-11')
+    expect(next?.updates.map((u) => u.date)).toEqual([
+      '2026-12-11',
+      '2026-11-29',
+    ])
+    // Two weeks that reached the store the same day are one update.
+    expect(first?.updates).toHaveLength(1)
+    expect(first?.updates[0]?.new.map((n) => n.title.en)).toEqual([
+      'New 2026-W47',
+      'New 2026-W46',
+    ])
+  })
+
+  it('makes a web-only release of a week without a version', () => {
+    const [release] = releasesOf([week('2026-W47', { version: null })])
+    expect(release?.id).toBe('web-2026-11-22')
+    expect(release?.version).toBeNull()
+    expect(release?.date).toBe('2026-11-22')
+  })
+
+  it('is not out while one of its weeks is not', () => {
+    const [release] = releasesOf([
+      week('2026-W47', { since: '2026-11-20' }),
+      week('2026-W48', { stage: null }),
+    ])
+    expect(release?.stage).toBeNull()
   })
 })

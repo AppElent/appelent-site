@@ -310,3 +310,85 @@ export function versionsOf(
     .map(([version, unreleased]) => ({ version, unreleased }))
     .sort((a, b) => compareVersions(b.version, a.version))
 }
+
+// ---------- Releases (APP-1947) ----------
+//
+// The weekly files stay the written unit; readers see them per release. A
+// release is every week of one app version (the version `sync` stamps), or,
+// for a week without a version, the web deploy of its day. Inside a release
+// each week shows only as its date: the day it reached its stage (`since`),
+// else the Sunday that ends the week. Weeks with the same date merge.
+
+/** One dated part of a release. */
+export interface ReleaseUpdate {
+  /** `YYYY-MM-DD`. */
+  date: string
+  new: NewItem[]
+  fixed: Localized[]
+}
+
+export interface Release {
+  /** The version, or `web-YYYY-MM-DD` for a web-only release. */
+  id: string
+  version: string | null
+  /** The stage every update of the release reached; null: not out yet. */
+  stage: Stage | null
+  /** The version is not in the App Store yet. */
+  unreleased: boolean
+  /** The newest update's date. */
+  date: string
+  /** Newest first. */
+  updates: ReleaseUpdate[]
+}
+
+/** The date a week shows as inside its release. */
+export const weekDate = (w: WeekDigest) => w.since ?? weekEnd(w.week)
+
+/** The lowest stage of a list: what every one of them reached. */
+function commonStage(list: readonly (Stage | null)[]): Stage | null {
+  let out: Stage | null = 'store'
+  for (const s of list) {
+    if (s === null) return null
+    if (out && stages.indexOf(s) < stages.indexOf(out)) out = s
+  }
+  return out
+}
+
+/** Groups weeks into releases, newest release first. */
+export function releasesOf(weeks: readonly WeekDigest[]): Release[] {
+  const groups = new Map<string, WeekDigest[]>()
+  for (const w of weeks) {
+    const id = w.version ?? `web-${weekDate(w)}`
+    groups.set(id, [...(groups.get(id) ?? []), w])
+  }
+  const releases = [...groups].map(([id, list]): Release => {
+    const byDate = new Map<string, ReleaseUpdate>()
+    for (const w of [...list].sort((a, b) => b.week.localeCompare(a.week))) {
+      const date = weekDate(w)
+      const update = byDate.get(date) ?? { date, new: [], fixed: [] }
+      // Pages key items by their English text, so a merged repeat is dropped.
+      for (const item of w.new)
+        if (!update.new.some((n) => n.title.en === item.title.en))
+          update.new.push(item)
+      for (const line of w.fixed)
+        if (!update.fixed.some((f) => f.en === line.en)) update.fixed.push(line)
+      byDate.set(date, update)
+    }
+    const updates = [...byDate.values()].sort((a, b) =>
+      b.date.localeCompare(a.date),
+    )
+    return {
+      id,
+      version: list[0]?.version ?? null,
+      stage: commonStage(list.map((w) => w.stage)),
+      unreleased: list.some((w) => w.unreleased),
+      date: updates[0]?.date ?? '',
+      updates,
+    }
+  })
+  return releases.sort(
+    (a, b) =>
+      b.date.localeCompare(a.date) ||
+      compareVersions(b.version ?? '0.0.0', a.version ?? '0.0.0'),
+  )
+}

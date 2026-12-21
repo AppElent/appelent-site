@@ -1095,6 +1095,13 @@ textarea {
   line-height: 28px;
 }
 
+.news-update-date {
+  margin: 4px 0 0;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 600;
+}
+
 .news-meta {
   font-size: 13px;
 }

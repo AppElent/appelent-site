@@ -36,8 +36,15 @@ import {
   weekStart,
 } from '../src/whats-new/digest.ts'
 
-// apps.ts imports the app icons, which plain Node cannot load.
-export const appIds = ['gather', 'foundry', 'fairway', 'arcade'] as const
+// apps.ts imports the app icons, which plain Node cannot load. Helm has no
+// account-portal page, but the public site and the feed carry its digests.
+export const appIds = [
+  'gather',
+  'foundry',
+  'fairway',
+  'arcade',
+  'helm',
+] as const
 
 export const CONTENT = fileURLToPath(
   new URL('../../../content/whats-new/', import.meta.url),

@@ -390,6 +390,26 @@ export const nl = {
       },
     },
   },
+  whatsNew: {
+    title: 'Wat is er nieuw in {app}',
+    metaTitle: 'Wat is er nieuw in {app} · AppElent',
+    description:
+      'Elke versie van {app}, de nieuwste eerst: wat er nieuw is en wat er is opgelost.',
+    lead: 'Elke versie, de nieuwste eerst. Alleen wat je als gebruiker merkt.',
+    openWeb: 'Open {app}',
+    version: 'Versie {version}',
+    webRelease: 'Webupdate van {date}',
+    stages: {
+      web: 'Op het web sinds {date}',
+      app: 'In de app sinds {date}',
+      store: 'In de App Store sinds {date}',
+      coming: 'Komt binnenkort',
+    },
+    notInStore: 'Nog niet in de App Store',
+    newLabel: 'Nieuw',
+    fixedLabel: 'Opgelost en verbeterd',
+    empty: 'Nog niets te melden over {app}.',
+  },
   notFound: {
     eyebrow: '404',
     title: 'Deze pagina bestaat niet.',
