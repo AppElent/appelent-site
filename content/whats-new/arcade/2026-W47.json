@@ -56,7 +56,17 @@
         "nl": "Een partyspel in teams: omschrijf zo veel mogelijk woorden voordat de tijd op is.",
         "en": "A team party game: describe as many words as you can before time runs out."
       },
-      "screenshots": []
+      "screenshots": [
+        {
+          "file": "2026-w47-beat-the-clock.webp",
+          "width": 390,
+          "height": 844,
+          "alt": {
+            "nl": "Een beurt in Beat the Clock: de klok loopt en drie van de vijf woorden zijn geraden",
+            "en": "A turn in Beat the Clock: the clock is running and three of the five words are guessed"
+          }
+        }
+      ]
     },
     {
       "title": {

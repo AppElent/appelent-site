@@ -14,7 +14,17 @@
         "nl": "Fairway volgt de donkere modus van je toestel, ook tijdens een ronde.",
         "en": "Fairway follows your device's dark mode, also during a round."
       },
-      "screenshots": []
+      "screenshots": [
+        {
+          "file": "2026-w47-dark-round.webp",
+          "width": 645,
+          "height": 1400,
+          "alt": {
+            "nl": "Een hole tijdens een ronde in het donkere thema, met afstanden tot de green en de hindernissen",
+            "en": "A hole during a round in the dark theme, with distances to the green and the hazards"
+          }
+        }
+      ]
     },
     {
       "title": {
