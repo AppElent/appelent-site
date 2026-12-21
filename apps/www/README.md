@@ -20,6 +20,10 @@ portal will take the repository root (APP-476).
 - The status line on each app card (stage, version, last update) comes from
   `content/apps/status.json`, read at build time by `src/content/status.ts`. Never edit the file by
   hand; `pnpm app-status` writes it (see [App status](#app-status)).
+- Each app's What's new page (`/apps/<app>/whats-new`, per release) and its JSON feed
+  (`/apps/<app>/whats-new.json`, cross-origin readable) come from the digests in
+  [`content/whats-new`](../../content/whats-new/README.md), read at build time by
+  `src/content/whats-new.ts`; the build copies their screenshots into `/assets/`.
 - The favicon set in `public/` comes from developer-home `services/apex-favicon`, with the same
   one-day icon caching. That Worker stays live until the production cutover.
 

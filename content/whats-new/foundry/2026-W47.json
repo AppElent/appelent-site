@@ -74,15 +74,6 @@
             "nl": "Een code aanvragen om je wachtwoord te herstellen",
             "en": "Requesting a code to reset your password"
           }
-        },
-        {
-          "file": "2026-w47-change-password.webp",
-          "width": 750,
-          "height": 1334,
-          "alt": {
-            "nl": "Je wachtwoord wijzigen",
-            "en": "Changing your password"
-          }
         }
       ]
     },

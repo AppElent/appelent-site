@@ -28,8 +28,8 @@ const weeks: WeekDigest[] = [
   },
   {
     week: '2026-W46',
-    stage: null,
-    since: null,
+    stage: 'store',
+    since: '2026-11-15',
     version: '1.0.0',
     unreleased: false,
     new: [
@@ -66,23 +66,31 @@ describe('WhatsNew', () => {
     expect(img).toHaveAttribute('height', String(shot.height))
   })
 
-  it('opens the newest week and collapses the older ones', async () => {
+  it('opens the newest release and collapses the older ones', async () => {
     show()
     const newest = await screen.findByRole('region', {
-      name: 'Week van 16 november',
+      name: 'Versie 1.1',
     })
     expect(within(newest).getByText('Op het web sinds 22 nov')).toBeVisible()
     expect(
       within(newest).getByText('versie 1.1 · nog niet in de App Store'),
     ).toBeVisible()
+    // The week shows only as the date it reached the web.
+    expect(
+      within(newest).getByRole('heading', { level: 3, name: '22 november' }),
+    ).toBeVisible()
     expect(within(newest).getByText('Winkelmodus')).toBeVisible()
     expect(within(newest).getByText('Links zijn beter leesbaar.')).toBeVisible()
 
-    const older = screen.getByRole('region', { name: 'Week van 9 november' })
+    const older = screen.getByRole('region', { name: 'Versie 1.0' })
+    // Gather is not in the App Store yet: its store build is TestFlight.
+    expect(
+      within(older).getByText('In de TestFlight-beta sinds 15 nov'),
+    ).toBeVisible()
     expect(within(older).getByText('1 wijziging')).toBeVisible()
     expect(within(older).queryByText('Klantenkaarten')).not.toBeInTheDocument()
     await userEvent.click(
-      within(older).getByRole('button', { name: 'Toon deze week' }),
+      within(older).getByRole('button', { name: 'Toon deze versie' }),
     )
     expect(within(older).getByText('Klantenkaarten')).toBeVisible()
   })
@@ -110,7 +118,7 @@ describe('WhatsNew', () => {
       }),
     )
     expect(
-      screen.getByRole('region', { name: 'Week van 9 november' }),
+      screen.getByRole('region', { name: 'Versie 1.0' }),
     ).toBeInTheDocument()
     expect(screen.queryByText('Winkelmodus')).toBeNull()
     expect(screen.getByRole('option', { name: '1.1 (komt nog)' })).toBeTruthy()
@@ -119,9 +127,9 @@ describe('WhatsNew', () => {
   it('reads the filters back after a reload, version and date together', async () => {
     show('/?version=1.1.0&from=2026-11-20')
     expect(
-      await screen.findByRole('region', { name: 'Week van 16 november' }),
+      await screen.findByRole('region', { name: 'Versie 1.1' }),
     ).toBeInTheDocument()
-    expect(screen.queryByText(/9 november/)).toBeNull()
+    expect(screen.queryByRole('region', { name: 'Versie 1.0' })).toBeNull()
     expect(screen.getByLabelText('Versie')).toHaveValue('1.1.0')
     expect(screen.getByLabelText('Vanaf')).toHaveValue('2026-11-20')
   })
@@ -136,14 +144,14 @@ describe('WhatsNew', () => {
     )
     await waitFor(() => expect(router.state.location.search).toEqual({}))
     expect(
-      screen.getByRole('region', { name: 'Week van 16 november' }),
+      screen.getByRole('region', { name: 'Versie 1.1' }),
     ).toBeInTheDocument()
   })
 
   it('speaks English', async () => {
     show('/', 'en')
     const newest = await screen.findByRole('region', {
-      name: 'Week of 16 November',
+      name: 'Version 1.1',
     })
     expect(within(newest).getByText('On the web since 22 Nov')).toBeVisible()
     expect(within(newest).getByText('Shopping mode')).toBeVisible()

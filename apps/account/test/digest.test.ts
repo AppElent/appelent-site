@@ -1,16 +1,19 @@
 import { describe, expect, it } from 'vitest'
 import {
-  applyFilters,
+  filterReleases,
   isoWeek,
   leaks,
   parseFilters,
   parseWeek,
+  releasesOf,
   shortVersion,
+  shownStage,
   toFilters,
   toSearch,
   versionsOf,
   type WeekDigest,
   weekEnd,
+  weekOfFile,
   weekStart,
 } from '../src/whats-new/digest.ts'
 
@@ -69,29 +72,48 @@ describe('filters', () => {
     expect(toSearch(toFilters({}))).toEqual({})
   })
 
-  it('shows newest first, all types by default', () => {
-    expect(applyFilters(weeks, toFilters({})).map((w) => w.week)).toEqual([
-      '2026-W47',
-      '2026-W46',
-      '2026-W45',
-    ])
+  const releases = releasesOf([
+    ...weeks,
+    week('2026-W48', { since: '2026-11-29', new: [] }),
+  ])
+
+  it('keeps every release, newest first, by default', () => {
+    expect(filterReleases(releases, toFilters({}))).toEqual(releases)
   })
 
-  it('drops a week with nothing of the chosen type', () => {
-    const fixed = applyFilters(weeks, toFilters({ type: 'fixed' }))
-    expect(fixed.map((w) => w.week)).toEqual(['2026-W47', '2026-W45'])
-    expect(fixed.every((w) => w.new.length === 0)).toBe(true)
+  it('drops what has nothing of the chosen type, keeping the release date', () => {
+    const fixed = filterReleases(releases, toFilters({ type: 'fixed' }))
+    expect(fixed.map((r) => r.id)).toEqual(['1.1.0', '1.0.0'])
+    expect(fixed[0]?.date).toBe('2026-11-29')
+    expect(fixed[0]?.updates.map((u) => u.date)).toEqual([
+      '2026-11-29',
+      '2026-11-22',
+    ])
+    expect(fixed.flatMap((r) => r.updates).every((u) => !u.new.length)).toBe(
+      true,
+    )
+    // The newest update has only fixes; the release still shows its date.
+    const fresh = filterReleases(releases, toFilters({ type: 'new' }))
+    expect(fresh[0]?.date).toBe('2026-11-29')
+    expect(fresh[0]?.updates[0]?.date).toBe('2026-11-22')
   })
 
-  it('combines version and from-date', () => {
-    const f = toFilters({ version: '1.1.0', from: '2026-11-15' })
-    // W46 ends on Sunday 15 November, so it still counts.
-    expect(applyFilters(weeks, f).map((w) => w.week)).toEqual([
-      '2026-W47',
-      '2026-W46',
-    ])
+  it('compares from-date with the date each update shows', () => {
+    const f = toFilters({ version: '1.1.0', from: '2026-11-22' })
     expect(
-      applyFilters(weeks, toFilters({ version: '1.0.0', from: '2026-11-16' })),
+      filterReleases(releases, f).flatMap((r) => r.updates.map((u) => u.date)),
+    ).toEqual(['2026-11-29', '2026-11-22'])
+    // W45's update is dated 8 November: from the 8th it shows, from the 9th not.
+    expect(
+      filterReleases(releases, toFilters({ from: '2026-11-08' })).map(
+        (r) => r.id,
+      ),
+    ).toEqual(['1.1.0', '1.0.0'])
+    expect(
+      filterReleases(
+        releases,
+        toFilters({ version: '1.0.0', from: '2026-11-09' }),
+      ),
     ).toEqual([])
   })
 
@@ -158,5 +180,97 @@ describe('parseWeek', () => {
     expect(leaks('Go to https://github.com')).toMatch(/link/)
     expect(leaks('Mail sam@example.com')).toMatch(/email/)
     expect(leaks('Version 1.0.0 is out, 10.000 points')).toBeNull()
+  })
+})
+
+describe('releasesOf', () => {
+  it('groups weeks per version, newest release and update first', () => {
+    const releases = releasesOf([
+      week('2026-W46', {
+        version: '1.0.0',
+        stage: 'store',
+        since: '2026-11-25',
+        unreleased: false,
+      }),
+      week('2026-W47', {
+        version: '1.0.0',
+        stage: 'store',
+        since: '2026-11-25',
+        unreleased: false,
+      }),
+      week('2026-W48', { since: '2026-11-29' }),
+      week('2026-W50', { since: '2026-12-11' }),
+    ])
+    expect(releases.map((r) => r.id)).toEqual(['1.1.0', '1.0.0'])
+    const [next, first] = releases
+    expect(next?.stage).toBe('web')
+    expect(next?.unreleased).toBe(true)
+    expect(next?.date).toBe('2026-12-11')
+    expect(next?.updates.map((u) => u.date)).toEqual([
+      '2026-12-11',
+      '2026-11-29',
+    ])
+    // Two weeks that reached the store the same day are one update.
+    expect(first?.updates).toHaveLength(1)
+    expect(first?.updates[0]?.new.map((n) => n.title.en)).toEqual([
+      'New 2026-W47',
+      'New 2026-W46',
+    ])
+  })
+
+  it('makes a web-only release of a week without a version', () => {
+    const [release] = releasesOf([week('2026-W47', { version: null })])
+    expect(release?.id).toBe('web-2026-11-22')
+    expect(release?.version).toBeNull()
+    expect(release?.date).toBe('2026-11-22')
+  })
+
+  it('is not out while one of its weeks is not', () => {
+    const [release] = releasesOf([
+      week('2026-W47', { since: '2026-11-20' }),
+      week('2026-W48', { stage: null }),
+    ])
+    expect(release?.stage).toBeNull()
+  })
+
+  it('keeps items that differ, and drops only an exact repeat', () => {
+    const item = (body: string) => ({
+      title: { nl: 'Zelfde', en: 'Same' },
+      body: { nl: body, en: body },
+      screenshots: [],
+    })
+    const [release] = releasesOf([
+      week('2026-W47', { since: '2026-11-25', new: [item('a')], fixed: [] }),
+      week('2026-W48', { since: '2026-11-25', new: [item('b')], fixed: [] }),
+      week('2026-W48.v1.0.0', {
+        week: '2026-W48',
+        since: '2026-11-25',
+        new: [item('b')],
+        fixed: [],
+      }),
+    ])
+    expect(release?.updates[0]?.new.map((n) => n.body.en)).toEqual(['b', 'a'])
+  })
+})
+
+describe('shownStage', () => {
+  it('calls a store build TestFlight until the app is in the App Store', () => {
+    expect(shownStage('store', false)).toBe('testflight')
+    expect(shownStage('store', true)).toBe('store')
+    expect(shownStage('web', false)).toBe('web')
+    expect(shownStage(null, true)).toBeNull()
+  })
+})
+
+describe('week files per release', () => {
+  it('reads the week from a file name with a label', () => {
+    expect(weekOfFile('2026-W48')).toBe('2026-W48')
+    expect(weekOfFile('2026-W48.v1.0.0')).toBe('2026-W48')
+    expect(weekOfFile('2026-W48.')).toBeNull()
+    const { problems } = parseWeek(week('2026-W48'), '2026-W48.v1.0.0')
+    expect(problems).toEqual([])
+    expect(parseWeek(week('2026-W47'), '2026-W48.v1.0.0').problems).toEqual([
+      'week: must be "2026-W48"',
+    ])
   })
 })

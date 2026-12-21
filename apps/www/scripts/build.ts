@@ -12,11 +12,21 @@ import { fileURLToPath } from 'node:url'
 import { apps } from '../src/content/apps.ts'
 import { shotFiles } from '../src/content/shots.ts'
 import { loadStatuses, statusFile } from '../src/content/status.ts'
-import { loadNews, whatsNewDir } from '../src/content/whats-new.ts'
+import {
+  feed,
+  feedPath,
+  loadNews,
+  loadReleases,
+  newsAppIds,
+  releaseImages,
+  whatsNewDir,
+  whatsNewPaths,
+} from '../src/content/whats-new.ts'
 import { type Locale, locales } from '../src/i18n/index.ts'
 import { homePage } from '../src/render/home.ts'
 import { type AssetUrls, context } from '../src/render/layout.ts'
 import { notFoundPage, privacyPage, supportPage } from '../src/render/pages.ts'
+import { type NewsMedia, whatsNewPage } from '../src/render/whats-new.ts'
 import {
   notFoundPaths,
   origin,
@@ -97,31 +107,74 @@ export function build(): void {
   }
   const news = loadNews(whatsNewDir)
   const statuses = loadStatuses(statusFile)
+  const releases = loadReleases(whatsNewDir)
+  // The digests' screenshots and the app icon, fingerprinted like the rest.
+  const media = Object.fromEntries(
+    newsAppIds.map((app): [string, NewsMedia] => [
+      app,
+      {
+        icon: fingerprint(join(root, `assets/apps/${app}.png`)),
+        shots: Object.fromEntries(
+          releaseImages(releases[app]).map((file) => [
+            file,
+            fingerprint(join(whatsNewDir, app, 'img', file)),
+          ]),
+        ),
+      },
+    ]),
+  )
   for (const locale of locales) {
     const ctx = context(locale as Locale, assets, news, statuses)
     for (const page of Object.keys(renderers) as PageId[]) {
       write(pagePaths[page][locale], renderers[page](ctx))
     }
     write(notFoundPaths[locale], notFoundPage(ctx))
+    for (const app of newsAppIds) {
+      const m = media[app] as NewsMedia
+      write(
+        whatsNewPaths(app)[locale],
+        whatsNewPage(ctx, app, releases[app], m),
+      )
+    }
+  }
+  for (const app of newsAppIds) {
+    const m = media[app] as NewsMedia
+    const shotUrl = (file: string) => m.shots[file] ?? ''
+    writeFileSync(
+      join(dist, feedPath(app).slice(1)),
+      `${JSON.stringify(feed(app, releases[app], shotUrl), null, 2)}\n`,
+    )
   }
 
-  writeFileSync(join(dist, 'sitemap.xml'), sitemap())
+  writeFileSync(
+    join(dist, 'sitemap.xml'),
+    sitemap(
+      newsAppIds
+        .filter((app) => releases[app].length > 0)
+        .map((app) => whatsNewPaths(app)),
+    ),
+  )
   writeFileSync(
     join(dist, 'version.json'),
     `${JSON.stringify({ commit: process.env.GITHUB_SHA ?? 'local' })}\n`,
   )
 }
 
-function sitemap(): string {
-  const urls = (Object.keys(pagePaths) as PageId[]).flatMap((page) =>
+/** Every page and its alternates; `extra` adds pages that are not a `PageId`. */
+export function sitemap(extra: Record<Locale, string>[] = []): string {
+  const pages = [
+    ...(Object.keys(pagePaths) as PageId[]).map((page) => pagePaths[page]),
+    ...extra,
+  ]
+  const urls = pages.flatMap((paths) =>
     locales.map((locale) => {
       const alternates = locales
         .map(
           (l) =>
-            `    <xhtml:link rel="alternate" hreflang="${l}" href="${origin}${pagePaths[page][l]}"/>`,
+            `    <xhtml:link rel="alternate" hreflang="${l}" href="${origin}${paths[l]}"/>`,
         )
         .join('\n')
-      return `  <url>\n    <loc>${origin}${pagePaths[page][locale]}</loc>\n${alternates}\n  </url>`
+      return `  <url>\n    <loc>${origin}${paths[locale]}</loc>\n${alternates}\n  </url>`
     }),
   )
   return `<?xml version="1.0" encoding="UTF-8"?>

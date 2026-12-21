@@ -1122,3 +1122,109 @@ a:hover {
   font-weight: 600;
   padding-bottom: 4px;
 }
+
+/* An app's What's new page (APP-1947): one card per release, its updates by
+   date, newest first. */
+
+.releases {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.release {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.release-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+}
+
+.release-head h2 {
+  margin: 0;
+}
+
+.release-update {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+
+.release-date {
+  margin: 0;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+
+.release-new,
+.release-fixed {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 15px;
+  line-height: 22px;
+  color: var(--ink-soft);
+}
+
+.release-new strong {
+  display: block;
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.release-new p {
+  margin: 2px 0 0;
+}
+
+.release-fixed {
+  gap: 6px;
+  padding-left: 20px;
+  list-style: disc;
+}
+
+.release-update .eyebrow {
+  margin: 4px 0 0;
+}
+
+.release-shots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.release-shots img {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 320px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+}
+
+.news-open {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  margin: -12px 0;
+  color: var(--teal-ink);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.news-open:hover {
+  text-decoration: underline;
+}

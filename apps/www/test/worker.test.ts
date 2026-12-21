@@ -11,6 +11,8 @@ const files = {
   'en/404.html': 'EN 404',
   'favicon.ico': 'ICO',
   'assets/styles.abc.css': 'CSS',
+  'apps/gather/whats-new.html': 'NL GATHER NEWS',
+  'apps/gather/whats-new.json': '{}',
 }
 
 const production: Env = { ASSETS: fakeAssets(files), INDEXING: 'on' }
@@ -144,6 +146,17 @@ describe('pages and assets', () => {
     expect((await get('/favicon.ico')).headers.get('Cache-Control')).toBe(
       'public, max-age=86400',
     )
+  })
+
+  it('serves the What’s new feeds to any origin, cached for five minutes', async () => {
+    const feed = await get('/apps/gather/whats-new.json')
+    expect(feed.status).toBe(200)
+    expect(feed.headers.get('Access-Control-Allow-Origin')).toBe('*')
+    expect(feed.headers.get('Cache-Control')).toBe('public, max-age=300')
+    const page = await get('/apps/gather/whats-new')
+    expect(await page.text()).toBe('NL GATHER NEWS')
+    expect(page.headers.get('Access-Control-Allow-Origin')).toBeNull()
+    expect((await get('/apps/nope/whats-new.json')).status).toBe(404)
   })
 
   it('passes the asset layer’s trailing-slash redirect through', async () => {

@@ -80,10 +80,6 @@
     "games#54"
   ],
   "2026-W48": [
-    "games#149",
-    "games#148",
-    "games#145",
-    "games#142",
     "games#212",
     "games#213",
     "games#210",
@@ -108,7 +104,13 @@
     "games#185",
     "games#186",
     "games#184",
-    "games#182",
+    "games#182"
+  ],
+  "2026-W48.v1.0.0": [
+    "games#149",
+    "games#148",
+    "games#145",
+    "games#142",
     "games#180",
     "games#170",
     "games#179",

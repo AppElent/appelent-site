@@ -8,17 +8,24 @@ import {
   appIds,
   type ChangelogRow,
   CONTENT,
+  mixedReleases,
+  releaseFiles,
   weekFacts,
 } from '../scripts/whats-new.ts'
-import { MAX_SCREENSHOT_BYTES, parseWeek } from '../src/whats-new/digest.ts'
+import {
+  isWeekFile,
+  MAX_SCREENSHOT_BYTES,
+  parseWeek,
+} from '../src/whats-new/digest.ts'
 
 const weekFiles = (app: string) =>
-  readdirSync(join(CONTENT, app)).filter((f) => /^\d{4}-W\d{2}\.json$/.test(f))
+  readdirSync(join(CONTENT, app)).filter(isWeekFile)
 
 describe.each(appIds)('content/whats-new/%s', (app) => {
   const dir = join(CONTENT, app)
 
-  it('has at least the backfilled weeks', () => {
+  // Helm joined after the backfill (APP-1947).
+  it.skipIf(app === 'helm')('has at least the backfilled weeks', () => {
     expect(weekFiles(app).length).toBeGreaterThanOrEqual(3)
   })
 
@@ -55,7 +62,7 @@ describe.each(appIds)('content/whats-new/%s', (app) => {
       expect(keys, `${app}/${file}`).toContain(file.replace('.json', ''))
     }
     for (const key of keys) {
-      expect(key).toMatch(/^\d{4}-W\d{2}$/)
+      expect(isWeekFile(`${key}.json`), key).toBe(true)
     }
   })
 })
@@ -118,5 +125,59 @@ describe('weekFacts', () => {
       version: '1.1.0',
       unreleased: false,
     })
+  })
+})
+
+describe('one file per release', () => {
+  const row = (
+    id: string,
+    version: string | null,
+    web: string | null = '2026-11-25T10:00:00Z',
+  ) =>
+    ({
+      id,
+      version,
+      stages: { web: web ? { at: web } : null },
+    }) as ChangelogRow
+  const files = (rows: ChangelogRow[], sources = {}) => [
+    ...releaseFiles('2026-W48', rows, sources).values(),
+  ]
+
+  it('sends an older version of a new week to its own file', () => {
+    const rows = [row('a', '1.1.0'), row('b', '1.0.0')]
+    expect(files(rows)).toEqual(['2026-W48', '2026-W48.v1.0.0'])
+    expect(mixedReleases(rows)).toEqual(['1.0.0', '1.1.0'])
+  })
+
+  it('makes each web-only deploy its own release, and waits for the web', () => {
+    const rows = [
+      row('a', null, '2026-11-23T09:00:00Z'),
+      row('b', null, '2026-11-25T09:00:00Z'),
+      row('c', null, null),
+    ]
+    expect(files(rows)).toEqual(['2026-W48.web-2026-11-23', '2026-W48', null])
+    expect(mixedReleases(rows)).toEqual(['web-2026-11-23', 'web-2026-11-25'])
+  })
+
+  it('keeps a web-only deploy out of a version', () => {
+    const rows = [row('a', '1.1.0'), row('b', null, '2026-11-24T09:00:00Z')]
+    expect(files(rows)).toEqual(['2026-W48', '2026-W48.web-2026-11-24'])
+  })
+
+  it('keeps a written release in its file', () => {
+    // Monday's deploy is written up in 2026-W48; Wednesday's gets its own.
+    const monday = row('a', null, '2026-11-23T09:00:00Z')
+    const wednesday = row('b', null, '2026-11-25T09:00:00Z')
+    expect(files([monday, wednesday], { '2026-W48': ['a'] })).toEqual([
+      '2026-W48',
+      '2026-W48.web-2026-11-25',
+    ])
+    // A new 1.0.0 row joins the existing 1.0 file, whatever else is handled.
+    expect(
+      files([row('c', '1.1.0'), row('d', '1.0.0'), row('e', '1.0.0')], {
+        '2026-W48': ['c'],
+        '2026-W48.v1.0.0': ['d'],
+      }),
+    ).toEqual(['2026-W48', '2026-W48.v1.0.0', '2026-W48.v1.0.0'])
   })
 })

@@ -76,8 +76,6 @@
   "2026-W48": [
     "workouts#395",
     "workouts#394",
-    "workouts#315",
-    "workouts#314",
     "workouts#389",
     "workouts#391",
     "workouts#390",
@@ -104,7 +102,11 @@
     "workouts#358",
     "workouts#356",
     "workouts#357",
-    "workouts#354",
+    "workouts#354"
+  ],
+  "2026-W48.v1.0.0": [
+    "workouts#315",
+    "workouts#314",
     "workouts#340",
     "workouts#319",
     "workouts#336",

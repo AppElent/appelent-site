@@ -14,17 +14,7 @@
         "nl": "Fairway volgt de donkere modus van je toestel, ook tijdens een ronde.",
         "en": "Fairway follows your device's dark mode, also during a round."
       },
-      "screenshots": [
-        {
-          "file": "2026-w47-dark-round.webp",
-          "width": 390,
-          "height": 844,
-          "alt": {
-            "nl": "Een ronde in het donkere thema",
-            "en": "A round in the dark theme"
-          }
-        }
-      ]
+      "screenshots": []
     },
     {
       "title": {
@@ -35,26 +25,7 @@
         "nl": "Herstel een vergeten wachtwoord en wijzig je naam, e-mailadres en wachtwoord in de app.",
         "en": "Reset a forgotten password and change your name, email address and password in the app."
       },
-      "screenshots": [
-        {
-          "file": "2026-w47-forgot.webp",
-          "width": 645,
-          "height": 1400,
-          "alt": {
-            "nl": "Een code aanvragen voor een nieuw wachtwoord",
-            "en": "Requesting a code for a new password"
-          }
-        },
-        {
-          "file": "2026-w47-change-password.webp",
-          "width": 750,
-          "height": 1334,
-          "alt": {
-            "nl": "Je wachtwoord wijzigen",
-            "en": "Changing your password"
-          }
-        }
-      ]
+      "screenshots": []
     },
     {
       "title": {

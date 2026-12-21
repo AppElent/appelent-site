@@ -1,6 +1,9 @@
 // "What's new" (APP-628): a written weekly digest per app, stored as
 // `content/whats-new/<app>/<yyyy>-W<ww>.json` with its screenshots beside it
-// in `img/`. Pure: the portal (content.ts) and the maintainer script
+// in `img/`. A week whose changes went into more than one release has one
+// file per release: `<yyyy>-W<ww>.json` for the newest and
+// `<yyyy>-W<ww>.<label>.json`, such as `2026-W48.v1.0.0.json`, for each other
+// (APP-1947). Pure: the portal (content.ts) and the maintainer script
 // (scripts/whats-new.ts) both parse and filter through here.
 import type { Locale } from '../i18n/core.ts'
 
@@ -25,7 +28,7 @@ export interface NewItem {
 }
 
 export interface WeekDigest {
-  /** ISO week, `2026-W47`; the file is named after it. */
+  /** ISO week, `2026-W47`; the file name starts with it. */
   week: string
   /** The stage every change of the week reached; null: not out yet. */
   stage: Stage | null
@@ -41,6 +44,12 @@ export interface WeekDigest {
 
 export const MAX_SCREENSHOT_BYTES = 150_000
 const WEEK = /^(\d{4})-W(\d{2})$/
+/** A week file's name without `.json`: the week, then an optional label. */
+const FILE = /^(\d{4}-W\d{2})(?:\.([a-z0-9][a-z0-9.-]*))?$/
+export const isWeekFile = (file: string) =>
+  file.endsWith('.json') && FILE.test(file.slice(0, -5))
+/** `2026-W48.v1.0.0` → `2026-W48`; null when it is not a week file's name. */
+export const weekOfFile = (name: string) => FILE.exec(name)?.[1] ?? null
 const DAY = /^\d{4}-\d{2}-\d{2}$/
 const SEMVER = /^\d+\.\d+\.\d+$/
 const IMAGE = /^[a-z0-9][a-z0-9-]*\.(webp|jpg)$/
@@ -126,11 +135,13 @@ function localized(value: unknown, where: string, problems: Problems) {
  */
 export function parseWeek(
   raw: unknown,
-  week: string,
+  name: string,
 ): { digest: WeekDigest; problems: string[] } {
   const problems: Problems = []
   const r = (raw ?? {}) as Record<string, unknown>
-  if (!WEEK.test(week)) problems.push(`file name: "${week}" is not YYYY-Www`)
+  const week = weekOfFile(name) ?? name
+  if (!WEEK.test(week))
+    problems.push(`file name: "${name}" is not YYYY-Www or YYYY-Www.<label>`)
   if (r.week !== week) problems.push(`week: must be "${week}"`)
   /** The value when `ok`, else null and a problem. */
   const check = <T>(value: unknown, ok: boolean, problem: string) => {
@@ -248,7 +259,7 @@ export interface Filters {
   type: TypeFilter
   /** A version, or null for all. */
   version: string | null
-  /** `YYYY-MM-DD`: weeks that end on or after it; null for all. */
+  /** `YYYY-MM-DD`: updates dated on or after it; null for all. */
   from: string | null
 }
 
@@ -280,23 +291,6 @@ export const toSearch = (f: Filters): FilterSearch => ({
   ...(f.from ? { from: f.from } : {}),
 })
 
-/** The weeks that match, newest first, with only the items of that type. */
-export function applyFilters(
-  weeks: readonly WeekDigest[],
-  f: Filters,
-): WeekDigest[] {
-  return [...weeks]
-    .sort((a, b) => b.week.localeCompare(a.week))
-    .filter((w) => f.version === null || w.version === f.version)
-    .filter((w) => f.from === null || weekEnd(w.week) >= f.from)
-    .map((w) => ({
-      ...w,
-      new: f.type === 'fixed' ? [] : w.new,
-      fixed: f.type === 'new' ? [] : w.fixed,
-    }))
-    .filter((w) => w.new.length + w.fixed.length > 0)
-}
-
 /** The versions to pick from, newest first, with whether each is still coming. */
 export function versionsOf(
   weeks: readonly WeekDigest[],
@@ -310,3 +304,122 @@ export function versionsOf(
     .map(([version, unreleased]) => ({ version, unreleased }))
     .sort((a, b) => compareVersions(b.version, a.version))
 }
+
+// ---------- Releases (APP-1947) ----------
+//
+// The weekly files stay the written unit; readers see them per release. A
+// release is every week of one app version (the version `sync` stamps), or,
+// for a week without a version, the web deploy of its day. Inside a release
+// each week shows only as its date: the day it reached its stage (`since`),
+// else the Sunday that ends the week. Weeks with the same date merge.
+
+/** One dated part of a release. */
+export interface ReleaseUpdate {
+  /** `YYYY-MM-DD`. */
+  date: string
+  new: NewItem[]
+  fixed: Localized[]
+}
+
+export interface Release {
+  /** The version, or `web-YYYY-MM-DD` for a web-only release. */
+  id: string
+  version: string | null
+  /** The stage every update of the release reached; null: not out yet. */
+  stage: Stage | null
+  /** The version is not in the App Store yet. */
+  unreleased: boolean
+  /** The newest update's date. */
+  date: string
+  /** Newest first. */
+  updates: ReleaseUpdate[]
+}
+
+/** The date a week shows as inside its release. */
+export const weekDate = (w: WeekDigest) => w.since ?? weekEnd(w.week)
+
+const same = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b)
+
+/** The lowest stage of a list: what every one of them reached. */
+function commonStage(list: readonly (Stage | null)[]): Stage | null {
+  let out: Stage | null = 'store'
+  for (const s of list) {
+    if (s === null) return null
+    if (out && stages.indexOf(s) < stages.indexOf(out)) out = s
+  }
+  return out
+}
+
+/** Groups weeks into releases, newest release first. */
+export function releasesOf(weeks: readonly WeekDigest[]): Release[] {
+  const groups = new Map<string, WeekDigest[]>()
+  for (const w of weeks) {
+    const id = w.version ?? `web-${weekDate(w)}`
+    groups.set(id, [...(groups.get(id) ?? []), w])
+  }
+  const releases = [...groups].map(([id, list]): Release => {
+    const byDate = new Map<string, ReleaseUpdate>()
+    for (const w of [...list].sort((a, b) => b.week.localeCompare(a.week))) {
+      const date = weekDate(w)
+      const update = byDate.get(date) ?? { date, new: [], fixed: [] }
+      // Only an exact repeat is dropped; anything that differs stays.
+      for (const item of w.new)
+        if (!update.new.some((n) => same(n, item))) update.new.push(item)
+      for (const line of w.fixed)
+        if (!update.fixed.some((f) => same(f, line))) update.fixed.push(line)
+      byDate.set(date, update)
+    }
+    const updates = [...byDate.values()].sort((a, b) =>
+      b.date.localeCompare(a.date),
+    )
+    return {
+      id,
+      version: list[0]?.version ?? null,
+      stage: commonStage(list.map((w) => w.stage)),
+      unreleased: list.some((w) => w.unreleased),
+      date: updates[0]?.date ?? '',
+      updates,
+    }
+  })
+  return releases.sort(
+    (a, b) =>
+      b.date.localeCompare(a.date) ||
+      compareVersions(b.version ?? '0.0.0', a.version ?? '0.0.0'),
+  )
+}
+
+/**
+ * The releases that match the filters. Releases are grouped from every week
+ * first, so a release keeps its own date and stage; `from` compares against
+ * the date each update shows.
+ */
+export function filterReleases(
+  releases: readonly Release[],
+  f: Filters,
+): Release[] {
+  return releases
+    .filter((r) => f.version === null || r.version === f.version)
+    .map((r) => ({
+      ...r,
+      updates: r.updates
+        .filter((u) => f.from === null || u.date >= f.from)
+        .map((u) => ({
+          ...u,
+          new: f.type === 'fixed' ? [] : u.new,
+          fixed: f.type === 'new' ? [] : u.fixed,
+        }))
+        .filter((u) => u.new.length + u.fixed.length > 0),
+    }))
+    .filter((r) => r.updates.length > 0)
+}
+
+/**
+ * The stage a reader sees. A store build reaches TestFlight first; it counts
+ * as "in the App Store" only once the app is live there.
+ */
+export type ShownStage = Stage | 'testflight'
+export const shownStage = (
+  stage: Stage | null,
+  inAppStore: boolean,
+): ShownStage | null =>
+  stage === 'store' && !inAppStore ? 'testflight' : stage
