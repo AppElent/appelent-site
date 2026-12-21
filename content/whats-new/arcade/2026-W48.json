@@ -56,17 +56,7 @@
         "nl": "Sleep een steen naar een verlicht punt, met een tikje op je telefoon. Op het web werkt het net zo.",
         "en": "Drag a checker to a lit point, with a tap of haptics on your phone. It works the same on the web."
       },
-      "screenshots": [
-        {
-          "file": "2026-w48-backgammon-drag.webp",
-          "width": 600,
-          "height": 809,
-          "alt": {
-            "nl": "Een steen slepen naar een verlicht punt",
-            "en": "Dragging a checker to a lit point"
-          }
-        }
-      ]
+      "screenshots": []
     }
   ],
   "fixed": [

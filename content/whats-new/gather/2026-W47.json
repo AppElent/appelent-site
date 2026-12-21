@@ -155,17 +155,7 @@
         "nl": "Deel een uitnodigingscode vanaf je telefoon, of verlaat een groep als je er niet meer bij hoort.",
         "en": "Share an invite code from your phone, or leave a group you no longer belong to."
       },
-      "screenshots": [
-        {
-          "file": "2026-w47-groups.webp",
-          "width": 645,
-          "height": 1400,
-          "alt": {
-            "nl": "Je groepen met de uitnodigingscode",
-            "en": "Your groups with the invite code"
-          }
-        }
-      ]
+      "screenshots": []
     }
   ],
   "fixed": [
