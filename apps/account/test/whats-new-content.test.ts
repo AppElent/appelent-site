@@ -8,7 +8,7 @@ import {
   appIds,
   type ChangelogRow,
   CONTENT,
-  mixedVersions,
+  mixedReleases,
   releaseFiles,
   weekFacts,
 } from '../scripts/whats-new.ts'
@@ -129,17 +129,50 @@ describe('weekFacts', () => {
 })
 
 describe('one file per release', () => {
-  const row = (id: string, version: string | null) =>
-    ({ id, version }) as ChangelogRow
+  const row = (
+    id: string,
+    version: string | null,
+    web: string | null = '2026-11-25T10:00:00Z',
+  ) =>
+    ({
+      id,
+      version,
+      stages: { web: web ? { at: web } : null },
+    }) as ChangelogRow
+  const files = (rows: ChangelogRow[]) => [
+    ...releaseFiles('2026-W48', rows).values(),
+  ]
 
   it('sends an older version of the week to its own file', () => {
-    const rows = [row('a', '1.1.0'), row('b', '1.0.0'), row('c', null)]
-    expect([...releaseFiles('2026-W48', rows).values()]).toEqual([
+    const rows = [row('a', '1.1.0'), row('b', '1.0.0')]
+    expect(files(rows)).toEqual(['2026-W48', '2026-W48.v1.0.0'])
+    expect(mixedReleases(rows)).toEqual(['1.0.0', '1.1.0'])
+  })
+
+  it('makes each web-only deploy its own release', () => {
+    const rows = [
+      row('a', null, '2026-11-23T09:00:00Z'),
+      row('b', null, '2026-11-25T09:00:00Z'),
+      row('c', null, null),
+    ]
+    expect(files(rows)).toEqual([
+      '2026-W48.web-2026-11-23',
       '2026-W48',
-      '2026-W48.v1.0.0',
       '2026-W48',
     ])
-    expect(mixedVersions(rows)).toEqual(['1.0.0', '1.1.0'])
-    expect(mixedVersions([row('a', '1.1.0'), row('c', null)])).toEqual([])
+    expect(mixedReleases(rows)).toEqual(['web-2026-11-23', 'web-2026-11-25'])
+  })
+
+  it('keeps a web-only deploy out of a version', () => {
+    const rows = [row('a', '1.1.0'), row('b', null, '2026-11-24T09:00:00Z')]
+    expect(files(rows)).toEqual(['2026-W48', '2026-W48.web-2026-11-24'])
+  })
+
+  it('names files from the whole week, handled rows included', () => {
+    // Read once with only the 1.0.0 row left, it would take `2026-W48`.
+    const rows = [row('a', '1.1.0'), row('b', '1.0.0')]
+    expect(releaseFiles('2026-W48', rows).get(rows[1] as ChangelogRow)).toBe(
+      '2026-W48.v1.0.0',
+    )
   })
 })

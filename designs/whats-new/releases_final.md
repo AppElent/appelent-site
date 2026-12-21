@@ -7,11 +7,13 @@ the apps, grouped per release.
 
 - **Mapped, not migrated.** The weekly digest files stay the unit the
   maintainer writes; `releasesOf` groups them per app version (`version`, which
-  `sync` stamps). A week without a version is a web-only release, named after
-  its last web deploy: one week's web changes are one web update.
+  `sync` stamps). A change without a version is a web-only release of its
+  deploy day.
 - **One file per release** (review follow-up). A week whose changes went into
-  two versions gets `<week>.v<version>.json` for the older one; `pending`
-  lists rows that way and `sync` warns about a mixed file. 2026-W48 mixed 1.0
+  more than one release gets `<week>.v<version>.json` for an older version and
+  `<week>.web-<day>.json` for another web-only deploy; `pending` lists rows
+  that way (named from the whole week, so the newest stays `<week>`) and `sync`
+  warns about a mixed file. 2026-W48 mixed 1.0
   and 1.1 in all four apps and was split; an item that spans both stays in 1.1
   with its 1.1 part, and a 1.0 item's 1.1 addition became a Fixed line.
 - **A week shows only as its date**: the day it reached its stage (`since`),

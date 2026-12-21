@@ -19,23 +19,23 @@ Where they show:
 
 A release is every week file with the same `version` (the version `sync`
 stamps from the changelog: the app version the changes ship in). A week without
-a version is a web-only release, named after the day its last change reached
-the web: the web changes of one week are one web update. Inside a release each week shows
+a version is a web-only release of the day its changes reached the web. Inside a release each week shows
 only as its date (`since`, the day it reached its stage, else the Sunday that
 ends the week); weeks with the same date merge. The release's stage is the one
 every week reached, and its date the newest week's. `releasesOf` in
 `apps/account/src/whats-new/digest.ts` does this for every reader.
 
 So the weekly files stay the unit you write. A file holds one release: when a
-week's changes went into more than one version, the week gets one file per
-release, `<yyyy>-W<ww>.json` for the newest and `<yyyy>-W<ww>.v<version>.json`
-for each older one (`pending` already lists the rows that way, and `sync` warns
-about a file that mixes versions). The existing files map onto releases 1.0
+week's changes went into more than one release, the week gets one file per
+release, `<yyyy>-W<ww>.json` for the newest, `<yyyy>-W<ww>.v<version>.json` for
+an older version and `<yyyy>-W<ww>.web-<YYYY-MM-DD>.json` for another web-only
+deploy (`pending` already lists the rows that way, and `sync` warns about a
+file that mixes releases). The existing files map onto releases 1.0
 and 1.1 through their `version`; only 2026-W48, which had both, was split.
 
 ```
 content/whats-new/<app>/<yyyy>-W<ww>.json             the digest the page shows (nl and en)
-content/whats-new/<app>/<yyyy>-W<ww>.v<version>.json  an older release of that week
+content/whats-new/<app>/<yyyy>-W<ww>.<label>.json     another release of that week
 content/whats-new/<app>/img/*.webp                    its screenshots, under 150 KB each
 content/whats-new/<app>/sources.json                  file name -> changelog row ids it covers
 ```
