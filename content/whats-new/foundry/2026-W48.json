@@ -6,6 +6,7 @@
   "unreleased": true,
   "new": [
     {
+      "id": "2026-W48#1",
       "title": {
         "nl": "Train nu vanaf een oefening",
         "en": "Train now from an exercise"
@@ -27,6 +28,7 @@
       ]
     },
     {
+      "id": "2026-W48#2",
       "title": {
         "nl": "Eigen oefeningen in seconden",
         "en": "Your own exercises in seconds"
@@ -48,6 +50,7 @@
       ]
     },
     {
+      "id": "2026-W48#3",
       "title": {
         "nl": "Sneller eten loggen",
         "en": "Faster food logging"
@@ -61,38 +64,47 @@
   ],
   "fixed": [
     {
+      "id": "2026-W48#4",
       "nl": "Privacy en support openen de gedeelde pagina's op appelent.nl.",
       "en": "Privacy and support open the shared pages on appelent.nl."
     },
     {
+      "id": "2026-W48#5",
       "nl": "Een gegroepeerde oefening heeft in het menu Wisselen, Krachtprofiel en een eigen 1RM.",
       "en": "A grouped exercise's menu has Swap, Strength profile and a manual 1RM."
     },
     {
+      "id": "2026-W48#6",
       "nl": "Op het web bewerk je je eigen oefeningen, en de oefeningenbibliotheek is in het Nederlands.",
       "en": "On the web you edit your own exercises, and the exercise library is in Dutch."
     },
     {
+      "id": "2026-W48#7",
       "nl": "Het Dynamic Island zegt wanneer je rust voorbij is.",
       "en": "The Dynamic Island tells you when your rest is over."
     },
     {
+      "id": "2026-W48#8",
       "nl": "Sets in lbs heten overal lbs, ook in de samenvatting en op het web.",
       "en": "Sets in lbs say lbs everywhere, including the recap and the web."
     },
     {
+      "id": "2026-W48#9",
       "nl": "Inloggen loopt niet meer vast en zegt duidelijk wanneer een code verlopen of geblokkeerd is.",
       "en": "Signing in no longer gets stuck and says clearly when a code has expired or is locked."
     },
     {
+      "id": "2026-W48#10",
       "nl": "VoiceOver leest de tabs en de RPE van een set in je eigen taal.",
       "en": "VoiceOver reads the tabs and a set's RPE in your language."
     },
     {
+      "id": "2026-W48#11",
       "nl": "Registreer je je op het web en wacht er een beveiligingscontrole, dan kun je die opnieuw starten in plaats van vast te lopen.",
       "en": "When a security check waits during sign-up on the web, you can start it again instead of getting stuck."
     },
     {
+      "id": "2026-W48#12",
       "nl": "Logt een assistent eten of een 1RM voor je, dan vraagt hij eerst om de waarden te bevestigen.",
       "en": "When an assistant logs food or a one-rep max for you, it asks you to confirm the values first."
     }

@@ -57,6 +57,7 @@ site's own origin, no hotlinking). `sources.json` is never bundled.
   "unreleased": true,
   "new": [
     {
+      "id": "2026-W47#1",
       "title": { "nl": "…", "en": "…" },
       "body": { "nl": "…", "en": "…" },
       "screenshots": [
@@ -65,12 +66,16 @@ site's own origin, no hotlinking). `sources.json` is never bundled.
       ]
     }
   ],
-  "fixed": [{ "nl": "…", "en": "…" }]
+  "fixed": [{ "id": "2026-W47#2", "nl": "…", "en": "…" }]
 }
 ```
 
 `stage`, `since`, `version` and `unreleased` are written by `pnpm whats-new
-sync`; never edit them by hand. `stage` is what every change of the week
+sync`; never edit them by hand. `sync` also gives each change without one its
+`id` (`<file name>#<n>`, APP-1984): leave it out when you write a change, and
+never change or reuse one, even when you edit the text or move the change to
+another file. The apps remember which changes a reader saw by this id, so a
+typo fix does not show the change again. `stage` is what every change of the week
 reached: `web` (production web app), `app` (production app update) or `store`
 (a store build). A store build reads as "in the TestFlight beta" until the app
 is live in the App Store (`appStore` in `apps/www/src/content/apps.ts`), then as
@@ -130,10 +135,11 @@ a five-minute cache. Schema 1 (`apps/www/src/content/whats-new.ts`, `Feed`):
       "updates": [
         {
           "date": "2026-12-14",
-          "new": [{ "title": { "nl": "…", "en": "…" }, "body": { … },
+          "new": [{ "id": "2026-W51#1",
+                    "title": { "nl": "…", "en": "…" }, "body": { … },
                     "screenshots": [{ "url": "https://appelent.nl/assets/…",
                                       "width": 645, "height": 1400, "alt": { … } }] }],
-          "fixed": [{ "nl": "…", "en": "…" }]
+          "fixed": [{ "id": "2026-W51#2", "nl": "…", "en": "…" }]
         }
       ]
     }
@@ -144,6 +150,7 @@ a five-minute cache. Schema 1 (`apps/www/src/content/whats-new.ts`, `Feed`):
 `releases` is newest first. `id` is the version, or `web-YYYY-MM-DD` for a
 web-only release (then `version` is null). `stage` is `web`, `app`,
 `testflight` (a store build while the app is not in the App Store), `store` (in
-the App Store) or null (not out yet). An app shows the release of its own version once after
+the App Store) or null (not out yet). Each `new` item and `fixed` line has
+its stable `id` (above). An app shows the release of its own version once after
 an update, and the whole list in its settings, linking to `page` for the rest.
 Adding fields keeps schema 1; anything else raises it.

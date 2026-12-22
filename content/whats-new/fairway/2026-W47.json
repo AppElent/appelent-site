@@ -6,6 +6,7 @@
   "unreleased": false,
   "new": [
     {
+      "id": "2026-W47#1",
       "title": {
         "nl": "Een donker thema",
         "en": "A dark theme"
@@ -27,6 +28,7 @@
       ]
     },
     {
+      "id": "2026-W47#2",
       "title": {
         "nl": "Je account op de telefoon",
         "en": "Your account on the phone"
@@ -38,6 +40,7 @@
       "screenshots": []
     },
     {
+      "id": "2026-W47#3",
       "title": {
         "nl": "Kies wat je verwijdert",
         "en": "Choose what to delete"
@@ -59,6 +62,7 @@
       ]
     },
     {
+      "id": "2026-W47#4",
       "title": {
         "nl": "Download je gegevens",
         "en": "Download your data"
@@ -80,6 +84,7 @@
       ]
     },
     {
+      "id": "2026-W47#5",
       "title": {
         "nl": "Je ronde werkt ook offline",
         "en": "Your round works offline too"
@@ -101,6 +106,7 @@
       ]
     },
     {
+      "id": "2026-W47#6",
       "title": {
         "nl": "Een nieuw app-icoon",
         "en": "A new app icon"
@@ -114,26 +120,32 @@
   ],
   "fixed": [
     {
+      "id": "2026-W47#7",
       "nl": "Meldingen tonen ook tijdens het spelen en in vensters.",
       "en": "Messages also show while you play and in sheets."
     },
     {
+      "id": "2026-W47#8",
       "nl": "Invoervelden en knoppen hebben een duidelijkere rand in de lichte modus.",
       "en": "Fields and buttons have a clearer edge in light mode."
     },
     {
+      "id": "2026-W47#9",
       "nl": "Het donkere thema is rustiger en het inlogscherm toont een licht logo.",
       "en": "The dark theme is calmer and the sign-in card shows a light logo."
     },
     {
+      "id": "2026-W47#10",
       "nl": "Een ronde starten gaat sneller.",
       "en": "Starting a round is quicker."
     },
     {
+      "id": "2026-W47#11",
       "nl": "Uitloggen kan vanaf je profiel.",
       "en": "You can sign out from your profile."
     },
     {
+      "id": "2026-W47#12",
       "nl": "Het toetsenbord schuift formulieren niet meer onder het scherm.",
       "en": "The keyboard no longer pushes forms off screen."
     }

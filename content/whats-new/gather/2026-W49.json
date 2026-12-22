@@ -6,6 +6,7 @@
   "unreleased": true,
   "new": [
     {
+      "id": "2026-W49#1",
       "title": {
         "nl": "Verborgen suggesties terugzetten",
         "en": "Bring back hidden suggestions"
@@ -27,6 +28,7 @@
       ]
     },
     {
+      "id": "2026-W49#2",
       "title": {
         "nl": "Een receptfoto via je assistent",
         "en": "A recipe photo through your assistant"
@@ -38,6 +40,7 @@
       "screenshots": []
     },
     {
+      "id": "2026-W49#3",
       "title": {
         "nl": "Zie wat uit Misschien nodig komt",
         "en": "See what came from Maybe needed"
@@ -49,6 +52,7 @@
       "screenshots": []
     },
     {
+      "id": "2026-W49#4",
       "title": {
         "nl": "Je boodschappenlijst naar de AH-app",
         "en": "Your grocery list to the AH app"
@@ -60,6 +64,7 @@
       "screenshots": []
     },
     {
+      "id": "2026-W49#5",
       "title": {
         "nl": "Gather op je wijzerplaat",
         "en": "Gather on your watch face"
@@ -73,22 +78,27 @@
   ],
   "fixed": [
     {
+      "id": "2026-W49#6",
       "nl": "Energie telt een uur dat twee bronnen allebei meten maar één keer.",
       "en": "Energy counts an hour that two sources both measure only once."
     },
     {
+      "id": "2026-W49#7",
       "nl": "Voordat de telefoon je gegevens verwijdert, controleert hij of je recent bent ingelogd.",
       "en": "Before the phone deletes your data, it checks that you signed in recently."
     },
     {
+      "id": "2026-W49#8",
       "nl": "Twee snelle tikken op een agendaweergave laten niet meer even een eerdere weergave zien.",
       "en": "Two quick taps on a calendar view no longer flash an earlier view."
     },
     {
+      "id": "2026-W49#9",
       "nl": "De Gather-app op je Apple Watch heeft nu zijn eigen icoon.",
       "en": "The Gather app on your Apple Watch now has its own icon."
     },
     {
+      "id": "2026-W49#10",
       "nl": "Receptfoto’s zijn alleen nog te zien voor leden van je groep, via een adres dat binnen een dag verloopt. Ze zitten daarom niet meer in je gegevensexport.",
       "en": "Recipe photos can only be seen by members of your group, through an address that expires within a day. That is why they are no longer in your data export."
     }

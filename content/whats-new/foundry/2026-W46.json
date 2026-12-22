@@ -6,6 +6,7 @@
   "unreleased": false,
   "new": [
     {
+      "id": "2026-W46#1",
       "title": {
         "nl": "Foundry in Claude",
         "en": "Foundry in Claude"
@@ -17,6 +18,7 @@
       "screenshots": []
     },
     {
+      "id": "2026-W46#2",
       "title": {
         "nl": "Een rustige start voor nieuwe accounts",
         "en": "A calm start for new accounts"
@@ -30,22 +32,27 @@
   ],
   "fixed": [
     {
+      "id": "2026-W46#3",
       "nl": "Aanmelden met de beveiligingscheck werkt weer.",
       "en": "Signing up with the security check works again."
     },
     {
+      "id": "2026-W46#4",
       "nl": "Een geweigerd nieuw wachtwoord kun je meteen opnieuw proberen.",
       "en": "You can retry a refused new password straight away."
     },
     {
+      "id": "2026-W46#5",
       "nl": "De grote titels van Profiel en Trainen schuiven in bij het scrollen.",
       "en": "The large titles on Profile and Train collapse as you scroll."
     },
     {
+      "id": "2026-W46#6",
       "nl": "Schudden tijdens het typen laat de app niet meer vastlopen op iPhone.",
       "en": "Shaking while typing no longer freezes the app on iPhone."
     },
     {
+      "id": "2026-W46#7",
       "nl": "Er is een supportpagina voor vragen en problemen.",
       "en": "There is a support page for questions and problems."
     }

@@ -6,6 +6,7 @@
   "unreleased": false,
   "new": [
     {
+      "id": "2026-W47#1",
       "title": {
         "nl": "Nieuwe kleuren, licht en donker",
         "en": "New colours, light and dark"
@@ -36,6 +37,7 @@
       ]
     },
     {
+      "id": "2026-W47#2",
       "title": {
         "nl": "Rusttijd op je vergrendelscherm",
         "en": "Rest timer on your Lock Screen"
@@ -57,6 +59,7 @@
       ]
     },
     {
+      "id": "2026-W47#3",
       "title": {
         "nl": "Wachtwoord vergeten of wijzigen",
         "en": "Forgot or change your password"
@@ -78,6 +81,7 @@
       ]
     },
     {
+      "id": "2026-W47#4",
       "title": {
         "nl": "Kies wat je verwijdert",
         "en": "Choose what to delete"
@@ -99,6 +103,7 @@
       ]
     },
     {
+      "id": "2026-W47#5",
       "title": {
         "nl": "Inloggen met een tweede stap",
         "en": "Sign in with a second step"
@@ -110,6 +115,7 @@
       "screenshots": []
     },
     {
+      "id": "2026-W47#6",
       "title": {
         "nl": "Uitnodigingen openen in de app",
         "en": "Invites open in the app"
@@ -123,30 +129,37 @@
   ],
   "fixed": [
     {
+      "id": "2026-W47#7",
       "nl": "Het scoreformulier van een WOD is in het Nederlands.",
       "en": "The WOD score form is in Dutch for Dutch users."
     },
     {
+      "id": "2026-W47#8",
       "nl": "De set-editor wordt niet meer leeg na slepen op het toetsenbord.",
       "en": "The set editor no longer goes blank after a drag on the keypad."
     },
     {
+      "id": "2026-W47#9",
       "nl": "Een plank en andere houdingen log je in seconden.",
       "en": "Plank and other holds are logged in seconds."
     },
     {
+      "id": "2026-W47#10",
       "nl": "Oefeningen blijven in je training als je ze groepeert.",
       "en": "Exercises stay in your workout when you group them."
     },
     {
+      "id": "2026-W47#11",
       "nl": "De rusttimer loopt niet meer door in een nieuwe training.",
       "en": "The rest timer no longer carries over into another workout."
     },
     {
+      "id": "2026-W47#12",
       "nl": "De offline-melding wacht even en bedekt de pagina niet meer.",
       "en": "The offline banner waits a moment and no longer covers the page."
     },
     {
+      "id": "2026-W47#13",
       "nl": "Instellingen laat zien welke versie en update je hebt.",
       "en": "Settings shows which version and update you run."
     }

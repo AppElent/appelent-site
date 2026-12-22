@@ -10,9 +10,11 @@ import {
   CONTENT,
   mixedReleases,
   releaseFiles,
+  stampIds,
   weekFacts,
 } from '../scripts/whats-new.ts'
 import {
+  changeIds,
   isWeekFile,
   MAX_SCREENSHOT_BYTES,
   parseWeek,
@@ -50,6 +52,23 @@ describe.each(appIds)('content/whats-new/%s', (app) => {
       images.filter((f) => !used.has(f)),
       'images no week uses',
     ).toEqual([])
+  })
+
+  // The apps know a change by its id (APP-1984): every change has one, and
+  // no two changes of an app share it.
+  it('gives every change an id of its own', () => {
+    const seen = new Map<string, string>()
+    for (const file of weekFiles(app)) {
+      const raw = JSON.parse(readFileSync(join(dir, file), 'utf8'))
+      const { digest } = parseWeek(raw, file.replace('.json', ''))
+      const count = digest.new.length + digest.fixed.length
+      const ids = changeIds(digest)
+      expect(ids, `${app}/${file}: run pnpm whats-new sync`).toHaveLength(count)
+      for (const id of ids) {
+        expect(seen.get(id), `${app}: "${id}" twice`).toBeUndefined()
+        seen.set(id, file)
+      }
+    }
   })
 
   // A week with only developer-only rows has a sources key and no week file.
@@ -125,6 +144,40 @@ describe('weekFacts', () => {
       version: '1.1.0',
       unreleased: false,
     })
+  })
+})
+
+describe('stampIds', () => {
+  it('numbers changes without an id after the ones that have one', () => {
+    const out = stampIds(
+      '2026-W48.v1.0.0',
+      [{ title: 'a' }, { id: '2026-W48.v1.0.0#2', title: 'b' }],
+      [{ nl: 'c' }],
+    )
+    expect(out).toEqual({
+      new: [
+        { id: '2026-W48.v1.0.0#3', title: 'a' },
+        { id: '2026-W48.v1.0.0#2', title: 'b' },
+      ],
+      fixed: [{ id: '2026-W48.v1.0.0#4', nl: 'c' }],
+    })
+  })
+
+  it('never reuses the number of a change moved to another file', () => {
+    // 2026-W50#3 moved to 2026-W51; the new change must not take #3.
+    const out = stampIds(
+      '2026-W50',
+      [{ id: '2026-W50#1' }, { title: 'new' }],
+      [{ id: '2026-W50#2' }],
+      ['2026-W51#1', '2026-W50#3', '2026-W50.v1.0.0#9'],
+    )
+    expect(out.new[1]).toEqual({ id: '2026-W50#4', title: 'new' })
+  })
+
+  it('leaves a file whose changes all have ids as it is', () => {
+    const news = [{ id: '2026-W50#1', title: 'a' }]
+    const fixed = [{ id: '2026-W50#2', nl: 'b' }]
+    expect(stampIds('2026-W50', news, fixed)).toEqual({ new: news, fixed })
   })
 })
 

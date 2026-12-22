@@ -7,6 +7,7 @@
   "new": [],
   "fixed": [
     {
+      "id": "2026-W51#1",
       "nl": "Op Android valt de bovenkant van het scherm met energieprijzen niet meer achter de titelbalk.",
       "en": "On Android, the title bar no longer covers the top of the energy prices screen."
     }

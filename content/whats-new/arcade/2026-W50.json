@@ -6,6 +6,7 @@
   "unreleased": true,
   "new": [
     {
+      "id": "2026-W50#1",
       "title": {
         "nl": "Backgammon tegen de computer",
         "en": "Backgammon against the computer"
@@ -27,6 +28,7 @@
       ]
     },
     {
+      "id": "2026-W50#2",
       "title": {
         "nl": "Kies hoe sterk de computer speelt",
         "en": "Choose how well the computer plays"
@@ -48,6 +50,7 @@
       ]
     },
     {
+      "id": "2026-W50#3",
       "title": {
         "nl": "Tips bij je eerste potje",
         "en": "Tips in your first game"
@@ -71,6 +74,7 @@
   ],
   "fixed": [
     {
+      "id": "2026-W50#4",
       "nl": "Doe je via de website mee, dan kun je maximaal 32 tekens voor je naam invullen.",
       "en": "When you join on the web, you can enter up to 32 characters for your name."
     }

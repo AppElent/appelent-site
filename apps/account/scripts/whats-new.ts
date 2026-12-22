@@ -16,8 +16,10 @@
 //       Behind a proxy, set NODE_USE_ENV_PROXY=1 or pass a downloaded file.
 //   pnpm whats-new sync <changelog.json>
 //       Recomputes every week's stage, since, version and unreleased from the
-//       rows in sources.json. Text is never touched. Warns about a file whose
-//       rows went into more than one release: split it.
+//       rows in sources.json, and gives every change without an id its id
+//       (`<week file>#<n>`, APP-1984). Text and existing ids are never
+//       touched. Warns about a file whose rows went into more than one
+//       release: split it.
 //
 // Each app folder holds `<yyyy>-W<ww>.json` (the digest the page shows; one
 // `<yyyy>-W<ww>.v<version>.json` beside it per older release of that week) and
@@ -34,8 +36,10 @@ import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import sharp from 'sharp'
 import {
+  CHANGE_ID,
   compareVersions,
   isoWeek,
+  isWeekFile,
   MAX_SCREENSHOT_BYTES,
   type Stage,
   stages,
@@ -238,6 +242,48 @@ export function pending(rows: ChangelogRow[], since: string) {
   return out
 }
 
+type Change = Record<string, unknown> & { id?: unknown }
+
+/** Every change id written in an app's week files. */
+function appChangeIds(app: string): string[] {
+  const dir = join(CONTENT, app)
+  if (!existsSync(dir)) return []
+  return readdirSync(dir)
+    .filter(isWeekFile)
+    .flatMap((file) => {
+      const d = readJson(join(dir, file)) as { new?: unknown; fixed?: unknown }
+      return [d.new, d.fixed]
+        .flatMap((v) => (Array.isArray(v) ? (v as Change[]) : []))
+        .flatMap((c) => (typeof c?.id === 'string' ? [c.id] : []))
+    })
+}
+
+/**
+ * Gives each change of a week file that has no id the next free number for
+ * that file, new items first: `<name>#<n>`. Ids already there stay, so a
+ * change keeps its id when its text is edited (APP-1984). `taken` holds the
+ * ids in the app's other files: a change moved out keeps its id, so its
+ * number is never handed out again.
+ */
+export function stampIds(
+  name: string,
+  news: readonly Change[],
+  fixed: readonly Change[],
+  taken: Iterable<string> = [],
+): { new: Change[]; fixed: Change[] } {
+  const ids = [...[...news, ...fixed].map((c) => c.id), ...taken].filter(
+    (id): id is string => typeof id === 'string' && CHANGE_ID.test(id),
+  )
+  const used = ids
+    .filter((id) => id.startsWith(`${name}#`))
+    .map((id) => Number(id.slice(name.length + 1)))
+  let next = Math.max(0, ...used) + 1
+  // The id leads, so it reads first in the file.
+  const stamp = (c: Change) =>
+    c.id === undefined ? { id: `${name}#${next++}`, ...c } : c
+  return { new: news.map(stamp), fixed: fixed.map(stamp) }
+}
+
 /** Rewrites the release facts of every week file; returns the files changed. */
 export function sync(rows: ChangelogRow[]): {
   changed: string[]
@@ -248,6 +294,7 @@ export function sync(rows: ChangelogRow[]): {
   const mixed: string[] = []
   for (const app of appIds) {
     const sources = readSources(app)
+    const taken = appChangeIds(app)
     for (const [name, ids] of Object.entries(sources)) {
       const path = join(CONTENT, app, `${name}.json`)
       if (!existsSync(path)) continue
@@ -260,7 +307,12 @@ export function sync(rows: ChangelogRow[]): {
         mixed.push(`${app}/${name}.json: ${versions.join(', ')}`)
       const facts = weekFacts(found)
       const digest = readJson(path) as Record<string, unknown>
-      const next: Record<string, unknown> = { ...digest, ...facts }
+      const list = (v: unknown) => (Array.isArray(v) ? (v as Change[]) : [])
+      const next: Record<string, unknown> = {
+        ...digest,
+        ...facts,
+        ...stampIds(name, list(digest.new), list(digest.fixed), taken),
+      }
       if (JSON.stringify(next) !== JSON.stringify(digest)) {
         writeJson(path, {
           week: next.week,

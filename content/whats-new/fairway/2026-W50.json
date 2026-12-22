@@ -6,6 +6,7 @@
   "unreleased": true,
   "new": [
     {
+      "id": "2026-W50#1",
       "title": {
         "nl": "Richten met één ring",
         "en": "Aim with one ring"
@@ -36,6 +37,7 @@
       ]
     },
     {
+      "id": "2026-W50#2",
       "title": {
         "nl": "Alle holes met je gemiddelden",
         "en": "All holes with your averages"
@@ -57,6 +59,7 @@
       ]
     },
     {
+      "id": "2026-W50#3",
       "title": {
         "nl": "Het verloop van je handicap",
         "en": "Your handicap trend"
@@ -78,6 +81,7 @@
       ]
     },
     {
+      "id": "2026-W50#4",
       "title": {
         "nl": "Je grootste lek",
         "en": "Your biggest leak"
@@ -99,6 +103,7 @@
       ]
     },
     {
+      "id": "2026-W50#5",
       "title": {
         "nl": "Eén kleur per score",
         "en": "One colour per score"
@@ -122,58 +127,72 @@
   ],
   "fixed": [
     {
+      "id": "2026-W50#6",
       "nl": "Scores op je Apple Watch wachten na het uitloggen tot je volgende ronde, en een net opgeslagen score maakt niet meer plaats voor een oudere.",
       "en": "Scores on your Apple Watch wait after you sign out until your next round, and a score you just saved no longer gives way to an older one."
     },
     {
+      "id": "2026-W50#7",
       "nl": "Loopt er nog een ronde als je een nieuwe wilt beginnen, dan kun je die daar nu ook stoppen, niet alleen hervatten.",
       "en": "If a round is still open when you want to start a new one, you can now stop it right there, not only resume it."
     },
     {
+      "id": "2026-W50#8",
       "nl": "De kaart met je hole op je toegangsscherm en Apple Watch zet je nu ook tijdens het spelen aan: kies GPS bij vergrendeld scherm in het menu van je ronde.",
       "en": "You can now also turn on the hole card on your Lock Screen and Apple Watch during play: choose GPS while locked in your round’s menu."
     },
     {
+      "id": "2026-W50#9",
       "nl": "Zoom je tijdens het spelen helemaal in, dan blijft de hole naar boven wijzen, en je kunt de kaart ook verschuiven terwijl hij nog beweegt.",
       "en": "When you zoom all the way in during play, the hole keeps pointing up, and you can also move the map while it is still moving."
     },
     {
+      "id": "2026-W50#10",
       "nl": "Bekijk je een andere hole en valt de GPS even weg, dan blijft de hole die je speelt gewoon staan.",
       "en": "When you look at another hole and GPS drops out for a moment, the hole you are playing stays the same."
     },
     {
+      "id": "2026-W50#11",
       "nl": "Met grote tekst op je iPhone staan woorden, getallen en keuzes weer helemaal in beeld: op Home, bij Statistieken, in je profiel en bij het instellen van een ronde.",
       "en": "With large text on your iPhone, words, numbers and choices show in full again: on Home, in Stats, in your profile and when you set up a round."
     },
     {
+      "id": "2026-W50#12",
       "nl": "Gaat er iets mis, dan lees je nu in gewone taal wat er niet lukte, in plaats van een technische foutmelding.",
       "en": "When something goes wrong, you now read in plain words what failed, instead of a technical error."
     },
     {
+      "id": "2026-W50#13",
       "nl": "Op een kleine iPhone blijft de knop bij het inloggen boven het toetsenbord, en past Achter op het toegangsscherm op één regel.",
       "en": "On a small iPhone, the sign-in button stays above the keyboard, and the distance labels on the Lock Screen fit on one line."
     },
     {
+      "id": "2026-W50#14",
       "nl": "Een lege tas toont zijn tekst en knop weer onder de titel, en een ronde die je aan het stoppen bent open je niet meer per ongeluk.",
       "en": "An empty bag shows its text and button below the title again, and you no longer open a round by accident while it is being stopped."
     },
     {
+      "id": "2026-W50#15",
       "nl": "De hole en de ring blijven naast de afstanden in beeld en ook met grote tekst kun je alle slagnummers lezen.",
       "en": "The hole and target ring stay clear of the distances, and shot numbers remain legible even with large text."
     },
     {
+      "id": "2026-W50#16",
       "nl": "Verander je de tekstgrootte, dan past het open scherm zich meteen aan en kun je door het hele scoreformulier scrollen.",
       "en": "When you change the text size, the open screen adjusts straight away and you can scroll through the entire scoring form."
     },
     {
+      "id": "2026-W50#17",
       "nl": "VoiceOver leest de tabbladen meteen in je nieuwe taal en vertelt op Home welke hole je speelt en of je ronde een simulatie is.",
       "en": "VoiceOver reads the tabs in your new language straight away and tells you on Home which hole you’re playing and whether the round is a simulation."
     },
     {
+      "id": "2026-W50#18",
       "nl": "Fairway wacht op je antwoord bij de vraag om locatietoegang en toont GPS bij vergrendeld scherm als uit zodra je Altijd intrekt.",
       "en": "Fairway waits for your response to the location prompt and shows GPS while locked as off when you revoke Always access."
     },
     {
+      "id": "2026-W50#19",
       "nl": "Bij het inloggen en het melden van een fout op de baan blijven de links en de verzendknop boven het toetsenbord.",
       "en": "Sign-in links and the send button for course corrections stay above the keyboard."
     }

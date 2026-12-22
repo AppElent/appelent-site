@@ -6,6 +6,7 @@
   "unreleased": false,
   "new": [
     {
+      "id": "2026-W48.v1.0.0#1",
       "title": {
         "nl": "Matchplay, skins, zessen en Texas Scramble",
         "en": "Match play, skins, sixes and Texas Scramble"
@@ -17,6 +18,7 @@
       "screenshots": []
     },
     {
+      "id": "2026-W48.v1.0.0#2",
       "title": {
         "nl": "Een hele flight op één scherm",
         "en": "A whole flight on one screen"
@@ -28,6 +30,7 @@
       "screenshots": []
     },
     {
+      "id": "2026-W48.v1.0.0#3",
       "title": {
         "nl": "Slagen per hole",
         "en": "Strokes per hole"
@@ -39,6 +42,7 @@
       "screenshots": []
     },
     {
+      "id": "2026-W48.v1.0.0#4",
       "title": {
         "nl": "Sneller een ronde starten",
         "en": "Set up a round faster"
@@ -50,6 +54,7 @@
       "screenshots": []
     },
     {
+      "id": "2026-W48.v1.0.0#5",
       "title": {
         "nl": "Schud om een probleem te melden",
         "en": "Shake to report a problem"
@@ -71,6 +76,7 @@
       ]
     },
     {
+      "id": "2026-W48.v1.0.0#6",
       "title": {
         "nl": "Naar je AppElent-account",
         "en": "To your AppElent account"
@@ -84,10 +90,12 @@
   ],
   "fixed": [
     {
+      "id": "2026-W48.v1.0.0#7",
       "nl": "Opent een pagina in je profiel niet, dan zegt de app dat.",
       "en": "When a page in your profile cannot open, the app says so."
     },
     {
+      "id": "2026-W48.v1.0.0#8",
       "nl": "\"Nog geen rondes\" staat onder de titel in plaats van onder de klok.",
       "en": "\"No rounds yet\" shows below the title instead of under the clock."
     }

@@ -258,6 +258,27 @@ describe('the feed', () => {
     expect(out.releases.map((r) => r.stage)).toEqual(['web', 'testflight'])
   })
 
+  it('carries each change’s id, and leaves it out when there is none', () => {
+    const withIds: WeekDigest = {
+      ...week('2026-W50', ['Energy']),
+      new: [
+        {
+          id: '2026-W50#1',
+          title: text('Energy'),
+          body: text('b'),
+          screenshots: [],
+        },
+      ],
+      fixed: [{ id: '2026-W50#2', ...text('Faster') }, text('Plain')],
+    }
+    const [release] = feed('gather', releasesOf([withIds]), (f) => f).releases
+    expect(release?.updates[0]?.new[0]?.id).toBe('2026-W50#1')
+    expect(release?.updates[0]?.fixed).toEqual([
+      { id: '2026-W50#2', ...text('Faster') },
+      text('Plain'),
+    ])
+  })
+
   it('has a release for every committed app with digests, Helm included', () => {
     const all = loadReleases(whatsNewDir)
     expect(Object.keys(all).sort()).toEqual([...newsAppIds].sort())

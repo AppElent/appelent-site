@@ -21,7 +21,17 @@ export interface Screenshot {
   alt: Localized
 }
 
-export interface NewItem {
+/**
+ * A change's id, `<week file>#<n>` (APP-1984): `pnpm whats-new sync` stamps
+ * it once and it never changes, so an app that noted the change still knows
+ * it after its text is edited. The feed carries it.
+ */
+type WithId = { id?: string }
+
+/** A fix line: its text, with its id. */
+export type FixedLine = Localized & WithId
+
+export interface NewItem extends WithId {
   title: Localized
   body: Localized
   screenshots: Screenshot[]
@@ -39,7 +49,7 @@ export interface WeekDigest {
   /** The version is not in the App Store yet. */
   unreleased: boolean
   new: NewItem[]
-  fixed: Localized[]
+  fixed: FixedLine[]
 }
 
 export const MAX_SCREENSHOT_BYTES = 150_000
@@ -53,6 +63,8 @@ export const weekOfFile = (name: string) => FILE.exec(name)?.[1] ?? null
 const DAY = /^\d{4}-\d{2}-\d{2}$/
 const SEMVER = /^\d+\.\d+\.\d+$/
 const IMAGE = /^[a-z0-9][a-z0-9-]*\.(webp|jpg)$/
+/** `2026-W48#3`, `2026-W48.v1.0.0#1`. */
+export const CHANGE_ID = /^\d{4}-W\d{2}(?:\.[a-z0-9][a-z0-9.-]*)?#[1-9]\d*$/
 
 export const isDay = (value: unknown): value is string =>
   typeof value === 'string' &&
@@ -129,6 +141,15 @@ function localized(value: unknown, where: string, problems: Problems) {
   return { nl: v.nl, en: v.en }
 }
 
+/** `{ id }` when the entry has one; a wrong id is a problem. */
+function changeId(value: unknown, where: string, problems: Problems): WithId {
+  const id = (value as { id?: unknown } | null)?.id
+  if (id === undefined) return {}
+  if (typeof id === 'string' && CHANGE_ID.test(id)) return { id }
+  problems.push(`${where}.id: "<week file>#<n>", written by sync`)
+  return {}
+}
+
 /**
  * Validates one week file. Returns the digest and every problem found, so the
  * content test can list them all; the portal drops a file with problems.
@@ -186,6 +207,7 @@ export function parseWeek(
         problems.push(`new[${i}].screenshots: must be a list`)
       if (shots.length > 2) problems.push(`new[${i}]: at most 2 screenshots`)
       return {
+        ...changeId(it, `new[${i}]`, problems),
         title: localized(it.title, `new[${i}].title`, problems),
         body: localized(it.body, `new[${i}].body`, problems),
         screenshots: shots.map((shot: unknown, j: number) => {
@@ -207,9 +229,10 @@ export function parseWeek(
         }),
       }
     }),
-    fixed: fixedRaw.map((line: unknown, i: number) =>
-      localized(line, `fixed[${i}]`, problems),
-    ),
+    fixed: fixedRaw.map((line: unknown, i: number) => ({
+      ...changeId(line, `fixed[${i}]`, problems),
+      ...localized(line, `fixed[${i}]`, problems),
+    })),
   }
   // The page keys items by their English text.
   const keys = [
@@ -218,12 +241,19 @@ export function parseWeek(
   ]
   for (const key of new Set(keys.filter((k, i) => keys.indexOf(k) !== i)))
     problems.push(`"${key}": appears twice in the week`)
+  const ids = changeIds(digest)
+  for (const id of new Set(ids.filter((k, i) => ids.indexOf(k) !== i)))
+    problems.push(`id "${id}": appears twice in the week`)
   for (const text of textOf(digest)) {
     const leak = leaks(text)
     if (leak) problems.push(`"${text}": ${leak}`)
   }
   return { digest, problems }
 }
+
+/** The ids of a digest's changes, in order. */
+export const changeIds = (d: WeekDigest): string[] =>
+  [...d.new, ...d.fixed].flatMap((c) => (c.id ? [c.id] : []))
 
 /** Every visible string of a digest. */
 export function textOf(d: WeekDigest): string[] {
@@ -318,7 +348,7 @@ export interface ReleaseUpdate {
   /** `YYYY-MM-DD`. */
   date: string
   new: NewItem[]
-  fixed: Localized[]
+  fixed: FixedLine[]
 }
 
 export interface Release {
@@ -338,7 +368,12 @@ export interface Release {
 /** The date a week shows as inside its release. */
 export const weekDate = (w: WeekDigest) => w.since ?? weekEnd(w.week)
 
-const same = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b)
+/** The same change, whatever its id (one fix copied into two weeks). */
+const same = (a: WithId, b: WithId) => {
+  const { id: _a, ...restA } = a
+  const { id: _b, ...restB } = b
+  return JSON.stringify(restA) === JSON.stringify(restB)
+}
 
 /** The lowest stage of a list: what every one of them reached. */
 function commonStage(list: readonly (Stage | null)[]): Stage | null {

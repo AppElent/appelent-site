@@ -6,6 +6,7 @@
   "unreleased": true,
   "new": [
     {
+      "id": "2026-W49#1",
       "title": {
         "nl": "Je ronden in een AI-assistent",
         "en": "Your rounds in an AI assistant"
@@ -17,6 +18,7 @@
       "screenshots": []
     },
     {
+      "id": "2026-W49#2",
       "title": {
         "nl": "Je hole op je Apple Watch",
         "en": "Your hole on your Apple Watch"
@@ -28,6 +30,7 @@
       "screenshots": []
     },
     {
+      "id": "2026-W49#3",
       "title": {
         "nl": "Fairway op je Apple Watch",
         "en": "Fairway on your Apple Watch"
@@ -49,6 +52,7 @@
       ]
     },
     {
+      "id": "2026-W49#4",
       "title": {
         "nl": "Eerlijke statistieken",
         "en": "Honest stats"
@@ -62,10 +66,12 @@
   ],
   "fixed": [
     {
+      "id": "2026-W49#5",
       "nl": "Voordat je gegevens worden verwijderd, controleert de app of je recent bent ingelogd.",
       "en": "Before your data is deleted, the app checks that you signed in recently."
     },
     {
+      "id": "2026-W49#6",
       "nl": "Het rondeoverzicht noemt een hole-in-one en telt een albatros apart.",
       "en": "The round recap names a hole-in-one and counts an albatross on its own."
     }

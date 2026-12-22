@@ -6,6 +6,7 @@
   "unreleased": true,
   "new": [
     {
+      "id": "2026-W48#1",
       "title": {
         "nl": "Energie: verbruik, zon en prijzen",
         "en": "Energy: usage, solar and prices"
@@ -36,6 +37,7 @@
       ]
     },
     {
+      "id": "2026-W48#2",
       "title": {
         "nl": "Gedeelde kosten",
         "en": "Shared costs"
@@ -57,6 +59,7 @@
       ]
     },
     {
+      "id": "2026-W48#3",
       "title": {
         "nl": "Gather op je Apple Watch",
         "en": "Gather on your Apple Watch"
@@ -68,6 +71,7 @@
       "screenshots": []
     },
     {
+      "id": "2026-W48#4",
       "title": {
         "nl": "Meer in de agenda",
         "en": "More in the calendar"
@@ -81,70 +85,87 @@
   ],
   "fixed": [
     {
+      "id": "2026-W48#5",
       "nl": "Het invoerveld begrijpt ook \"elke week\".",
       "en": "The composer also understands \"every week\"."
     },
     {
+      "id": "2026-W48#6",
       "nl": "Notities zijn opgemaakt: kopjes, lijstjes en vet, zonder tekens ertussen.",
       "en": "Notes are formatted: headings, lists and bold, without symbols in between."
     },
     {
+      "id": "2026-W48#7",
       "nl": "Wat je verwijdert blijft 30 dagen bewaard in Onlangs verwijderd.",
       "en": "What you delete stays in Recently deleted for 30 days."
     },
     {
+      "id": "2026-W48#8",
       "nl": "Gekoppelde Todoist-taken kun je bewerken, verplaatsen en aan iemand geven.",
       "en": "You can edit linked Todoist tasks, move them and assign them to someone."
     },
     {
+      "id": "2026-W48#9",
       "nl": "Bewerk je een notitie tegelijk op je telefoon en het web, dan krijg je een waarschuwing in plaats van dat de ene de andere overschrijft.",
       "en": "Editing a note on your phone and the web at once now warns you instead of one overwriting the other."
     },
     {
+      "id": "2026-W48#10",
       "nl": "Een afgevinkt herhalend item wacht buiten de lijst tot de volgende keer.",
       "en": "A ticked-off repeating item waits off the list until its next time."
     },
     {
+      "id": "2026-W48#11",
       "nl": "Merken en kleine typfouten komen bij het goede gangpad terecht.",
       "en": "Brands and small typos land in the right aisle."
     },
     {
+      "id": "2026-W48#12",
       "nl": "Een opgeslagen verdeling wordt een gesloten pot, die je altijd kunt heropenen.",
       "en": "A saved split becomes a closed pot, which you can always reopen."
     },
     {
+      "id": "2026-W48#13",
       "nl": "Afspraken kunnen je herinneren, en je krijgt een melding als iemand je aan een afspraak toevoegt.",
       "en": "Events can remind you, and you get a notice when someone adds you to one."
     },
     {
+      "id": "2026-W48#14",
       "nl": "De agenda toont geplande maaltijden en taken die aflopen naast je afspraken.",
       "en": "The calendar shows planned meals and due tasks beside your events."
     },
     {
+      "id": "2026-W48#15",
       "nl": "De agenda heeft een eigen instellingenpagina en een nieuwe balk bovenaan.",
       "en": "The calendar has its own settings page and a new bar at the top."
     },
     {
+      "id": "2026-W48#16",
       "nl": "Gather leest je HomeWizard rechtstreeks op je telefoon, als je thuis bent.",
       "en": "Gather reads your HomeWizard straight from your phone when you are at home."
     },
     {
+      "id": "2026-W48#17",
       "nl": "Energie telt de uren van een omgezette omvormer niet dubbel mee.",
       "en": "Energy no longer counts the hours of a re-pointed inverter twice."
     },
     {
+      "id": "2026-W48#18",
       "nl": "Notities kunnen foto's bevatten, en een foto in Drops komt in Notities terecht.",
       "en": "Notes can hold photos, and a photo dropped into Drops ends up in Notes."
     },
     {
+      "id": "2026-W48#19",
       "nl": "Stuur regels uit een notitie naar je boodschappenlijst of een takenlijst.",
       "en": "Send lines from a note to your grocery list or a task list."
     },
     {
+      "id": "2026-W48#20",
       "nl": "Boodschappen werkt ook offline, en je kunt items inspreken.",
       "en": "Groceries works offline too, and you can add items by dictation."
     },
     {
+      "id": "2026-W48#21",
       "nl": "Een grote gedeelde groep verlaten lukt ook met veel gegevens.",
       "en": "Leaving a large shared group works even with a lot of data."
     }

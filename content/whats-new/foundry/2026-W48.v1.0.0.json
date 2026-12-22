@@ -6,6 +6,7 @@
   "unreleased": false,
   "new": [
     {
+      "id": "2026-W48.v1.0.0#1",
       "title": {
         "nl": "Een vernieuwde training",
         "en": "A rebuilt workout screen"
@@ -36,6 +37,7 @@
       ]
     },
     {
+      "id": "2026-W48.v1.0.0#2",
       "title": {
         "nl": "Een notitie bij een set",
         "en": "A note on a set"
@@ -47,6 +49,7 @@
       "screenshots": []
     },
     {
+      "id": "2026-W48.v1.0.0#3",
       "title": {
         "nl": "Naar je AppElent-account",
         "en": "To your AppElent account"
@@ -60,14 +63,17 @@
   ],
   "fixed": [
     {
+      "id": "2026-W48.v1.0.0#4",
       "nl": "Sets die een assistent of ander toestel logt, vinken je geplande sets af in plaats van extra sets toe te voegen.",
       "en": "Sets logged by an assistant or another device tick off your planned sets instead of adding extra ones."
     },
     {
+      "id": "2026-W48.v1.0.0#5",
       "nl": "Steppers en de scores van een WOD passen netjes op kleine telefoons.",
       "en": "Steppers and WOD scores fit neatly on small phones."
     },
     {
+      "id": "2026-W48.v1.0.0#6",
       "nl": "Foutmeldingen bij inloggen en aanmelden zijn altijd Nederlands op een Nederlandse pagina.",
       "en": "Sign-in and sign-up errors are always in Dutch on a Dutch page."
     }

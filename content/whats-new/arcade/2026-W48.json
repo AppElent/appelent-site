@@ -6,6 +6,7 @@
   "unreleased": true,
   "new": [
     {
+      "id": "2026-W48#1",
       "title": {
         "nl": "Hints voor experts",
         "en": "Expert hints"
@@ -27,6 +28,7 @@
       ]
     },
     {
+      "id": "2026-W48#2",
       "title": {
         "nl": "Beter scannen",
         "en": "Better scanning"
@@ -48,6 +50,7 @@
       ]
     },
     {
+      "id": "2026-W48#3",
       "title": {
         "nl": "Stenen slepen bij backgammon",
         "en": "Drag checkers in backgammon"
@@ -71,10 +74,12 @@
   ],
   "fixed": [
     {
+      "id": "2026-W48#4",
       "nl": "Vindt de hint geen stap op het web, dan zegt hij dat en vraagt hij je cijfers na te kijken.",
       "en": "When the hint finds no step on the web, it says so and asks you to check your digits."
     },
     {
+      "id": "2026-W48#5",
       "nl": "Het privacybeleid opent de gedeelde pagina op appelent.nl, en de app zegt het als hij niet opent.",
       "en": "The privacy policy opens the shared page on appelent.nl, and the app says so when it cannot open."
     }
