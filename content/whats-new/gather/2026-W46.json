@@ -6,6 +6,7 @@
   "unreleased": false,
   "new": [
     {
+      "id": "2026-W46#1",
       "title": {
         "nl": "Klantenkaarten",
         "en": "Loyalty cards"
@@ -17,6 +18,7 @@
       "screenshots": []
     },
     {
+      "id": "2026-W46#2",
       "title": {
         "nl": "Recepten zoeken op het web",
         "en": "Find recipes on the web"
@@ -28,6 +30,7 @@
       "screenshots": []
     },
     {
+      "id": "2026-W46#3",
       "title": {
         "nl": "Download je gegevens",
         "en": "Download your data"
@@ -41,10 +44,12 @@
   ],
   "fixed": [
     {
+      "id": "2026-W46#4",
       "nl": "Een groep verwijderen en snel iets toevoegen werken zoals je verwacht.",
       "en": "Deleting a group and quick add work as you expect."
     },
     {
+      "id": "2026-W46#5",
       "nl": "Bedragen staan overal in euro.",
       "en": "Amounts show in euros everywhere."
     }

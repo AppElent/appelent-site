@@ -6,6 +6,7 @@
   "unreleased": false,
   "new": [
     {
+      "id": "2026-W47#1",
       "title": {
         "nl": "Winkelmodus voor de boodschappen",
         "en": "Shopping mode for groceries"
@@ -36,6 +37,7 @@
       ]
     },
     {
+      "id": "2026-W47#2",
       "title": {
         "nl": "Een weekmenu met AI",
         "en": "A week menu with AI"
@@ -66,6 +68,7 @@
       ]
     },
     {
+      "id": "2026-W47#3",
       "title": {
         "nl": "Subtaken, herhalen en herinneringen",
         "en": "Subtasks, repeats and reminders"
@@ -96,6 +99,7 @@
       ]
     },
     {
+      "id": "2026-W47#4",
       "title": {
         "nl": "Vandaag op het beginscherm",
         "en": "Today on the home screen"
@@ -126,6 +130,7 @@
       ]
     },
     {
+      "id": "2026-W47#5",
       "title": {
         "nl": "Energie: begin met je adres",
         "en": "Energy: start with your address"
@@ -147,6 +152,7 @@
       ]
     },
     {
+      "id": "2026-W47#6",
       "title": {
         "nl": "Mensen uitnodigen voor je groep",
         "en": "Invite people to your group"
@@ -160,34 +166,42 @@
   ],
   "fixed": [
     {
+      "id": "2026-W47#7",
       "nl": "Boodschappenlijsten per winkel, elk met hun eigen volgorde van gangpaden.",
       "en": "Grocery lists per store, each with its own aisle order."
     },
     {
+      "id": "2026-W47#8",
       "nl": "Gather stelt voor wat jullie vaak kopen en vult namen aan terwijl je typt.",
       "en": "Gather suggests what you usually buy and completes names as you type."
     },
     {
+      "id": "2026-W47#9",
       "nl": "Inloggen met Apple en Microsoft, op het web en de telefoon.",
       "en": "Sign in with Apple and Microsoft, on the web and the phone."
     },
     {
+      "id": "2026-W47#10",
       "nl": "Links zijn beter leesbaar in de lichte modus.",
       "en": "Links are easier to read in light mode."
     },
     {
+      "id": "2026-W47#11",
       "nl": "Het scherm van een boodschap zegt nu \"item\", niet \"taak\".",
       "en": "A grocery item screen now says \"item\", not \"task\"."
     },
     {
+      "id": "2026-W47#12",
       "nl": "Bij herschikken scrolt de lijst mee aan de randen.",
       "en": "Reordering scrolls at the edges of the list."
     },
     {
+      "id": "2026-W47#13",
       "nl": "Het takenoverzicht laadt sneller.",
       "en": "The tasks overview loads faster."
     },
     {
+      "id": "2026-W47#14",
       "nl": "Een scherm dat je direct opent heeft altijd een terugknop.",
       "en": "A screen you open directly always has a back button."
     }

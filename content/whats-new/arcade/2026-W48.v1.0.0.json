@@ -6,6 +6,7 @@
   "unreleased": false,
   "new": [
     {
+      "id": "2026-W48.v1.0.0#1",
       "title": {
         "nl": "Inloggen met een tweede stap",
         "en": "Sign in with a second step"
@@ -17,6 +18,7 @@
       "screenshots": []
     },
     {
+      "id": "2026-W48.v1.0.0#2",
       "title": {
         "nl": "Account verwijderen in de app",
         "en": "Delete your account in the app"
@@ -28,6 +30,7 @@
       "screenshots": []
     },
     {
+      "id": "2026-W48.v1.0.0#3",
       "title": {
         "nl": "Naar je AppElent-account",
         "en": "To your AppElent account"
@@ -51,18 +54,22 @@
   ],
   "fixed": [
     {
+      "id": "2026-W48.v1.0.0#4",
       "nl": "Je voortgang wordt niet meer overschreven door een oudere opslag, en de klok loopt niet terug.",
       "en": "Your progress is no longer overwritten by an older save, and the clock never runs back."
     },
     {
+      "id": "2026-W48.v1.0.0#5",
       "nl": "Na \"Opnieuw inloggen\" kom je terug waar je was.",
       "en": "After \"Sign in again\" you return to where you were."
     },
     {
+      "id": "2026-W48.v1.0.0#6",
       "nl": "De hele accountpagina en alle foutmeldingen zijn Nederlands op een Nederlandse pagina.",
       "en": "The whole account page and every error message are in Dutch on a Dutch page."
     },
     {
+      "id": "2026-W48.v1.0.0#7",
       "nl": "Na aanmelden of een nieuw wachtwoord kom je terug bij het spel waar je was.",
       "en": "After signing up or resetting your password you return to the game you were on."
     }

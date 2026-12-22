@@ -6,6 +6,7 @@
   "unreleased": true,
   "new": [
     {
+      "id": "2026-W50#1",
       "title": {
         "nl": "Trainen op je Apple Watch",
         "en": "Train on your Apple Watch"
@@ -17,6 +18,7 @@
       "screenshots": []
     },
     {
+      "id": "2026-W50#2",
       "title": {
         "nl": "Vandaag op je Apple Watch",
         "en": "Today on your Apple Watch"
@@ -28,6 +30,7 @@
       "screenshots": []
     },
     {
+      "id": "2026-W50#3",
       "title": {
         "nl": "Je Apple Watch in je profiel",
         "en": "Your Apple Watch in your profile"
@@ -39,6 +42,7 @@
       "screenshots": []
     },
     {
+      "id": "2026-W50#4",
       "title": {
         "nl": "Trainen en Geschiedenis op de website",
         "en": "Train and History on the website"
@@ -50,6 +54,7 @@
       "screenshots": []
     },
     {
+      "id": "2026-W50#5",
       "title": {
         "nl": "Je voeding van de dag in één kaart",
         "en": "Your day’s nutrition in one card"
@@ -71,6 +76,7 @@
       ]
     },
     {
+      "id": "2026-W50#6",
       "title": {
         "nl": "Een lege week zegt nu meer",
         "en": "An empty week now tells you more"
@@ -94,46 +100,57 @@
   ],
   "fixed": [
     {
+      "id": "2026-W50#7",
       "nl": "Tijden staan er nu met eenheden, zoals 1 min 30 s rust, en je vooruitgang in volume zie je in kilo’s in plaats van procenten.",
       "en": "Times now have units, such as 1 min 30 s of rest, and your progress in volume shows in kilos instead of percentages."
     },
     {
+      "id": "2026-W50#8",
       "nl": "Geschatte hoeveelheden in je voeding herken je aan een ~ bij het getal, in plaats van de tekst Bij benadering.",
       "en": "Estimated amounts in your nutrition have a ~ by the number, instead of the word Approximate."
     },
     {
+      "id": "2026-W50#9",
       "nl": "Met extra grote tekst blijven de dagen, weken en de maandkalender in de app op één regel.",
       "en": "With extra large text, the days, weeks and month calendar in the app stay on one line."
     },
     {
+      "id": "2026-W50#10",
       "nl": "De hele website is er nu in het Nederlands en Engels, ook de weken in je voortgang en de duur van een training.",
       "en": "The whole website is now in Dutch and English, including the weeks in your progress and the length of a session."
     },
     {
+      "id": "2026-W50#11",
       "nl": "In de samenvatting van een training op de website staan je WODs niet meer tegen de knoppen aan.",
       "en": "In a session summary on the website, your WODs no longer sit right against the buttons."
     },
     {
+      "id": "2026-W50#12",
       "nl": "Rond je een training af op een ander apparaat, dan blijven de naam, de duur en je aantal sets op je telefoon staan, ook met grote tekst.",
       "en": "When you finish a session on another device, your phone keeps showing its name, length and number of sets, also with large text."
     },
     {
+      "id": "2026-W50#13",
       "nl": "Bij een vraag als Deze training verwijderen? staat op je iPhone nu ook in het Nederlands de juiste knop: Behouden.",
       "en": "On iPhone, the button to cancel a question such as deleting a session is now also translated when you use the app in Dutch."
     },
     {
+      "id": "2026-W50#14",
       "nl": "Je Apple Watch schrijft nu 1 oefening en 1 set, in plaats van 1 oefeningen en 1 sets.",
       "en": "Your Apple Watch now says 1 exercise and 1 set, instead of 1 exercises and 1 sets."
     },
     {
+      "id": "2026-W50#15",
       "nl": "De WOD-grafiek op de website toont je tijden, rondes en gelogde scores nu ook als je een punt aanwijst.",
       "en": "The WOD chart on the web now shows your times, rounds and logged scores when you hover over a point."
     },
     {
+      "id": "2026-W50#16",
       "nl": "Bij een nieuw WOD-record zie je precies hoeveel rondes en herhalingen je erbij hebt gedaan.",
       "en": "A new WOD record shows exactly how many rounds and reps you gained."
     },
     {
+      "id": "2026-W50#17",
       "nl": "Op je iPhone krijg je weer het hele formulier te zien als je een routine, WOD, voedingsdoel, eigen product of krachtprofiel bewerkt.",
       "en": "On iPhone, the full form appears again when you edit a routine, WOD, nutrition goal, personal food or strength profile."
     }

@@ -13,6 +13,7 @@ import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import {
   compareVersions,
+  type FixedLine,
   isWeekFile,
   type Localized,
   parseWeek,
@@ -176,12 +177,14 @@ export interface Feed {
     page: Record<Locale, string>
     updates: {
       date: string
+      /** `id`: the change's stable id, `<week file>#<n>` (APP-1984). */
       new: {
+        id?: string
         title: Localized
         body: Localized
         screenshots: FeedScreenshot[]
       }[]
-      fixed: Localized[]
+      fixed: FixedLine[]
     }[]
   }[]
 }
@@ -215,6 +218,7 @@ export function feed(
       updates: r.updates.map((u) => ({
         date: u.date,
         new: u.new.map((n) => ({
+          ...(n.id ? { id: n.id } : {}),
           title: n.title,
           body: n.body,
           screenshots: n.screenshots.map((s) => ({
@@ -224,7 +228,11 @@ export function feed(
             alt: s.alt,
           })),
         })),
-        fixed: u.fixed,
+        fixed: u.fixed.map((f) => ({
+          ...(f.id ? { id: f.id } : {}),
+          nl: f.nl,
+          en: f.en,
+        })),
       })),
     })),
   }

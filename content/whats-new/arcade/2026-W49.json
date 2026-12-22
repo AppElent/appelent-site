@@ -7,6 +7,7 @@
   "new": [],
   "fixed": [
     {
+      "id": "2026-W49#1",
       "nl": "Word Links begint elke puzzel door elkaar, zodat je geen groep meer in één oogopslag ziet. Je volgorde blijft bewaard als je de pagina herlaadt.",
       "en": "Word Links starts every puzzle shuffled, so no group shows at a glance. Your order is kept when you reload the page."
     }

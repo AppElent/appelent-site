@@ -7,34 +7,42 @@
   "new": [],
   "fixed": [
     {
+      "id": "2026-W48#1",
       "nl": "Start je op hole 10, dan gaat het na hole 18 verder op hole 1.",
       "en": "Start on hole 10 and hole 18 leads to hole 1."
     },
     {
+      "id": "2026-W48#2",
       "nl": "Het privacybeleid opent de gedeelde pagina op appelent.nl.",
       "en": "The privacy policy opens the shared page on appelent.nl."
     },
     {
+      "id": "2026-W48#3",
       "nl": "Totalen en winnaars kloppen met wat elke spelvorm telt.",
       "en": "Totals and winners match what each format counts."
     },
     {
+      "id": "2026-W48#4",
       "nl": "Een ronde starten schrijft je handicap niet meer naar je profiel.",
       "en": "Starting a round no longer writes your handicap to your profile."
     },
     {
+      "id": "2026-W48#5",
       "nl": "Greens in regulation en putts per 18 holes rekenen opgeraapte holes goed.",
       "en": "Greens in regulation and putts per 18 holes handle picked-up holes correctly."
     },
     {
+      "id": "2026-W48#6",
       "nl": "Een score die op een ander toestel is aangepast, blijft staan.",
       "en": "A score changed on another device stays as it is."
     },
     {
+      "id": "2026-W48#7",
       "nl": "VoiceOver noemt een wijziging in de stand één keer.",
       "en": "VoiceOver announces a change in the standing once."
     },
     {
+      "id": "2026-W48#8",
       "nl": "Lange flightnamen houden hele woorden, en de slagpunten blijven vrij van het scorevak.",
       "en": "Long flight names keep whole words, and stroke dots stay clear of the score box."
     }

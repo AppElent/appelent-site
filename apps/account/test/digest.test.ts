@@ -174,6 +174,40 @@ describe('parseWeek', () => {
     expect(problems).toEqual(['"Fixed 2026-W47": appears twice in the week'])
   })
 
+  it('keeps change ids, and refuses a wrong or repeated one', () => {
+    const w = week('2026-W47')
+    const good = parseWeek(
+      {
+        ...w,
+        new: [{ ...w.new[0], id: '2026-W47#1' }],
+        fixed: [{ id: '2026-W47.v1.0.0#2', ...w.fixed[0] }],
+      },
+      '2026-W47',
+    )
+    expect(good.problems).toEqual([])
+    expect(good.digest.new[0]?.id).toBe('2026-W47#1')
+    expect(good.digest.fixed[0]).toEqual({
+      id: '2026-W47.v1.0.0#2',
+      nl: 'Opgelost 2026-W47',
+      en: 'Fixed 2026-W47',
+    })
+    const bad = parseWeek(
+      {
+        ...w,
+        new: [{ ...w.new[0], id: 'one' }],
+        fixed: [
+          { id: '2026-W47#2', nl: 'a', en: 'a' },
+          { id: '2026-W47#2', nl: 'b', en: 'b' },
+        ],
+      },
+      '2026-W47',
+    )
+    expect(bad.problems).toEqual([
+      'new[0].id: "<week file>#<n>", written by sync',
+      'id "2026-W47#2": appears twice in the week',
+    ])
+  })
+
   it('refuses ids, links and addresses on the page', () => {
     expect(leaks('Fixed in APP-628')).toMatch(/issue id/)
     expect(leaks('See #149')).toMatch(/PR number/)
@@ -250,6 +284,23 @@ describe('releasesOf', () => {
       }),
     ])
     expect(release?.updates[0]?.new.map((n) => n.body.en)).toEqual(['b', 'a'])
+  })
+
+  it('drops a repeat whatever its id, keeping the first id', () => {
+    const fix = (id: string) => ({ id, nl: 'Zelfde', en: 'Same' })
+    const [release] = releasesOf([
+      week('2026-W47', {
+        since: '2026-11-25',
+        new: [],
+        fixed: [fix('2026-W47#1')],
+      }),
+      week('2026-W48', {
+        since: '2026-11-25',
+        new: [],
+        fixed: [fix('2026-W48#1')],
+      }),
+    ])
+    expect(release?.updates[0]?.fixed).toEqual([fix('2026-W48#1')])
   })
 })
 

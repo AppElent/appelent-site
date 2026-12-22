@@ -6,6 +6,7 @@
   "unreleased": false,
   "new": [
     {
+      "id": "2026-W45#1",
       "title": {
         "nl": "Oefen elke hole vanaf de bank",
         "en": "Practise any hole from the couch"
@@ -19,10 +20,12 @@
   ],
   "fixed": [
     {
+      "id": "2026-W45#2",
       "nl": "De achterste tee van een dogleg telt als op de hole.",
       "en": "A dogleg's back tee counts as on the hole."
     },
     {
+      "id": "2026-W45#3",
       "nl": "Scores op het web gaan niet meer verloren.",
       "en": "Scores on the web are no longer lost."
     }

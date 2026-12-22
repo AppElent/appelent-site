@@ -6,6 +6,7 @@
   "unreleased": false,
   "new": [
     {
+      "id": "2026-W46#1",
       "title": {
         "nl": "Privacy en support",
         "en": "Privacy and support"
@@ -19,6 +20,7 @@
   ],
   "fixed": [
     {
+      "id": "2026-W46#2",
       "nl": "Een ronde spelen gaat soepeler, met minder doodlopende stappen.",
       "en": "Playing a round runs more smoothly, with fewer dead ends."
     }

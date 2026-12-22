@@ -6,6 +6,7 @@
   "unreleased": false,
   "new": [
     {
+      "id": "2026-W47#1",
       "title": {
         "nl": "Toepen en Klaverjassen",
         "en": "Toepen and Klaverjassen"
@@ -27,6 +28,7 @@
       ]
     },
     {
+      "id": "2026-W47#2",
       "title": {
         "nl": "Mexen, 10.000 en Blufpoker",
         "en": "Mexen, 10,000 and Liar's Dice"
@@ -48,6 +50,7 @@
       ]
     },
     {
+      "id": "2026-W47#3",
       "title": {
         "nl": "Beat the Clock",
         "en": "Beat the Clock"
@@ -69,6 +72,7 @@
       ]
     },
     {
+      "id": "2026-W47#4",
       "title": {
         "nl": "Scan een sudoku van papier",
         "en": "Scan a paper sudoku"
@@ -99,6 +103,7 @@
       ]
     },
     {
+      "id": "2026-W47#5",
       "title": {
         "nl": "Huisregels voor elk kaartspel",
         "en": "House rules for every card game"
@@ -120,6 +125,7 @@
       ]
     },
     {
+      "id": "2026-W47#6",
       "title": {
         "nl": "Je account in eigen hand",
         "en": "Your account in your hands"
@@ -152,30 +158,37 @@
   ],
   "fixed": [
     {
+      "id": "2026-W47#7",
       "nl": "Je krijgt je plek aan tafel terug op een ander toestel of na opnieuw inloggen.",
       "en": "You get your seat back on another device or after signing in again."
     },
     {
+      "id": "2026-W47#8",
       "nl": "Puzzels uit de app staan ook op het web, en Verder spelen toont je spellen van andere toestellen.",
       "en": "Puzzles from the app show on the web, and Continue lists your games from other devices."
     },
     {
+      "id": "2026-W47#9",
       "nl": "Uitnodigingslinks openen de app op het scherm Meedoen.",
       "en": "Invite links open the app on the Join screen."
     },
     {
+      "id": "2026-W47#10",
       "nl": "Tik nog eens op een vakje om te wisselen tussen invullen en notities.",
       "en": "Tap a selected cell again to switch between entry and notes."
     },
     {
+      "id": "2026-W47#11",
       "nl": "Knoppen voor troef breken woorden niet meer af op een telefoon.",
       "en": "Trump buttons no longer split words on a phone."
     },
     {
+      "id": "2026-W47#12",
       "nl": "Een onbekend spel vraagt je de app bij te werken in plaats van te crashen.",
       "en": "An unknown game asks you to update the app instead of crashing."
     },
     {
+      "id": "2026-W47#13",
       "nl": "Knoppen en randen op de accountpagina zijn beter leesbaar.",
       "en": "Buttons and edges on the account page are easier to read."
     }
