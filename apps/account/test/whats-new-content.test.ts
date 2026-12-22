@@ -163,6 +163,17 @@ describe('stampIds', () => {
     })
   })
 
+  it('never reuses the number of a change moved to another file', () => {
+    // 2026-W50#3 moved to 2026-W51; the new change must not take #3.
+    const out = stampIds(
+      '2026-W50',
+      [{ id: '2026-W50#1' }, { title: 'new' }],
+      [{ id: '2026-W50#2' }],
+      ['2026-W51#1', '2026-W50#3', '2026-W50.v1.0.0#9'],
+    )
+    expect(out.new[1]).toEqual({ id: '2026-W50#4', title: 'new' })
+  })
+
   it('leaves a file whose changes all have ids as it is', () => {
     const news = [{ id: '2026-W50#1', title: 'a' }]
     const fixed = [{ id: '2026-W50#2', nl: 'b' }]

@@ -39,6 +39,7 @@ import {
   CHANGE_ID,
   compareVersions,
   isoWeek,
+  isWeekFile,
   MAX_SCREENSHOT_BYTES,
   type Stage,
   stages,
@@ -243,21 +244,39 @@ export function pending(rows: ChangelogRow[], since: string) {
 
 type Change = Record<string, unknown> & { id?: unknown }
 
+/** Every change id written in an app's week files. */
+function appChangeIds(app: string): string[] {
+  const dir = join(CONTENT, app)
+  if (!existsSync(dir)) return []
+  return readdirSync(dir)
+    .filter(isWeekFile)
+    .flatMap((file) => {
+      const d = readJson(join(dir, file)) as { new?: unknown; fixed?: unknown }
+      return [d.new, d.fixed]
+        .flatMap((v) => (Array.isArray(v) ? (v as Change[]) : []))
+        .flatMap((c) => (typeof c?.id === 'string' ? [c.id] : []))
+    })
+}
+
 /**
- * Gives each change of a week file that has no id the next free number in
+ * Gives each change of a week file that has no id the next free number for
  * that file, new items first: `<name>#<n>`. Ids already there stay, so a
- * change keeps its id when its text is edited (APP-1984).
+ * change keeps its id when its text is edited (APP-1984). `taken` holds the
+ * ids in the app's other files: a change moved out keeps its id, so its
+ * number is never handed out again.
  */
 export function stampIds(
   name: string,
   news: readonly Change[],
   fixed: readonly Change[],
+  taken: Iterable<string> = [],
 ): { new: Change[]; fixed: Change[] } {
-  const used = [...news, ...fixed].flatMap((c) =>
-    typeof c.id === 'string' && CHANGE_ID.test(c.id)
-      ? [Number(c.id.slice(c.id.lastIndexOf('#') + 1))]
-      : [],
+  const ids = [...[...news, ...fixed].map((c) => c.id), ...taken].filter(
+    (id): id is string => typeof id === 'string' && CHANGE_ID.test(id),
   )
+  const used = ids
+    .filter((id) => id.startsWith(`${name}#`))
+    .map((id) => Number(id.slice(name.length + 1)))
   let next = Math.max(0, ...used) + 1
   // The id leads, so it reads first in the file.
   const stamp = (c: Change) =>
@@ -275,6 +294,7 @@ export function sync(rows: ChangelogRow[]): {
   const mixed: string[] = []
   for (const app of appIds) {
     const sources = readSources(app)
+    const taken = appChangeIds(app)
     for (const [name, ids] of Object.entries(sources)) {
       const path = join(CONTENT, app, `${name}.json`)
       if (!existsSync(path)) continue
@@ -291,7 +311,7 @@ export function sync(rows: ChangelogRow[]): {
       const next: Record<string, unknown> = {
         ...digest,
         ...facts,
-        ...stampIds(name, list(digest.new), list(digest.fixed)),
+        ...stampIds(name, list(digest.new), list(digest.fixed), taken),
       }
       if (JSON.stringify(next) !== JSON.stringify(digest)) {
         writeJson(path, {
