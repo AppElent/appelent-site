@@ -13,10 +13,12 @@
     "deploy:staging": "pnpm --filter @appelent/www deploy:staging",
     "deploy:account:staging": "pnpm --filter @appelent/account deploy:staging",
     "whats-new": "node apps/account/scripts/whats-new.ts",
-    "app-status": "node apps/www/scripts/status.ts"
+    "app-status": "node apps/www/scripts/status.ts",
+    "check:project": "node scripts/check-project.mjs --strict"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.6.7"
+    "@biomejs/biome": "2.6.7",
+    "typescript": "~6.0.3"
   },
   "packageManager": "pnpm@11.8.0",
   "engines": {
