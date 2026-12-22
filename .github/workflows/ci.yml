@@ -30,6 +30,10 @@ jobs:
       - run: pnpm install --frozen-lockfile
       # Biome, typecheck and tests: the same gate agents run locally.
       - run: pnpm verify
+      # Toolkit project rules, synced from developer-home: package, workflow and
+      # Wrangler metadata plus source rules (APP-2007). --strict fails on warnings.
+      - name: Project rules (check-project)
+        run: pnpm check:project
       # .env.example must match env.manifest.ts.
       - name: Env manifest in sync (account)
         working-directory: apps/account
