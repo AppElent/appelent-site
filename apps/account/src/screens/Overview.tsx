@@ -1,7 +1,12 @@
 import { Link } from '@tanstack/react-router'
 import { AppIcon, Chevron } from '../components/Mark.tsx'
 import { useLocale, useMessages } from '../i18n/locale-context.tsx'
-import { formatCount, formatDay, isUncounted } from '../i18n/messages.ts'
+import {
+  formatCount,
+  formatDay,
+  formatList,
+  isUncounted,
+} from '../i18n/messages.ts'
 import { profileRoute } from '../lib/paths.ts'
 import {
   type AppId,
@@ -109,6 +114,9 @@ export function Overview({ user }: { user: OverviewUser }) {
   const t = useMessages().home
   const { locale } = useLocale()
   const { summaries } = usePortal()
+  const planners = appIds
+    .filter((id) => id === 'archstudio' || id === 'satisfactory')
+    .map((id) => apps[id].name)
   const states = appIds.map((id) => summaries[id])
   const loading = states.some((s) => s.status === 'loading')
   const usedCount = states.filter(
@@ -140,7 +148,7 @@ export function Overview({ user }: { user: OverviewUser }) {
               {loading ? (
                 <span className="visually-hidden">{t.loading}</span>
               ) : (
-                t.used(usedCount)
+                t.used(usedCount, appIds.length)
               )}
             </span>
           </div>
@@ -181,7 +189,11 @@ export function Overview({ user }: { user: OverviewUser }) {
           </section>
           <section className="side-quiet">
             <h2 className="card-title">{t.deleteCardTitle}</h2>
-            <p className="card-body">{t.deleteCardBody}</p>
+            <p className="card-body">
+              {planners.length
+                ? t.limitedDeletion(formatList(planners, locale))
+                : t.deleteCardBody}
+            </p>
           </section>
         </aside>
       </div>

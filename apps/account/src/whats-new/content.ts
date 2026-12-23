@@ -23,6 +23,8 @@ export function loadDigests(
     gather: [],
     foundry: [],
     fairway: [],
+    archstudio: [],
+    satisfactory: [],
     arcade: [],
   }
   for (const [path, json] of Object.entries(raw)) {

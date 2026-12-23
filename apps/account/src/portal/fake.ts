@@ -91,6 +91,20 @@ export const designData: Record<
   { counts: [string, number][]; lastActiveAgo: number }
 > = {
   // Keys as each app's `convex/accountPortal.ts` sends them (APP-482).
+  archstudio: {
+    counts: [
+      ['roadmaps', 3],
+      ['diagrams', 2],
+    ],
+    lastActiveAgo: day,
+  },
+  satisfactory: {
+    counts: [
+      ['games', 2],
+      ['factories', 8],
+    ],
+    lastActiveAgo: 2 * day,
+  },
   gather: {
     counts: [
       ['groups', 2],
@@ -177,6 +191,8 @@ export function fakeClients(
     gather: new FakePortalClient('gather', used('gather')),
     foundry: new FakePortalClient('foundry', foundry),
     fairway: new FakePortalClient('fairway', used('fairway')),
+    archstudio: new FakePortalClient('archstudio', used('archstudio')),
+    satisfactory: new FakePortalClient('satisfactory', used('satisfactory')),
     arcade: new FakePortalClient('arcade', { summary: null, delayMs }),
   }
 }

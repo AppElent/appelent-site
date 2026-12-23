@@ -57,6 +57,25 @@ const shipped: Record<AppId, string[]> = {
     'settings',
   ],
   arcade: ['gameSeats', 'drafts', 'quizSets', 'dailySudokus'],
+  archstudio: [
+    'dependencies',
+    'items',
+    'fields',
+    'lanes',
+    'milestones',
+    'roadmapVersions',
+    'diagramVersions',
+    'diagrams',
+    'roadmaps',
+    'aiUsage',
+  ],
+  satisfactory: [
+    'games',
+    'gameMembers',
+    'gameInvites',
+    'factories',
+    'transports',
+  ],
 }
 
 describe('count-key catalog', () => {

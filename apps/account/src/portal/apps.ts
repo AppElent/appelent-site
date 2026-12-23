@@ -1,14 +1,28 @@
-// The four apps, in the fixed display order of the design, with the labels the
+// The registered apps, in the fixed display order of the design, with the labels the
 // portal owns for each app's `summary.counts` keys (account-portal standard:
 // "the portal owns the labels per app and locale").
 import arcadeIcon from '../../../www/assets/apps/arcade.png'
 import fairwayIcon from '../../../www/assets/apps/fairway.png'
 import foundryIcon from '../../../www/assets/apps/foundry.png'
 import gatherIcon from '../../../www/assets/apps/gather.png'
+import { convexUrls } from '../config.ts'
 import type { Locale } from '../i18n/core.ts'
+import archstudioIcon from './icons/archstudio.svg'
+import satisfactoryIcon from './icons/satisfactory.svg'
 
-export const appIds = ['gather', 'foundry', 'fairway', 'arcade'] as const
-export type AppId = (typeof appIds)[number]
+const catalog = [
+  'gather',
+  'foundry',
+  'fairway',
+  'arcade',
+  'archstudio',
+  'satisfactory',
+] as const
+export type AppId = (typeof catalog)[number]
+export const appIds = catalog.filter(
+  (id) =>
+    (id !== 'archstudio' && id !== 'satisfactory') || Boolean(convexUrls[id]),
+)
 
 export const isAppId = (value: string): value is AppId =>
   (appIds as readonly string[]).includes(value)
@@ -191,6 +205,49 @@ export const apps: Record<AppId, AppInfo> = {
       en: 'You get your games and scores as JSON.',
     },
   },
+  archstudio: {
+    icon: archstudioIcon,
+    id: 'archstudio',
+    name: 'ArchStudio',
+    kind: { nl: 'Roadmaps en diagrammen', en: 'Roadmaps and diagrams' },
+    webUrl: 'https://archstudio.appelent.nl',
+    labels: {
+      dependencies: { nl: 'Afhankelijkheden', en: 'Dependencies' },
+      items: { nl: 'Items', en: 'Items' },
+      fields: { nl: 'Velden', en: 'Fields' },
+      lanes: { nl: 'Banen', en: 'Lanes' },
+      milestones: { nl: 'Mijlpalen', en: 'Milestones' },
+      roadmapVersions: { nl: 'Roadmapversies', en: 'Roadmap versions' },
+      diagramVersions: { nl: 'Diagramversies', en: 'Diagram versions' },
+      diagrams: { nl: 'Diagrammen', en: 'Diagrams' },
+      roadmaps: { nl: 'Roadmaps', en: 'Roadmaps' },
+      aiUsage: { nl: 'Dagelijks chatgebruik', en: 'Daily chat usage' },
+    },
+    tableKeys: {},
+    note: {
+      nl: 'Je krijgt je roadmaps, diagrammen en versies als JSON. Deelcodes ontbreken in de download.',
+      en: 'You get your roadmaps, diagrams and versions as JSON. The download omits sharing codes.',
+    },
+  },
+  satisfactory: {
+    icon: satisfactoryIcon,
+    id: 'satisfactory',
+    name: 'Satisfactory Planner',
+    kind: { nl: 'Fabrieksplanning', en: 'Factory planning' },
+    webUrl: 'https://satisfactory.appelent.nl',
+    labels: {
+      games: { nl: 'Spellen', en: 'Games' },
+      gameMembers: { nl: 'Lidmaatschappen', en: 'Game memberships' },
+      gameInvites: { nl: 'Uitnodigingen', en: 'Invitations' },
+      factories: { nl: 'Fabrieken', en: 'Factories' },
+      transports: { nl: 'Transporten', en: 'Transports' },
+    },
+    tableKeys: {},
+    note: {
+      nl: 'Je download bevat je lidmaatschappen, de inhoud van je eigen spellen en je bijdragen aan andere spellen waar je nog lid van bent. Uitnodigingscodes ontbreken.',
+      en: 'Your download includes memberships, games you own and your contributions to other games where you are still a member. It omits invitation codes.',
+    },
+  },
 }
 
 /** Label for a count key; an unknown key reads as words ("holeScores" → "Hole scores"). */
@@ -222,4 +279,6 @@ export function shownCounts<T extends { count: number; more: boolean }>(
 
 /** The shared privacy policy's section for this app. */
 export const privacyUrl = (app: AppId) =>
-  `https://appelent.nl/privacy#app-${app}`
+  app === 'archstudio' || app === 'satisfactory'
+    ? 'https://appelent.nl/privacy'
+    : `https://appelent.nl/privacy#app-${app}`

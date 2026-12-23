@@ -99,6 +99,10 @@ describe('createConvexPortalClient', () => {
   })
 
   it.each([
+    [
+      'ArchStudio and Satisfactory',
+      new ConvexError({ code: 'signInRequired' }),
+    ],
     ['Foundry', new ConvexError({ code: 'unauthenticated' })],
     ['Gather', new ConvexError('Not authenticated')],
     ['Gather (keyed)', new ConvexError({ kind: 'groups:not-signed-in' })],

@@ -1,6 +1,6 @@
 // The real per-app client: one ConvexHttpClient per app deployment, signed in
 // with the shared Clerk session's `convex` token. No WebSocket: the portal
-// only makes one-shot reads, and the CSP then allows https to the four hosts.
+// only makes one-shot reads, and the CSP then allows https to the configured hosts.
 import { ConvexHttpClient } from 'convex/browser'
 import { makeFunctionReference } from 'convex/server'
 import { ConvexError } from 'convex/values'
@@ -48,7 +48,11 @@ export function isUnauthenticated(error: unknown): boolean {
   if (data === 'Not authenticated' || data === 'unauthenticated') return true
   if (typeof data !== 'object' || data === null) return false
   const { code, kind } = data as { code?: unknown; kind?: unknown }
-  return code === 'unauthenticated' || kind === 'groups:not-signed-in'
+  return (
+    code === 'unauthenticated' ||
+    code === 'signInRequired' ||
+    kind === 'groups:not-signed-in'
+  )
 }
 
 /** The `sub` claim of a JWT, without verifying it (the app does that). */

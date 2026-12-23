@@ -1,17 +1,26 @@
 import { SignIn, UserProfile } from '@clerk/react'
 import { Link } from '@tanstack/react-router'
 import { AppIcon, Mark } from '../components/Mark.tsx'
-import { useMessages } from '../i18n/locale-context.tsx'
+import { useLocale, useMessages } from '../i18n/locale-context.tsx'
+import { formatList } from '../i18n/messages.ts'
 import { appIds, apps } from '../portal/apps.ts'
 
 export function SignInScreen({ redirect }: { redirect: string }) {
   const t = useMessages().signIn
+  const { locale } = useLocale()
   return (
     <div className="signin">
       <div className="signin-intro">
         <Mark size={56} />
         <h1 className="h1">{t.title}</h1>
-        <p className="lead">{t.lead}</p>
+        <p className="lead">
+          {t.lead(
+            formatList(
+              appIds.map((id) => apps[id].name),
+              locale,
+            ),
+          )}
+        </p>
         <div className="signin-icons">
           {appIds.map((id) => (
             <AppIcon key={id} src={apps[id].icon} size={40} />
