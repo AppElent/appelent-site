@@ -44,6 +44,9 @@ it('includes both approved apps in the overview and uses the actual total', asyn
     clients: fakeClients('regular'),
   })
   expect(await screen.findByText('5 van 6 in gebruik')).toBeInTheDocument()
+  expect(
+    screen.getByText(/Voor ArchStudio en Satisfactory Planner/),
+  ).toBeInTheDocument()
   expect(screen.getByText('ArchStudio')).toBeInTheDocument()
   expect(screen.getByText('Satisfactory Planner')).toBeInTheDocument()
 })

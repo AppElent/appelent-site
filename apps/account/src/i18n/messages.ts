@@ -17,7 +17,8 @@ const nl = {
   },
   signIn: {
     title: 'Je AppElent-account',
-    lead: 'Eén account voor Gather, Foundry, Fairway en Arcade Club. Zie welke apps je gebruikt, download je gegevens en beheer hoe je inlogt.',
+    lead: (names: string) =>
+      `Eén account voor ${names}. Zie welke apps je gebruikt, download je gegevens en beheer hoe je inlogt.`,
     card: 'Inloggen',
     cardSub: 'Gebruik hetzelfde account als in de apps.',
     note: 'Nog geen account? Dat maak je in een van de apps.',
@@ -44,6 +45,8 @@ const nl = {
       'Naam, e-mailadres, wachtwoord, passkeys en je apparaten. Geldt voor alle apps.',
     profileCardCta: 'Profiel openen',
     deleteCardTitle: 'Account verwijderen',
+    limitedDeletion: (names: string) =>
+      `Voor ${names} kun je je gegevens hier nog niet verwijderen. Neem contact op met Support. Voor de andere apps ga je naar Instellingen › Account.`,
     deleteCardBody:
       'Dat kan nu in elke app onder Instellingen › Account. Binnenkort ook hier, voor één app of alles tegelijk.',
   },
@@ -175,7 +178,8 @@ const en: Messages = {
   },
   signIn: {
     title: 'Your AppElent account',
-    lead: 'One account for Gather, Foundry, Fairway and Arcade Club. See which apps you use, download your data and manage how you sign in.',
+    lead: (names) =>
+      `One account for ${names}. See which apps you use, download your data and manage how you sign in.`,
     card: 'Sign in',
     cardSub: 'Use the same account as in the apps.',
     note: 'No account yet? You create one in any of the apps.',
@@ -202,6 +206,8 @@ const en: Messages = {
       'Name, email, password, passkeys and your devices. Applies to every app.',
     profileCardCta: 'Open profile',
     deleteCardTitle: 'Delete account',
+    limitedDeletion: (names) =>
+      `For ${names}, contact Support to request deletion. For the other apps, go to Settings › Account in the app.`,
     deleteCardBody:
       'You can do this in each app under Settings › Account. Soon also here, for one app or everything at once.',
   },
