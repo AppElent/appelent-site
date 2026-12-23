@@ -22,7 +22,9 @@
 // | Fairway (AppElent/golf-app) | giddy-pelican-141 (prod)          | the app's dev deployment     |
 // | Arcade Club (AppElent/games)| blessed-blackbird-8 (staging web) | zany-parakeet-507 (dev)      |
 //
-// Each is `https://<deployment>.eu-west-1.convex.cloud`. Staging signs in with
+// Use the deployment's own HTTPS origin. The planners currently expect
+// <deployment>.convex.cloud. The other apps use regional origins.
+// Staging signs in with
 // the production Clerk instance (pk_live_, clerk.appelent.nl), so it must call
 // the deployments that app's staging web uses. The Worker builds its
 // Content-Security-Policy from these same values.

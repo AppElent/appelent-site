@@ -109,6 +109,9 @@ Confirm that the privacy notice covers the app and that its custom domain
 works before activation. Follow the production environment plan and deploy
 from reviewed main. Verify that only enabled apps appear, the overview total
 matches, and the download includes exactly the signed-in user's app data.
-To withdraw an app, remove its URL from the deployed build configuration and
-ship a fresh portal build. This does not change any app data or user accounts.
+To withdraw an app, have the owner remove its Infisical value and the
+corresponding GitHub production Environment variable
+(`VITE_ARCHSTUDIO_CONVEX_URL` or `VITE_SATISFACTORY_CONVEX_URL`).
+An empty value in Infisical alone leaves the GitHub variable in place.
+Ship a fresh portal build and verify that the entry and CSP host are gone. This does not change any app data or user accounts.
 Deletion is not exposed by this portal.

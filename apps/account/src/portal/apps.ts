@@ -244,8 +244,8 @@ export const apps: Record<AppId, AppInfo> = {
     },
     tableKeys: {},
     note: {
-      nl: 'Je krijgt je lidmaatschappen en de inhoud van je eigen spellen als JSON. Uitnodigingscodes ontbreken in de download.',
-      en: 'You get your memberships and the contents of games you own as JSON. The download omits invitation codes.',
+      nl: 'Je download bevat je lidmaatschappen, de inhoud van je eigen spellen en je bijdragen aan andere spellen waar je nog lid van bent. Uitnodigingscodes ontbreken.',
+      en: 'Your download includes memberships, games you own and your contributions to other games where you are still a member. It omits invitation codes.',
     },
   },
 }
