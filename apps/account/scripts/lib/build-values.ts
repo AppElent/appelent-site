@@ -1,7 +1,12 @@
-import {approvedUrl} from '../../src/portal/deployments.ts'
 // Build-time checks and outputs for apps/account (APP-608), used by
 // vite.config.ts. Plain functions so test/build-values.test.ts covers them.
 import type { Plugin } from 'vite'
+import { approvedUrl } from '../../src/portal/deployments.ts'
+
+const optionalDeployments: Record<string, 'archstudio' | 'satisfactory'> = {
+  VITE_ARCHSTUDIO_CONVEX_URL: 'archstudio',
+  VITE_SATISFACTORY_CONVEX_URL: 'satisfactory',
+}
 
 /** The build values that name each app's Convex deployment. */
 export const CONVEX_URL_NAMES = [
@@ -28,8 +33,9 @@ export function convexUrlProblems(
   for (const name of CONVEX_URL_NAMES) {
     const value = env[name]
     if (value === undefined || value === '') continue
-    const app=name==='VITE_ARCHSTUDIO_CONVEX_URL'?'archstudio':name==='VITE_SATISFACTORY_CONVEX_URL'?'satisfactory':null
-    if(app && !approvedUrl(app,value))problems.push(`${name} must match its approved production deployment`)
+    const app = optionalDeployments[name]
+    if (app && !approvedUrl(app, value))
+      problems.push(`${name} must match its approved production deployment`)
     else if (!CONVEX_URL.test(value))
       problems.push(
         `${name} is "${value}": expected https://<deployment>.<region>.convex.cloud`,
