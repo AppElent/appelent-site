@@ -1,5 +1,7 @@
 # AppElent Site
 
+Run `pnpm verify` before reporting a change done (CI runs it, then the project rules, build and smoke checks).
+
 ## Factory workflow
 
 Follow the [factory runbook](https://github.com/AppElent/developer-home/blob/main/RUNBOOK.md) at `~/Developer/developer-home/RUNBOOK.md` for ownership, delivery, review and approvals.
