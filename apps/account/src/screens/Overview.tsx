@@ -140,7 +140,7 @@ export function Overview({ user }: { user: OverviewUser }) {
               {loading ? (
                 <span className="visually-hidden">{t.loading}</span>
               ) : (
-                t.used(usedCount)
+                t.used(usedCount, appIds.length)
               )}
             </span>
           </div>

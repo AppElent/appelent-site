@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Satisfactory Planner</title>
+  <defs>
+    <filter id="accent-glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="4" result="blur" />
+      <feColorMatrix
+        in="blur"
+        type="matrix"
+        values="1 0 0 0 0.9804 0 1 0 0 0.5843 0 0 1 0 0.2863 0 0 0 0.45 0"
+        result="glow"
+      />
+      <feMerge>
+        <feMergeNode in="glow" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+  <path
+    d="M32 6 56 19.333v25.334L32 58 8 44.667V19.333L32 6Z"
+    fill="none"
+    stroke="#fa9549"
+    stroke-width="5.333"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <rect
+    x="24"
+    y="24"
+    width="16"
+    height="16"
+    rx="2"
+    fill="#fa9549"
+    filter="url(#accent-glow)"
+  />
+</svg>

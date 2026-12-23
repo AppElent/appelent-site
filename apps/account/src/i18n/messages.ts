@@ -25,8 +25,8 @@ const nl = {
   home: {
     hello: (name: string | null) => (name ? `Hoi ${name}` : 'Hoi'),
     yourApps: 'Je apps',
-    used: (n: number) =>
-      n === 0 ? 'Nog geen app gebruikt' : `${n} van 4 in gebruik`,
+    used: (n: number, total: number) =>
+      n === 0 ? 'Nog geen app gebruikt' : `${n} van ${total} in gebruik`,
     newUserNote:
       'Je hebt nog geen van de apps gebruikt. Open er een; je logt in met dit account.',
     notUsed: 'Nog niet gebruikt',
@@ -183,7 +183,8 @@ const en: Messages = {
   home: {
     hello: (name) => (name ? `Hi ${name}` : 'Hi'),
     yourApps: 'Your apps',
-    used: (n) => (n === 0 ? 'No app used yet' : `${n} of 4 in use`),
+    used: (n, total) =>
+      n === 0 ? 'No app used yet' : `${n} of ${total} in use`,
     newUserNote:
       'You have not used any of the apps yet. Open one; you sign in with this account.',
     notUsed: 'Not used yet',

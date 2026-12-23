@@ -10,12 +10,12 @@ your sign-in. Built from the approved design in
 - TanStack Start on a Cloudflare Worker (`@cloudflare/vite-plugin`). The Worker server-renders each
   page and sends a strict Content-Security-Policy with a fresh nonce: only this origin, the Clerk
   Frontend API, Clerk's bot protection (`challenges.cloudflare.com`, `*.protect.clerk.com`), and the
-  four app Convex hosts. The CSP is built from the same build values the browser uses
+  configured app Convex hosts. The CSP is built from the same build values the browser uses
   (`src/lib/csp.ts`), so the two cannot drift.
 - Sign-in uses the shared Clerk app "AppElent": themed `SignIn` (no sign-up; accounts start in the
   apps) and `UserProfile`. Signed-out visits go to `/sign-in?redirect=<path>` and come back.
 - No portal database. The browser opens one `ConvexHttpClient` per app (Gather, Foundry, Fairway,
-  Arcade Club), signed in with the Clerk `convex` token, and calls that app's
+  Arcade Club, plus the enabled planner apps), signed in with the Clerk `convex` token, and calls that app's
   `accountPortal.summary` and `accountPortal.exportPage` (developer-home
   `toolkit/standards/account-portal.md`, contract 1). Every response is validated in
   `src/portal/contract.ts`. A missing function, a network error, a timeout or a malformed answer
@@ -91,3 +91,24 @@ cd apps/account
 pnpm env:plan production
 pnpm env:apply production
 ```
+
+## Enabling ArchStudio and Satisfactory Planner
+
+Both entries start hidden. The production portal only accepts the corresponding
+Convex deployment in `src/portal/deployments.ts`. Staging and local builds do
+not need these URLs. Provision each independently after verifying the shared
+Clerk issuer, ownership mapping, summary, full export and isolation between
+two accounts in the app. Do not rely on a GitHub merge as evidence of rollout.
+
+| App | Optional Infisical key under `/account` in prod | Deployment |
+| --- | --- | --- |
+| ArchStudio | `archstudio-convex-url-production` | `fortunate-okapi-118` |
+| Satisfactory Planner | `satisfactory-convex-url-production` | `intent-anteater-262` |
+
+Confirm that the privacy notice covers the app and that its custom domain
+works before activation. Follow the production environment plan and deploy
+from reviewed main. Verify that only enabled apps appear, the overview total
+matches, and the download includes exactly the signed-in user's app data.
+To withdraw an app, remove its URL from the deployed build configuration and
+ship a fresh portal build. This does not change any app data or user accounts.
+Deletion is not exposed by this portal.

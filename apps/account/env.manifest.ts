@@ -10,6 +10,8 @@
 // | --------------------------- | --------------------------------- |
 // | Foundry (AppElent/workouts) | fine-akita-444 (prod)             |
 // | Gather (AppElent/gather)    | limitless-bulldog-972 (prod)      |
+// | ArchStudio (optional)       | fortunate-okapi-118 (prod)        |
+// | Satisfactory (optional)     | intent-anteater-262 (prod)        |
 // | Fairway (AppElent/golf-app) | giddy-pelican-141 (prod)          |
 // | Arcade Club (AppElent/games)| chatty-ram-217 (prod)             |
 //
@@ -71,6 +73,19 @@ export const ENTRIES = [
     lands: {
       'vite-build': { name: 'VITE_CLERK_PUBLISHABLE_KEY', environments: WEB },
     },
+  },
+  {
+    ...convexUrl('archstudio', 'ArchStudio', ['production'], '-production'),
+    optional: true,
+  },
+  {
+    ...convexUrl(
+      'satisfactory',
+      'Satisfactory Planner',
+      ['production'],
+      '-production',
+    ),
+    optional: true,
   },
   convexUrl('gather', 'Gather'),
   convexUrl('foundry', 'Foundry (workouts)', BEFORE_PRODUCTION),

@@ -34,6 +34,8 @@ export function renderScreen(
     gather: null,
     foundry: null,
     fairway: null,
+    archstudio: null,
+    satisfactory: null,
     arcade: null,
     ...options.clients,
   }

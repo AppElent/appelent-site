@@ -1,4 +1,4 @@
-// The portal's Content-Security-Policy: this origin, Clerk, and the four app
+// The portal's Content-Security-Policy: this origin, Clerk, and the configured app
 // Convex deployments. No other third party. Built from the same public build
 // values the browser uses (src/config.ts), so the two cannot drift.
 
