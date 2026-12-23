@@ -6,6 +6,7 @@ packages:
 allowBuilds:
   esbuild: true # native binary (wrangler's bundler)
   workerd: true # downloads the Cloudflare Workers runtime binary
+  lefthook: true # postinstall installs the git hooks
   sharp: false # prebuilt binaries; no install script needed (wrangler, whats-new)
 
 minimumReleaseAge: 4320 # 3 days — blocks the worm/account-takeover window
