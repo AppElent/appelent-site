@@ -4,7 +4,9 @@
 import { ConvexHttpClient } from 'convex/browser'
 import { makeFunctionReference } from 'convex/server'
 import { ConvexError } from 'convex/values'
+import { convexSiteUrl } from '../lib/csp.ts'
 import {
+  type DownloadedFile,
   type ExportPage,
   type PortalClient,
   parseExportPage,
@@ -83,6 +85,16 @@ export function ownTokens(
   }
 }
 
+/**
+ * The full URL for a `download` path on `site`, or null when the path would
+ * leave that origin: the person's token goes to the app's own host only.
+ */
+export function downloadUrl(site: string, path: string): string | null {
+  if (!/^\/[A-Za-z0-9/_-]+$/.test(path)) return null
+  const url = new URL(path, site)
+  return url.origin === new URL(site).origin ? url.href : null
+}
+
 const summaryRef = makeFunctionReference<'query', Record<string, never>>(
   'accountPortal:summary',
 )
@@ -118,7 +130,7 @@ export function createConvexPortalClient(
     logger: false,
     fetch: markTokenRejected,
   })
-  function call<T>(run: () => Promise<T>): Promise<T> {
+  function call<T>(run: (token: string) => Promise<T>): Promise<T> {
     // One deadline over the token and the query: a stalled token refresh is
     // as unreachable as a stalled app, and a late token starts nothing.
     let expired = false
@@ -129,7 +141,7 @@ export function createConvexPortalClient(
       // caller from the token.
       if (!token) throw new Error('No Clerk session token')
       client.setAuth(token)
-      return run()
+      return run(token)
     }
     const attempt = async () => {
       try {
@@ -144,6 +156,7 @@ export function createConvexPortalClient(
       throw error
     })
   }
+  const site = convexSiteUrl(url)
   return {
     async summary(): Promise<Summary | null> {
       return parseSummary(await call(() => client.query(summaryRef, {})))
@@ -153,6 +166,22 @@ export function createConvexPortalClient(
         await call(() => client.query(exportPageRef, { cursor })),
         app,
       )
+    },
+    async download(path: string): Promise<DownloadedFile | null> {
+      const target = site ? downloadUrl(site, path) : null
+      if (!target) throw new Error('Download path not allowed')
+      // Through `call`: the same deadline, fresh-token retry and owner check.
+      return call(async (token) => {
+        const response = await markTokenRejected(target, {
+          headers: { Authorization: `Bearer ${token}` },
+        })
+        if (response.status === 404) return null
+        if (!response.ok) throw new Error(`Download failed: ${response.status}`)
+        return {
+          contentType: response.headers.get('Content-Type') ?? 'image/jpeg',
+          bytes: new Uint8Array(await response.arrayBuffer()),
+        }
+      })
     },
   }
 }

@@ -235,12 +235,14 @@ export const en = {
         },
       },
       stores:
-        'Rounds with scores per hole, putts, fairways and greens, your handicap index, home course and clubs, courses you edit, guest players you add and course corrections you send.',
+        'Rounds with scores per hole, putts, fairways and greens, your handicap index, home course and clubs, courses you edit, guest players you add, course corrections you send and courses you suggest.',
       notes: {
         guests:
           'For a guest player you add to a round, we keep the name and handicap index you enter. Sharing a round makes an image on your phone; it goes only where you send it.',
         location:
           'When you mark a shot, its GPS position is saved with that round to work out your club distances. Other distances are calculated on your phone; your location is not stored or sent to us. With GPS while locked, Fairway receives your location in the background only while a round is open on the Play screen.',
+        suggestions:
+          'When you suggest a course that is missing, we keep its name, the spot you mark on the map and, if you add one, a photo of its scorecard. The photo is private: only you and we can see it, and it is in your data download.',
       },
     },
     arcade: {

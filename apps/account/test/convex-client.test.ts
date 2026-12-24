@@ -16,6 +16,7 @@ vi.mock('convex/browser', () => ({
 
 const {
   createConvexPortalClient,
+  downloadUrl,
   isUnauthenticated,
   markTokenRejected,
   ownTokens,
@@ -251,6 +252,58 @@ describe('createConvexPortalClient', () => {
     } finally {
       vi.unstubAllGlobals()
     }
+  })
+
+  it('downloads a file from the HTTP actions host with the token, retrying a refused one', async () => {
+    const tokens = vi.fn(async (fresh?: boolean) => (fresh ? 'fresh' : 'old'))
+    const client = createConvexPortalClient(
+      'fairway',
+      'https://x.eu-west-1.convex.cloud',
+      tokens,
+    )
+    const fetch = vi
+      .fn()
+      .mockResolvedValueOnce(new Response('', { status: 401 }))
+      .mockResolvedValueOnce(
+        new Response(new Uint8Array([1, 2]), {
+          headers: { 'Content-Type': 'image/png' },
+        }),
+      )
+      .mockResolvedValueOnce(new Response('', { status: 404 }))
+      .mockResolvedValueOnce(new Response('', { status: 500 }))
+    vi.stubGlobal('fetch', fetch)
+    try {
+      const file = await client.download?.('/suggestions/photo/p1')
+      expect(file?.contentType).toBe('image/png')
+      expect([...(file?.bytes ?? [])]).toEqual([1, 2])
+      expect(fetch).toHaveBeenLastCalledWith(
+        'https://x.eu-west-1.convex.site/suggestions/photo/p1',
+        { headers: { Authorization: 'Bearer fresh' } },
+      )
+      await expect(client.download?.('/suggestions/photo/p2')).resolves.toBe(
+        null,
+      )
+      await expect(client.download?.('/suggestions/photo/p3')).rejects.toThrow(
+        'Download failed: 500',
+      )
+      await expect(client.download?.('//evil.example/x')).rejects.toThrow(
+        'not allowed',
+      )
+      expect(fetch).toHaveBeenCalledTimes(4)
+    } finally {
+      vi.unstubAllGlobals()
+    }
+  })
+
+  it('keeps download paths on the app host', () => {
+    const site = 'https://x.convex.site'
+    expect(downloadUrl(site, '/suggestions/photo/abc_1')).toBe(
+      'https://x.convex.site/suggestions/photo/abc_1',
+    )
+    expect(downloadUrl(site, '//evil.example/x')).toBeNull()
+    expect(downloadUrl(site, 'https://evil.example/x')).toBeNull()
+    expect(downloadUrl(site, '/a/../../b')).toBeNull()
+    expect(downloadUrl(site, '/a?b=c')).toBeNull()
   })
 
   it('reads the subject of a token, and nothing from a malformed one', () => {

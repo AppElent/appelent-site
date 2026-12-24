@@ -2,8 +2,8 @@
 // build the zip in the browser. Nothing leaves the browser except the calls to
 // each app's own deployment.
 import { strToU8, zipSync } from 'fflate'
-import type { AppId } from './apps.ts'
-import type { ExportPage, PortalClient } from './contract.ts'
+import { type AppId, apps } from './apps.ts'
+import type { DownloadedFile, ExportPage, PortalClient } from './contract.ts'
 
 /** A runaway cursor never ends an export; this does. */
 export const MAX_PAGES = 10_000
@@ -115,6 +115,7 @@ export async function exportApp(
     seen.add(result.next)
     cursor = result.next
   }
+  await embedPhotos(app, tables, client, options.signal)
   if (options.signal?.aborted) throw new ExportCancelled()
   const exportedAt = (options.now?.() ?? new Date()).toISOString()
   const json = JSON.stringify(
@@ -131,6 +132,53 @@ export async function exportApp(
 }
 
 /**
+ * Put each file a `photoTables` row points to into that row's `photo`, as a
+ * data URL, so the one file holds everything, like the app's own export
+ * (APP-2126). A file that is gone or fails to load leaves its row without
+ * `photo`: one photo never fails the whole download.
+ */
+async function embedPhotos(
+  app: AppId,
+  tables: Record<string, unknown[]>,
+  client: PortalClient,
+  signal?: AbortSignal,
+) {
+  const download = client.download?.bind(client)
+  if (!download) return
+  for (const table of apps[app].photoTables ?? []) {
+    for (const row of tables[table] ?? []) {
+      if (typeof row !== 'object' || row === null) continue
+      const path = (row as { download?: unknown }).download
+      if (typeof path !== 'string') continue
+      if (signal?.aborted) throw new ExportCancelled()
+      let file: DownloadedFile | null
+      try {
+        file = await untilAborted(() => download(path), signal)
+      } catch (error) {
+        if (error instanceof ExportCancelled) throw error
+        continue
+      }
+      if (file) (row as { photo?: string }).photo = dataUrl(file)
+    }
+  }
+}
+
+function dataUrl(file: DownloadedFile): string {
+  const type = /^image\/[a-z0-9.+-]+$/i.test(file.contentType)
+    ? file.contentType
+    : 'application/octet-stream'
+  return `data:${type};base64,${base64(file.bytes)}`
+}
+
+function base64(bytes: Uint8Array): string {
+  let binary = ''
+  // Chunks keep `fromCharCode` under the argument limit for large photos.
+  for (let i = 0; i < bytes.length; i += 0x8000)
+    binary += String.fromCharCode(...bytes.subarray(i, i + 0x8000))
+  return btoa(binary)
+}
+
+/**
  * Convex values JSON cannot hold: an int64 arrives as a BigInt (which
  * JSON.stringify throws on) and bytes as an ArrayBuffer (which it writes as
  * `{}`). Write them as a decimal string and base64.
@@ -139,12 +187,7 @@ export function jsonValue(_key: string, value: unknown): unknown {
   if (typeof value === 'bigint') return value.toString()
   // Convex stores NaN and ±Infinity; JSON would write them as null.
   if (typeof value === 'number' && !Number.isFinite(value)) return String(value)
-  if (value instanceof ArrayBuffer) {
-    let binary = ''
-    for (const byte of new Uint8Array(value))
-      binary += String.fromCharCode(byte)
-    return btoa(binary)
-  }
+  if (value instanceof ArrayBuffer) return base64(new Uint8Array(value))
   return value
 }
 
