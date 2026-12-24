@@ -196,12 +196,14 @@ export const nl = {
         },
       },
       stores:
-        'Rondes met scores per hole, putts, fairways en greens, je handicap, thuisbaan en clubs, banen die je bewerkt, gastspelers die je toevoegt en correcties op banen die je instuurt.',
+        'Rondes met scores per hole, putts, fairways en greens, je handicap, thuisbaan en clubs, banen die je bewerkt, gastspelers die je toevoegt, correcties op banen die je instuurt en banen die je voorstelt.',
       notes: {
         guests:
           'Voor een gastspeler die je aan een ronde toevoegt, bewaren we de naam en handicap die je invult. Deel je een ronde, dan maakt je telefoon een afbeelding; die gaat alleen naar wie jij hem stuurt.',
         location:
           'Markeer je een slag, dan bewaren we de gps-positie bij die ronde om je clubafstanden te berekenen. Andere afstanden berekent je telefoon zelf; je locatie wordt niet bewaard of naar ons gestuurd. Met gps op het vergrendelscherm ontvangt Fairway je locatie op de achtergrond alleen zolang er een ronde open staat op het Speel-scherm.',
+        suggestions:
+          'Stel je een baan voor die ontbreekt, dan bewaren we de naam, de plek die je op de kaart aanwijst en, als je die toevoegt, een foto van de scorekaart. De foto is privé: alleen jij en wij zien hem, en hij zit in je download van je gegevens.',
       },
     },
     arcade: {

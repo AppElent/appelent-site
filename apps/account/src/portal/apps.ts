@@ -51,6 +51,12 @@ export interface AppInfo {
    * connection (APP-632); the portal cannot list or revoke it.
    */
   connectedApps?: true
+  /**
+   * Export tables whose rows carry an owner-only `download` path on the
+   * app's HTTP actions host. The portal fetches each file with the person's
+   * token and puts it in the row's `photo` as a data URL (APP-2126).
+   */
+  photoTables?: string[]
 }
 
 /** `tableKeys` entries for several tables that count under one key. */
@@ -178,9 +184,10 @@ export const apps: Record<AppId, AppInfo> = {
       settings: { nl: 'Instellingen', en: 'Settings' },
     },
     tableKeys: { courses: 'courseCopies', userSettings: 'settings' },
+    photoTables: ['suggestionPhotos'],
     note: {
-      nl: 'Je krijgt je rondes, scores en eigen banen als JSON. Banen uit OpenStreetMap zitten erin als verwijzing.',
-      en: 'You get your rounds, scores and own courses as JSON. Courses from OpenStreetMap are included as references.',
+      nl: 'Je krijgt je rondes, scores en eigen banen als JSON. Banen uit OpenStreetMap zitten erin als verwijzing. Foto’s van scorekaarten bij banen die je voorstelt zitten in het bestand zelf.',
+      en: 'You get your rounds, scores and own courses as JSON. Courses from OpenStreetMap are included as references. Scorecard photos for courses you suggest are inside the file itself.',
     },
   },
   arcade: {
@@ -249,6 +256,9 @@ export const apps: Record<AppId, AppInfo> = {
     },
   },
 }
+
+/** Apps whose export embeds files (`photoTables`). */
+export const photoApps = appIds.filter((id) => apps[id].photoTables)
 
 /** Label for a count key; an unknown key reads as words ("holeScores" → "Hole scores"). */
 export function countLabel(app: AppId, key: string, locale: Locale): string {

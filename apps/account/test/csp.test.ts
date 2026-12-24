@@ -3,6 +3,7 @@ import {
   buildCsp,
   clerkFrontendHost,
   convexHost,
+  convexSiteUrl,
   securityHeaders,
 } from '../src/lib/csp.ts'
 
@@ -33,6 +34,20 @@ describe('convexHost', () => {
     expect(convexHost('http://insecure.example')).toBeNull()
     expect(convexHost('not a url')).toBeNull()
     expect(convexHost(undefined)).toBeNull()
+  })
+})
+
+describe('convexSiteUrl', () => {
+  it('maps a Convex client URL to its HTTP actions URL only', () => {
+    expect(
+      convexSiteUrl('https://fearless-mouse-671.eu-west-1.convex.cloud'),
+    ).toBe('https://fearless-mouse-671.eu-west-1.convex.site')
+    expect(convexSiteUrl('https://x.convex.cloud/')).toBe(
+      'https://x.convex.site',
+    )
+    expect(convexSiteUrl('https://convex.cloud.example')).toBeNull()
+    expect(convexSiteUrl('http://x.convex.cloud')).toBeNull()
+    expect(convexSiteUrl(undefined)).toBeNull()
   })
 })
 

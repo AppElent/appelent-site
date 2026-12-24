@@ -17,8 +17,10 @@ import {
   buildCsp,
   clerkFrontendHost,
   convexHost,
+  convexSiteUrl,
   securityHeaders,
 } from '../lib/csp.ts'
+import { photoApps } from '../portal/apps.ts'
 import { NotFoundPage } from '../screens/NotFoundPage.tsx'
 import appCss from '../styles.css?url'
 
@@ -40,7 +42,11 @@ export const Route = createRootRoute({
       'Content-Security-Policy': buildCsp({
         nonce,
         clerkHost: clerkFrontendHost(clerkPublishableKey),
-        convexHosts: Object.values(convexUrls).map(convexHost),
+        convexHosts: [
+          ...Object.values(convexUrls).map(convexHost),
+          // Only apps whose export carries files reach their HTTP actions host.
+          ...photoApps.map((app) => convexHost(convexSiteUrl(convexUrls[app]))),
+        ],
         dev: import.meta.env.DEV,
       }),
       // Account data: never cache a rendered page.

@@ -97,8 +97,19 @@ export function parseExportPage(value: unknown, app: string): ExportPage {
   return { contract, app, tables: tables as Record<string, unknown[]>, next }
 }
 
+/** A file an export row points to, as the app serves it. */
+export interface DownloadedFile {
+  contentType: string
+  bytes: Uint8Array
+}
+
 /** The typed client each app gets. Real ones call Convex; tests use fakes. */
 export interface PortalClient {
   summary(): Promise<Summary | null>
   exportPage(cursor: string | null): Promise<ExportPage>
+  /**
+   * GETs an export row's owner-only `download` path on the app's HTTP
+   * actions host with the person's token. Null when the file is gone (404).
+   */
+  download?(path: string): Promise<DownloadedFile | null>
 }

@@ -1,5 +1,5 @@
 import { strFromU8, unzipSync } from 'fflate'
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import type { ExportPage, PortalClient } from '../src/portal/contract.ts'
 import {
   buildZip,
@@ -163,6 +163,105 @@ describe('buildZip', () => {
     expect(
       JSON.parse(strFromU8(files['arcade.json'] as Uint8Array)).tables.scores,
     ).toHaveLength(2)
+  })
+})
+
+describe('exportApp photos', () => {
+  const page = (tables: Record<string, unknown[]>): ExportPage => ({
+    contract: 1,
+    app: 'fairway',
+    tables,
+    next: null,
+  })
+  const png = { contentType: 'image/png', bytes: new Uint8Array([104, 105]) }
+
+  it('embeds each scorecard photo in its row, and keeps rows whose photo fails', async () => {
+    const download = vi.fn(async (path: string) => {
+      if (path.endsWith('/gone')) return null
+      if (path.endsWith('/broken')) throw new Error('Download failed: 500')
+      return png
+    })
+    const client: PortalClient = {
+      summary: async () => null,
+      exportPage: async () =>
+        page({
+          courseSuggestions: [{ _id: 's1' }],
+          suggestionPhotos: [
+            {
+              _id: 'p1',
+              suggestionId: 's1',
+              download: '/suggestions/photo/p1',
+            },
+            { _id: 'p2', download: '/suggestions/photo/gone' },
+            { _id: 'p3', download: '/suggestions/photo/broken' },
+            { _id: 'p4' },
+          ],
+        }),
+      download,
+    }
+    const result = await exportApp('fairway', client)
+    const photos = JSON.parse(result.json).tables.suggestionPhotos
+    expect(photos[0]).toEqual({
+      _id: 'p1',
+      suggestionId: 's1',
+      download: '/suggestions/photo/p1',
+      photo: 'data:image/png;base64,aGk=',
+    })
+    expect(photos.slice(1).map((p: { photo?: string }) => p.photo)).toEqual([
+      undefined,
+      undefined,
+      undefined,
+    ])
+    expect(download).toHaveBeenCalledTimes(3)
+  })
+
+  it('never embeds a non-image type, and leaves other apps alone', async () => {
+    const download = vi.fn(async () => ({ ...png, contentType: 'text/html' }))
+    const rows = { suggestionPhotos: [{ _id: 'p1', download: '/x/p1' }] }
+    const client: PortalClient = {
+      summary: async () => null,
+      exportPage: async () => page(rows),
+      download,
+    }
+    const fairway = JSON.parse((await exportApp('fairway', client)).json)
+    expect(fairway.tables.suggestionPhotos[0].photo).toBe(
+      'data:application/octet-stream;base64,aGk=',
+    )
+    download.mockClear()
+    const gather: PortalClient = {
+      ...client,
+      exportPage: async () => ({ ...page(rows), app: 'gather' }),
+    }
+    await exportApp('gather', gather)
+    expect(download).not.toHaveBeenCalled()
+  })
+
+  it('exports as before without photos or a download client', async () => {
+    const client: PortalClient = {
+      summary: async () => null,
+      exportPage: async () =>
+        page({ suggestionPhotos: [{ _id: 'p1', download: '/x/p1' }] }),
+    }
+    const file = JSON.parse((await exportApp('fairway', client)).json)
+    expect(file.tables.suggestionPhotos).toEqual([
+      { _id: 'p1', download: '/x/p1' },
+    ])
+  })
+
+  it('stops at once when cancelled during a photo', async () => {
+    const controller = new AbortController()
+    const client: PortalClient = {
+      summary: async () => null,
+      exportPage: async () =>
+        page({ suggestionPhotos: [{ _id: 'p1', download: '/x/p1' }] }),
+      download: () => {
+        controller.abort()
+        return new Promise(() => {})
+      },
+    }
+    await expect(
+      exportApp('fairway', client, { signal: controller.signal }),
+    ).rejects.toBeInstanceOf(ExportCancelled)
   })
 })
 

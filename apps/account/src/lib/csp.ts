@@ -15,7 +15,7 @@ export function clerkFrontendHost(publishableKey: string): string | null {
   }
 }
 
-export function convexHost(url: string | undefined): string | null {
+export function convexHost(url: string | null | undefined): string | null {
   if (!url) return null
   try {
     const parsed = new URL(url)
@@ -23,6 +23,18 @@ export function convexHost(url: string | undefined): string | null {
   } catch {
     return null
   }
+}
+
+/**
+ * A Convex deployment's HTTP actions URL (`.convex.site`) for its client URL
+ * (`.convex.cloud`), or null for anything else. Fairway serves its private
+ * scorecard photos there (APP-2126).
+ */
+export function convexSiteUrl(url: string | null | undefined): string | null {
+  if (!url || !convexHost(url)) return null
+  const parsed = new URL(url)
+  if (!parsed.hostname.endsWith('.convex.cloud')) return null
+  return `https://${parsed.hostname.slice(0, -'.cloud'.length)}.site`
 }
 
 export function buildCsp(options: {
