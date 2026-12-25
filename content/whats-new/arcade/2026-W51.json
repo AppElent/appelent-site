@@ -1,0 +1,53 @@
+{
+  "week": "2026-W51",
+  "stage": "web",
+  "since": "2026-12-20",
+  "version": "1.1.0",
+  "unreleased": true,
+  "new": [
+    {
+      "id": "2026-W51#1",
+      "title": {
+        "nl": "Elke dag een sudoku",
+        "en": "A sudoku every day"
+      },
+      "body": {
+        "nl": "Houd je reeks bij en speel puzzels van de afgelopen 30 dagen. De klok pauzeert als je de webpagina verlaat en ook offline opgeloste puzzels tellen mee.",
+        "en": "Keep your streak going and play puzzles from the last 30 days. The timer pauses when you leave the web page and offline solves count too."
+      },
+      "screenshots": [
+        {
+          "file": "2026-w51-release-239.webp",
+          "width": 645,
+          "height": 1400,
+          "alt": {
+            "nl": "Dagpuzzel met reeks en archief",
+            "en": "Daily puzzle with streak and archive"
+          }
+        }
+      ]
+    }
+  ],
+  "fixed": [
+    {
+      "id": "2026-W51#2",
+      "nl": "Op Vandaag vind je de spellen met hun eigen illustratie en het juiste aantal spelers.",
+      "en": "Today shows illustrated game cards with the right player counts."
+    },
+    {
+      "id": "2026-W51#3",
+      "nl": "Speel met vijf extra muziekpakketten en twee nieuwe woordpakketten. Open het juiste nummer in Spotify of Apple Music.",
+      "en": "Play five more music packs and two new word packs. Open the exact track in Spotify or Apple Music."
+    },
+    {
+      "id": "2026-W51#4",
+      "nl": "De spelleider kan een potje annuleren of opnieuw starten. Je ziet wie het overneemt en kunt een spel uit Verder spelen halen.",
+      "en": "Hosts can cancel or replay a game. See who takes over and remove games from Continue."
+    },
+    {
+      "id": "2026-W51#5",
+      "nl": "Bij het inloggen blijven de tijd, hints en zetten van je gastspel bewaard, ook als het overzetten even duurt.",
+      "en": "Signing in preserves your guest game’s time, hints and moves even if the transfer takes a while."
+    }
+  ]
+}

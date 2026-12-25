@@ -1,0 +1,25 @@
+{
+  "week": "2026-W50",
+  "stage": "web",
+  "since": "2026-12-12",
+  "version": "0.2.0",
+  "unreleased": true,
+  "new": [],
+  "fixed": [
+    {
+      "id": "2026-W50#1",
+      "nl": "Bekijk voorgestelde koppelingen voor je ze goedkeurt. Per koppeling bepaal je of T3 mag starten.",
+      "en": "Review proposed connections before approving them. Choose whether each connection can start T3."
+    },
+    {
+      "id": "2026-W50#2",
+      "nl": "Pas een taak aan vanuit Triaged. Je ziet wanneer een antwoord verwerkt is en een herhaalde poging plaatst je reactie maar één keer.",
+      "en": "Edit an issue from Triaged. See when an answer is processed. A retry posts your comment only once."
+    },
+    {
+      "id": "2026-W50#3",
+      "nl": "Bij het voorbereiden in T3 zie je meteen of de opdracht nog loopt.",
+      "en": "When preparing work in T3 you can see straight away whether it’s still running."
+    }
+  ]
+}

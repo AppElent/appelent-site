@@ -1,0 +1,63 @@
+{
+  "week": "2026-W52",
+  "stage": "web",
+  "since": "2026-12-25",
+  "version": "1.1.0",
+  "unreleased": true,
+  "new": [
+    {
+      "id": "2026-W52#1",
+      "title": {
+        "nl": "De spelregels bij de hand",
+        "en": "Rules at your fingertips"
+      },
+      "body": {
+        "nl": "Lees voor je begint hoe je sudoku, kaartspellen en dobbelspellen speelt.",
+        "en": "Look up how to play Sudoku, card games and dice games before you start."
+      },
+      "screenshots": [
+        {
+          "file": "2026-w52-release-320.webp",
+          "width": 460,
+          "height": 998,
+          "alt": {
+            "nl": "Spelregels voor sudoku",
+            "en": "Sudoku instructions"
+          }
+        }
+      ]
+    }
+  ],
+  "fixed": [
+    {
+      "id": "2026-W52#2",
+      "nl": "Voeg vrienden toe, nodig ze uit in je kamer en vergelijk jullie dagtijden. Je profiel toont je avatar, statistieken en recente spellen.",
+      "en": "Add friends, invite them to a room and compare daily times. Your profile shows your avatar, stats and recent games."
+    },
+    {
+      "id": "2026-W52#3",
+      "nl": "Laat het spel op de tv zien. Reacties laten de QR-code vrij en je ziet ook het webadres om mee te doen.",
+      "en": "Put the game on TV. Reactions leave the QR code clear and you can also see the address to join."
+    },
+    {
+      "id": "2026-W52#4",
+      "nl": "Music Timeline heeft een pakket met 163 Nederlandstalige nummers. Bij duetten zie je alle artiesten.",
+      "en": "Music Timeline has a pack of 163 Dutch-language songs. Duets list every performer."
+    },
+    {
+      "id": "2026-W52#5",
+      "nl": "De dagpuzzel wisselt om lokale middernacht. In Mexen hoor je of je een leven verliest of af bent.",
+      "en": "The daily puzzle changes at local midnight. Mexen tells you when you lose a life or drop out."
+    },
+    {
+      "id": "2026-W52#6",
+      "nl": "In Instellingen lees je wat er nieuw is na een update.",
+      "en": "See what changed after an update in Settings."
+    },
+    {
+      "id": "2026-W52#7",
+      "nl": "Elke pagina heeft een titel in je eigen taal. Je spellenlijst geeft geen fout meer als je sessie verloopt.",
+      "en": "Each page has a title in your language. Your games list no longer shows an error when your session expires."
+    }
+  ]
+}

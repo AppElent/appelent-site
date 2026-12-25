@@ -1,0 +1,53 @@
+{
+  "week": "2026-W51",
+  "stage": "web",
+  "since": "2026-12-21",
+  "version": "1.1.0",
+  "unreleased": true,
+  "new": [
+    {
+      "id": "2026-W51#1",
+      "title": {
+        "nl": "Je weekdoel in beeld",
+        "en": "Track your weekly goal"
+      },
+      "body": {
+        "nl": "Haal hardloop- en fietsritten en je gewicht uit Apple Gezondheid. Volg je afstand, je tempo over vier weken en je beste tijden.",
+        "en": "Import runs, rides and weight from Apple Health. Track distance, pace over four weeks and your best efforts."
+      },
+      "screenshots": [
+        {
+          "file": "2026-w51-release-517.webp",
+          "width": 645,
+          "height": 1400,
+          "alt": {
+            "nl": "Weekdoel en gelopen afstand",
+            "en": "Weekly goal and distance run"
+          }
+        }
+      ]
+    }
+  ],
+  "fixed": [
+    {
+      "id": "2026-W51#2",
+      "nl": "Foundry stelt het volgende gewicht voor. Je hoort voor welke set het geldt en kunt het overnemen zonder de set af te vinken.",
+      "en": "Foundry suggests your next weight. You can hear which set it applies to and accept without logging the set."
+    },
+    {
+      "id": "2026-W51#3",
+      "nl": "Start een loop- of fietsrit op je horloge en bekijk je hartslag. Tekst op de wijzerplaat past beter.",
+      "en": "Start a run or ride on your watch and check your heart rate. Watch face labels fit better."
+    },
+    {
+      "id": "2026-W51#4",
+      "nl": "Je kunt een trainingsscore pas opslaan als die compleet is.",
+      "en": "You can save a workout score once it’s complete."
+    },
+    {
+      "id": "2026-W51#5",
+      "nl": "Als je alleen je Foundry-gegevens verwijdert, moet je eerst opnieuw inloggen als dat te lang geleden is.",
+      "en": "If it’s been a while, you’ll need to sign in again before deleting just your Foundry data."
+    }
+  ]
+}

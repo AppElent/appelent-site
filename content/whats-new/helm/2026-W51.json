@@ -1,0 +1,53 @@
+{
+  "week": "2026-W51",
+  "stage": "web",
+  "since": "2026-12-19",
+  "version": "0.2.0",
+  "unreleased": true,
+  "new": [
+    {
+      "id": "2026-W51#1",
+      "title": {
+        "nl": "Welke versie gebruik je?",
+        "en": "Which version are you using?"
+      },
+      "body": {
+        "nl": "Kijk in Instellingen welke versie van Helm je hebt en of er een update is.",
+        "en": "Check Settings for your Helm version and see if an update is available."
+      },
+      "screenshots": [
+        {
+          "file": "2026-w51-release-74.webp",
+          "width": 645,
+          "height": 1400,
+          "alt": {
+            "nl": "Instellingen met versienummer",
+            "en": "Settings showing the version number"
+          }
+        }
+      ]
+    }
+  ],
+  "fixed": [
+    {
+      "id": "2026-W51#2",
+      "nl": "Beantwoord vragen over plannen en toestemmingen van Claude Code in Helm. Vragen uit afgesloten sessies verdwijnen vanzelf.",
+      "en": "Review Claude Code plans and permission requests in Helm. Questions from closed sessions clear automatically."
+    },
+    {
+      "id": "2026-W51#3",
+      "nl": "Bekijk voorbeelden direct in een kaart. Code en stappenplannen houden hun inspringing.",
+      "en": "See previews directly on a card. Code and plans keep their indentation."
+    },
+    {
+      "id": "2026-W51#4",
+      "nl": "Bekijk wat een voorgestelde koppeling verandert, kies wie namens jou mag antwoorden en open losse taken in T3.",
+      "en": "See what a proposed connection changes, choose who can answer for you and open manual tasks in T3."
+    },
+    {
+      "id": "2026-W51#5",
+      "nl": "Persoonlijke keuzes en acties staan apart van je takenlijst.",
+      "en": "Personal decisions and actions are separate from issue tracking."
+    }
+  ]
+}

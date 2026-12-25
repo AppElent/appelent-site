@@ -1,0 +1,90 @@
+{
+  "week": "2026-W52",
+  "stage": null,
+  "since": null,
+  "version": "1.1.0",
+  "unreleased": true,
+  "new": [
+    {
+      "id": "2026-W52#1",
+      "title": {
+        "nl": "Klusjes verdelen",
+        "en": "Take turns doing chores"
+      },
+      "body": {
+        "nl": "Vink op je telefoon een klus af. De volgende persoon is dan aan de beurt.",
+        "en": "Tick off a chore on your phone and it passes to the next person."
+      },
+      "screenshots": [
+        {
+          "file": "2026-w52-release-939.webp",
+          "width": 375,
+          "height": 667,
+          "alt": {
+            "nl": "Lijst met terugkerende klusjes",
+            "en": "List of recurring chores"
+          }
+        }
+      ]
+    },
+    {
+      "id": "2026-W52#2",
+      "title": {
+        "nl": "Boodschappen doen zonder bereik",
+        "en": "Shop without a signal"
+      },
+      "body": {
+        "nl": "Voeg onderweg iets toe en vink het meteen af. Je wijzigingen blijven staan als je de app opnieuw opent en je ziet het als iets niet lukt.",
+        "en": "Add an item and tick it off straight away. Your changes survive a restart and you can see if anything goes wrong."
+      },
+      "screenshots": []
+    }
+  ],
+  "fixed": [
+    {
+      "id": "2026-W52#3",
+      "nl": "Verplaats of verwijder je een maaltijd, dan kies je welke boodschappen meegaan. Maak je dat ongedaan, dan kloppen ook gedeelde hoeveelheden weer.",
+      "en": "When you swap or remove a meal, choose what happens to its groceries. Undo restores the right quantities even for shared ingredients."
+    },
+    {
+      "id": "2026-W52#4",
+      "nl": "De weekplanner laat meer maaltijden tegelijk zien, ook op een kleine iPhone.",
+      "en": "See more meals at once in the weekly planner, even on a small iPhone."
+    },
+    {
+      "id": "2026-W52#5",
+      "nl": "Zoek met ⌘K in je groep, voeg iets toe en bekijk alle groepsleden met hun foto.",
+      "en": "Use ⌘K to search your group or add something, and see all group members with their photos."
+    },
+    {
+      "id": "2026-W52#6",
+      "nl": "Kies bij het toevoegen aan een Todoist-lijst wie de taak krijgt of haal iemand van de taak af.",
+      "en": "Choose an assignee when adding to a Todoist list or remove someone from the task."
+    },
+    {
+      "id": "2026-W52#7",
+      "nl": "Stroomprijzen onder één cent en dagen waarop de klok verzet wordt staan goed in de grafiek.",
+      "en": "The chart handles prices below one cent and days when the clocks change."
+    },
+    {
+      "id": "2026-W52#8",
+      "nl": "Widgets verversen ook na afsluiten, de knop Gereed blijft bereikbaar en schudden onderbreekt het delen niet meer.",
+      "en": "Widgets refresh after the app closes, Done stays within reach and shaking no longer interrupts sharing."
+    },
+    {
+      "id": "2026-W52#9",
+      "nl": "In Instellingen lees je wat er nieuw is na een update.",
+      "en": "See what changed after an update in Settings."
+    },
+    {
+      "id": "2026-W52#10",
+      "nl": "Op het web kun je taken filteren op open of afgerond. De boodschappenlijst waarschuwt als de verbinding wegvalt.",
+      "en": "On the web, filter tasks by open or completed. The grocery list warns you when the connection drops."
+    },
+    {
+      "id": "2026-W52#11",
+      "nl": "In het voorbeeldhuishouden staan boodschappen per gangpad en vier maaltijden op de weekplanning.",
+      "en": "The sample household has groceries by aisle and four dinners in the weekly plan."
+    }
+  ]
+}
