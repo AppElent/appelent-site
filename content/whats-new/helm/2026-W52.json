@@ -1,0 +1,50 @@
+{
+  "week": "2026-W52",
+  "stage": "web",
+  "since": "2026-12-24",
+  "version": "0.2.0",
+  "unreleased": true,
+  "new": [],
+  "fixed": [
+    {
+      "id": "2026-W52#1",
+      "nl": "Zoek en filter je inbox op telefoon en web. Bekijk de gekoppelde taak of het wijzigingsvoorstel zonder Helm te verlaten.",
+      "en": "Search and filter your inbox on phone and web. Preview the linked issue or pull request without leaving Helm."
+    },
+    {
+      "id": "2026-W52#2",
+      "nl": "Stuur een notitie zonder te kiezen en blader door de schermafbeeldingen bij een vraag.",
+      "en": "Send a note without picking an answer and step through screenshots attached to a question."
+    },
+    {
+      "id": "2026-W52#3",
+      "nl": "Draai een antwoord namens jou terug, laat een advies na de ingestelde wachttijd uitvoeren of bespreek de keuze in T3.",
+      "en": "Undo an answer made on your behalf, apply a recommendation after a set delay or discuss the choice in T3."
+    },
+    {
+      "id": "2026-W52#4",
+      "nl": "Maak met je e-mailadres een eigen inbox. Via Privacy kun je je gegevens downloaden of je account verwijderen.",
+      "en": "Create your own inbox with an email address. Use Privacy to download your data or delete your account."
+    },
+    {
+      "id": "2026-W52#5",
+      "nl": "Ontvang meldingen op je iPhone en geef een probleem of verbetervoorstel door met een schermafbeelding.",
+      "en": "Get notifications on your iPhone and report a problem or suggest an improvement with a screenshot."
+    },
+    {
+      "id": "2026-W52#6",
+      "nl": "Kopieer een hele opdracht met één tik. Lange teksten passen op je scherm en korte wachttijden staan in minuten.",
+      "en": "Copy a whole command with one tap. Long text fits the screen and short waits appear in minutes."
+    },
+    {
+      "id": "2026-W52#7",
+      "nl": "Helm wacht even als Linear te druk is. Bij een mislukte actie blijft de foutmelding zichtbaar.",
+      "en": "Helm waits when Linear is busy. Failed actions keep their error message visible."
+    },
+    {
+      "id": "2026-W52#8",
+      "nl": "In Instellingen lees je wat er nieuw is na een update.",
+      "en": "See what changed after an update in Settings."
+    }
+  ]
+}

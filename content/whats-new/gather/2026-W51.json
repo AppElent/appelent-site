@@ -1,15 +1,130 @@
 {
   "week": "2026-W51",
   "stage": "web",
-  "since": "2026-12-14",
+  "since": "2026-12-20",
   "version": "1.1.0",
   "unreleased": true,
-  "new": [],
+  "new": [
+    {
+      "id": "2026-W51#2",
+      "title": {
+        "nl": "Koken vanaf het recept",
+        "en": "Cook from the recipe"
+      },
+      "body": {
+        "nl": "Pas het aantal porties aan, vink ingrediënten af en start een timer bij een stap. Op het web hoor je de timer ook als je in een ander tabblad zit.",
+        "en": "Adjust servings, tick off ingredients and start a timer for a step. On the web you can hear the timer even in another tab."
+      },
+      "screenshots": [
+        {
+          "file": "2026-w51-release-854.webp",
+          "width": 414,
+          "height": 898,
+          "alt": {
+            "nl": "Ingrediënten en een lopende kookwekker",
+            "en": "Ingredients and a running timer"
+          }
+        }
+      ]
+    },
+    {
+      "id": "2026-W51#3",
+      "title": {
+        "nl": "Wat kost stroom straks?",
+        "en": "What will electricity cost later?"
+      },
+      "body": {
+        "nl": "Bekijk de komende uurprijzen op je horloge. Tik in een energiegrafiek op een balk om het bedrag te zien.",
+        "en": "Check upcoming hourly prices on your watch. Tap a bar in an energy chart to see its value."
+      },
+      "screenshots": [
+        {
+          "file": "2026-w51-release-814.webp",
+          "width": 324,
+          "height": 703,
+          "alt": {
+            "nl": "Uurprijzen voor stroom op het horloge",
+            "en": "Hourly electricity prices on the watch"
+          }
+        }
+      ]
+    }
+  ],
   "fixed": [
     {
       "id": "2026-W51#1",
       "nl": "Op Android valt de bovenkant van het scherm met energieprijzen niet meer achter de titelbalk.",
       "en": "On Android, the title bar no longer covers the top of the energy prices screen."
+    },
+    {
+      "id": "2026-W51#4",
+      "nl": "Met iPhone-widgets zie je onder meer het eten van vanavond en je boodschappen zonder Gather te openen.",
+      "en": "iPhone widgets show tonight’s dinner and your grocery list without opening Gather."
+    },
+    {
+      "id": "2026-W51#5",
+      "nl": "Op Home zie je de dagplanning en open je meteen de juiste boodschappenlijst.",
+      "en": "Home shows the day’s plans and takes you straight to the right grocery list."
+    },
+    {
+      "id": "2026-W51#6",
+      "nl": "Geef een taak een tijd mee. Zodra die voorbij is zie je dat de taak te laat is.",
+      "en": "Give a task a due time. It shows as overdue as soon as that time passes."
+    },
+    {
+      "id": "2026-W51#7",
+      "nl": "Bekijk bonnetjes, pas betaallinks aan en zie op het web waar het geld uit elk potje naartoe ging.",
+      "en": "View receipts, edit payment links and see where each pot’s money went on the web."
+    },
+    {
+      "id": "2026-W51#8",
+      "nl": "Houd je noodvoorraad per partij bij en zie wat je moet vervangen.",
+      "en": "Track emergency supplies by batch and see what needs replacing."
+    },
+    {
+      "id": "2026-W51#9",
+      "nl": "Een link naar de maaltijdplanner toont de juiste dag. Op het web kun je meerdere receptlabels tegelijk kiezen.",
+      "en": "Meal planner links show the right day. On the web you can select several recipe tags at once."
+    },
+    {
+      "id": "2026-W51#10",
+      "nl": "Kies of je Mijn lijst wilt leegmaken voordat je boodschappen naar Albert Heijn stuurt.",
+      "en": "Choose whether to clear Mijn lijst before sending groceries to Albert Heijn."
+    },
+    {
+      "id": "2026-W51#11",
+      "nl": "Je ziet het stroomverbruik ook als er nog geen zonnegegevens zijn. Vergelijkingen tellen alleen hele dagen mee.",
+      "en": "You can see grid usage before solar readings start. Comparisons only count completed days."
+    },
+    {
+      "id": "2026-W51#12",
+      "nl": "Met grote tekst en een open toetsenbord blijven velden in beeld. VoiceOver leest verborgen verwijderknoppen niet meer voor.",
+      "en": "Fields stay in view with large text and the keyboard open. VoiceOver skips hidden delete buttons."
+    },
+    {
+      "id": "2026-W51#13",
+      "nl": "Uitnodigingen openen in de app, afmelden kan vanaf elke huishoudkaart en een oud tabblad wijst je op onopgeslagen notities.",
+      "en": "Invites open in the app, you can sign out from any household card and a stale tab points you to unsaved notes."
+    },
+    {
+      "id": "2026-W51#14",
+      "nl": "Je kunt Gather weer bedienen met de Apple TV-afstandsbediening.",
+      "en": "The Apple TV remote works in Gather again."
+    },
+    {
+      "id": "2026-W51#15",
+      "nl": "Als je je account verwijdert, verdwijnen ook je persoonlijke koppelingen uit alle groepen.",
+      "en": "Deleting your account also removes your personal connections from every group."
+    },
+    {
+      "id": "2026-W51#16",
+      "nl": "Op je horloge zie je een vastgezette notitie, taken, het eten van morgen en je verbruik.",
+      "en": "Check a pinned note, tasks, tomorrow’s dinner and energy use on your watch."
+    },
+    {
+      "id": "2026-W51#17",
+      "nl": "Bij het opslaan van een betaallink blijft de toetsenbordfocus op de knop staan.",
+      "en": "Keyboard focus stays on the button while you save a payment link."
     }
   ]
 }

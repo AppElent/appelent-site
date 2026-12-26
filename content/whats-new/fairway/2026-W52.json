@@ -1,0 +1,90 @@
+{
+  "week": "2026-W52",
+  "stage": "web",
+  "since": "2026-12-25",
+  "version": "1.1.0",
+  "unreleased": true,
+  "new": [
+    {
+      "id": "2026-W52#1",
+      "title": {
+        "nl": "Hoe ver speelt deze hole?",
+        "en": "How far does it play?"
+      },
+      "body": {
+        "nl": "Bekijk de afstand tot de green met hoogteverschil en wind meegerekend, ook op je horloge en toegangsscherm.",
+        "en": "See the distance to the green adjusted for elevation and wind, including on your watch and Lock Screen."
+      },
+      "screenshots": [
+        {
+          "file": "2026-w52-release-364.webp",
+          "width": 645,
+          "height": 1400,
+          "alt": {
+            "nl": "Kaart met gemeten en aangepaste afstand",
+            "en": "Map with measured and adjusted distances"
+          }
+        }
+      ]
+    },
+    {
+      "id": "2026-W52#2",
+      "title": {
+        "nl": "Een baan ontbreekt?",
+        "en": "Missing a course?"
+      },
+      "body": {
+        "nl": "Wijs de club aan op de kaart en stuur een foto van de scorekaart mee. Op het web kun je zelf een baan invoeren vanaf de kaart.",
+        "en": "Pin the club on the map and include a photo of its scorecard. You can also enter a course from a scorecard on the web."
+      },
+      "screenshots": [
+        {
+          "file": "2026-w52-release-349.webp",
+          "width": 787,
+          "height": 1400,
+          "alt": {
+            "nl": "Een club voorstellen vanuit de baankeuze",
+            "en": "Suggesting a club from the course picker"
+          }
+        }
+      ]
+    }
+  ],
+  "fixed": [
+    {
+      "id": "2026-W52#3",
+      "nl": "Doe mee met een code of QR-code, vul scores in via de browser en volg de tussenstand live.",
+      "en": "Join with a code or QR code, score in the browser and follow the live leaderboard."
+    },
+    {
+      "id": "2026-W52#4",
+      "nl": "Speel zonder bereik verder op je telefoon en horloge. Ook voordat alles is bijgewerkt kun je de afgeronde ronde openen.",
+      "en": "Keep scoring offline on your phone and watch. Open the finished round even before it syncs."
+    },
+    {
+      "id": "2026-W52#5",
+      "nl": "Bewaar een privénotitie bij een hole voor de volgende ronde, ook als je van een andere tee speelt.",
+      "en": "Save a private hole note for next time, even if you play from a different tee."
+    },
+    {
+      "id": "2026-W52#6",
+      "nl": "Draai je telefoon voor alle 18 holes met putts, fairways en greens. Na afloop kun je scores verbeteren en zien wanneer ze zijn aangepast.",
+      "en": "Turn your phone to see all 18 holes with putts, fairways and greens. Correct scores after the round and see when they changed."
+    },
+    {
+      "id": "2026-W52#7",
+      "nl": "Op Home kun je een ronde hervatten, eerder afronden of weggooien. Stel een herinnering in als je later verder wilt.",
+      "en": "Resume, finish early or discard a round from Home. Set a reminder to come back later."
+    },
+    {
+      "id": "2026-W52#8",
+      "nl": "Tekst onder lijsten is beter leesbaar en schudden onderbreekt het inloggen niet meer.",
+      "en": "List footers are easier to read and shaking no longer interrupts sign-in."
+    },
+    {
+      "id": "2026-W52#9",
+      "nl": "In Instellingen lees je wat er nieuw is na een update.",
+      "en": "See what changed after an update in Settings."
+    }
+  ]
+}
