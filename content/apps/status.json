@@ -14,13 +14,13 @@
   "fairway": {
     "stage": "testflight",
     "version": "1.0.0",
-    "lastUpdated": "2026-12-25",
-    "updatedAt": "2026-12-25"
+    "lastUpdated": "2026-12-26",
+    "updatedAt": "2026-12-26"
   },
   "arcade": {
     "stage": "testflight",
     "version": "1.1.0",
-    "lastUpdated": "2026-12-25",
-    "updatedAt": "2026-12-25"
+    "lastUpdated": "2026-12-26",
+    "updatedAt": "2026-12-26"
   }
 }
