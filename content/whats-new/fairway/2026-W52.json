@@ -1,7 +1,7 @@
 {
   "week": "2026-W52",
   "stage": "web",
-  "since": "2026-12-25",
+  "since": "2026-12-26",
   "version": "1.1.0",
   "unreleased": true,
   "new": [
@@ -48,6 +48,50 @@
           }
         }
       ]
+    },
+    {
+      "id": "2026-W52#10",
+      "title": {
+        "nl": "Laat anderen live meekijken",
+        "en": "Let others follow your round live"
+      },
+      "body": {
+        "nl": "Kopieer de link en stuur hem door. Iedereen met de link kan zonder inloggen de stand en je scorekaart bekijken, zonder je locatie te zien.",
+        "en": "Copy and share a link so others can follow the standings and your scorecard without signing in. Your location stays private."
+      },
+      "screenshots": [
+        {
+          "file": "2026-w52-live.webp",
+          "width": 460,
+          "height": 998,
+          "alt": {
+            "nl": "Deel live met de knop Link maken",
+            "en": "Live sharing with the option to create a link"
+          }
+        }
+      ]
+    },
+    {
+      "id": "2026-W52#11",
+      "title": {
+        "nl": "Waar wil je de bal laten landen?",
+        "en": "Where do you want to land the ball?"
+      },
+      "body": {
+        "nl": "Mik op de vlag van vandaag of kies een plek vóór het water. Op de kaart zie je hoe ver het daarna nog is tot de vlag.",
+        "en": "Aim at today’s flag or pick a spot short of the water. The map shows how far you’ll have left to the flag."
+      },
+      "screenshots": [
+        {
+          "file": "2026-w52-water.webp",
+          "width": 645,
+          "height": 1400,
+          "alt": {
+            "nl": "Op hole 6 blijft na een slag van 93 meter nog 65 meter over",
+            "en": "A 93-metre shot on hole 6 leaves 65 metres to the flag"
+          }
+        }
+      ]
     }
   ],
   "fixed": [
@@ -63,8 +107,8 @@
     },
     {
       "id": "2026-W52#5",
-      "nl": "Bewaar een privénotitie bij een hole voor de volgende ronde, ook als je van een andere tee speelt.",
-      "en": "Save a private hole note for next time, even if you play from a different tee."
+      "nl": "Je privénotitie verschijnt voordat je op de hole mikt, ook als je dit keer van een andere tee speelt. Fairway waarschuwt als je een onopgeslagen notitie verlaat.",
+      "en": "Your private note appears before you aim, even from a different tee. Fairway warns you if you leave with an unsaved note."
     },
     {
       "id": "2026-W52#6",
@@ -85,6 +129,26 @@
       "id": "2026-W52#9",
       "nl": "In Instellingen lees je wat er nieuw is na een update.",
       "en": "See what changed after an update in Settings."
+    },
+    {
+      "id": "2026-W52#12",
+      "nl": "Boven de scorekaart zie je hoe je scores aanpast. Wis je een score, dan telt die hole niet meer mee in je statistieken.",
+      "en": "Instructions above the scorecard show how to edit scores. Clearing a score removes that hole from your stats."
+    },
+    {
+      "id": "2026-W52#13",
+      "nl": "Je kunt de ronde verlaten terwijl Fairway nog opslaat. Als je eerder stopt, zie je dat ook in de gedeelde uitslag en klopt de netto teamscore bij scramble.",
+      "en": "You can leave while Fairway saves your round. Shared results show when you finished early and the net scramble score reflects the winning shots."
+    },
+    {
+      "id": "2026-W52#14",
+      "nl": "Bij drukte zie je wanneer je opnieuw kunt proberen je voor een wedstrijd aan te melden.",
+      "en": "When lots of teams sign up at once, you’ll see when to try again."
+    },
+    {
+      "id": "2026-W52#15",
+      "nl": "Onder Over Fairway vind je de link naar de makers van de OpenStreetMap-kaart.",
+      "en": "About Fairway now links to the OpenStreetMap contributors."
     }
   ]
 }

@@ -26,6 +26,28 @@
           }
         }
       ]
+    },
+    {
+      "id": "2026-W52#9",
+      "title": {
+        "nl": "Deel je training",
+        "en": "Share your workout"
+      },
+      "body": {
+        "nl": "Bekijk eerst de afbeelding van je opgeslagen training. Je kunt de duur en het aantal sets delen zonder je oefeningen en gewichten te laten zien.",
+        "en": "Preview an image of your saved workout. Share the duration and set count without showing your exercises or weights."
+      },
+      "screenshots": [
+        {
+          "file": "2026-w52-share.webp",
+          "width": 840,
+          "height": 473,
+          "alt": {
+            "nl": "Krachttraining van 42 minuten met 12 werksets",
+            "en": "Strength workout lasting 42 minutes with 12 working sets"
+          }
+        }
+      ]
     }
   ],
   "fixed": [
@@ -63,6 +85,16 @@
       "id": "2026-W52#8",
       "nl": "Op Home vergelijk je deze week met vorige week en zie je je recente activiteiten.",
       "en": "Compare this week with last week and see recent activities on Home."
+    },
+    {
+      "id": "2026-W52#10",
+      "nl": "Vul je gewicht in op Home. Bij je weekoverzicht krijg je op basis van je voeding en gewicht een nieuw caloriedoel dat je vanaf maandag kunt gebruiken.",
+      "en": "Log your weight on Home. Your weekly review suggests a calorie target based on your food intake and weight, ready to use from Monday."
+    },
+    {
+      "id": "2026-W52#11",
+      "nl": "Op je iPhone blijven de invoervelden op Home en je weegmoment in het weekoverzicht boven het toetsenbord zichtbaar.",
+      "en": "On iPhone, the fields on Home and the weigh-in field in your weekly review stay above the keyboard."
     }
   ]
 }

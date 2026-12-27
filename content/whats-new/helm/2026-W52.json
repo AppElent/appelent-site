@@ -1,7 +1,7 @@
 {
   "week": "2026-W52",
   "stage": "web",
-  "since": "2026-12-24",
+  "since": "2026-12-25",
   "version": "0.2.0",
   "unreleased": true,
   "new": [],
@@ -45,6 +45,16 @@
       "id": "2026-W52#8",
       "nl": "In Instellingen lees je wat er nieuw is na een update.",
       "en": "See what changed after an update in Settings."
+    },
+    {
+      "id": "2026-W52#9",
+      "nl": "Geef per test aan wat goed ging en waar je een probleem tegenkwam. Voeg zo nodig een opmerking toe en verstuur de hele ronde in één keer.",
+      "en": "Mark each test as OK or report a problem. Add a comment where needed and send the whole round at once."
+    },
+    {
+      "id": "2026-W52#10",
+      "nl": "Kies je na een antwoord voor later beslissen, dan begint de wachttijd opnieuw en krijgt je agent bericht dat je het antwoord hebt ingetrokken.",
+      "en": "If you choose Decide later after answering, the waiting period restarts and your agent hears that you withdrew your answer."
     }
   ]
 }

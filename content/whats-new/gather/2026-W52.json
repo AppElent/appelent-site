@@ -1,7 +1,7 @@
 {
   "week": "2026-W52",
-  "stage": null,
-  "since": null,
+  "stage": "web",
+  "since": "2026-12-25",
   "version": "1.1.0",
   "unreleased": true,
   "new": [
@@ -48,8 +48,8 @@
     },
     {
       "id": "2026-W52#4",
-      "nl": "De weekplanner laat meer maaltijden tegelijk zien, ook op een kleine iPhone.",
-      "en": "See more meals at once in the weekly planner, even on a small iPhone."
+      "nl": "Op dagen dat je niet mee-eet, slaat de weekplanner het avondeten standaard over. Ook met grotere tekst passen er drie maaltijden op een kleine iPhone.",
+      "en": "The weekly planner skips dinner by default on days you eat elsewhere. Even with larger text, three meals fit on a small iPhone."
     },
     {
       "id": "2026-W52#5",
