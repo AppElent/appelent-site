@@ -21,7 +21,13 @@ updates:
       # group can outrank a wildcard even when listed later. Ignore entries still
       # apply inside a group.
       cloudflare:
-        patterns: ["wrangler", "@cloudflare/vite-plugin", "@cloudflare/workers-types", "@cloudflare/*"]
+        patterns:
+          [
+            "wrangler",
+            "@cloudflare/vite-plugin",
+            "@cloudflare/workers-types",
+            "@cloudflare/*",
+          ]
         update-types: [minor, patch]
       convex:
         patterns: ["convex"]
