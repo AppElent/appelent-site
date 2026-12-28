@@ -203,12 +203,22 @@ export const apps: Record<AppId, AppInfo> = {
       quizSets: { nl: 'Quizsets', en: 'Quiz sets' },
       dailySudokus: { nl: 'Dagelijkse sudoku’s', en: 'Daily Sudokus' },
       profile: { nl: 'Profiel', en: 'Profile' },
+      friends: { nl: 'Vrienden', en: 'Friends' },
+      blocks: { nl: 'Geblokkeerde spelers', en: 'Blocked players' },
+      invites: { nl: 'Uitnodigingen voor kamers', en: 'Room invites' },
+      friendCodeTries: {
+        nl: 'Pogingen met vriendcodes',
+        en: 'Friend code attempts',
+      },
+      inviteSends: { nl: 'Verstuurde uitnodigingen', en: 'Invites sent' },
     },
     tableKeys: {
       sessionParticipants: 'gameSeats',
       contentDrafts: 'drafts',
       sudokuDailyResults: 'dailySudokus',
       playerProfiles: 'profile',
+      friendLinks: 'friends',
+      roomInvites: 'invites',
     },
     note: {
       nl: 'Je krijgt je spellen en scores als JSON.',
