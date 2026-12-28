@@ -1,1 +1,1 @@
-export const probe: number = 'fail'
+export const probe: number = 1
