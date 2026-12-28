@@ -1,0 +1,54 @@
+# Dependabot handles security fixes and routine minor/patch bumps. Majors
+# go through the `upgrade-dependencies` skill
+# (docs/standards/dependency-updates.md).
+version: 2
+updates:
+  - package-ecosystem: npm # pnpm workspace
+    # The root job reads pnpm-workspace.yaml and updates every member package;
+    # member-directory entries fail with `misconfigured_tooling`.
+    directory: "/"
+    schedule: { interval: weekly, day: monday }
+    # Must stay >= minimumReleaseAge in pnpm-workspace.yaml (4320 minutes, 3
+    # days), or the proposed lockfile fails `pnpm install --frozen-lockfile`.
+    cooldown:
+      default-days: 3
+    open-pull-requests-limit: 5
+    commit-message: { prefix: "chore(deps)" }
+    labels: [dependencies]
+    groups:
+      # Packages linked by a peer dependency share a group; split across dev and
+      # prod, each PR fails CI. Both peers are named exactly: a dependency-type
+      # group can outrank a wildcard even when listed later. Ignore entries still
+      # apply inside a group.
+      cloudflare:
+        patterns: ["wrangler", "@cloudflare/vite-plugin", "@cloudflare/*"]
+        update-types: [minor, patch]
+      convex:
+        patterns: ["convex"]
+        update-types: [minor, patch]
+      dev-minor-patch:
+        dependency-type: development
+        update-types: [minor, patch]
+      prod-minor-patch:
+        dependency-type: production
+        update-types: [minor, patch]
+    # Every ignore names update-types: a bare dependency-name ignore would also
+    # block security updates.
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
+
+  # Actions are pinned to commit SHAs with a `# vX.Y.Z` comment; Dependabot
+  # updates both. List composite action directories next to "/", which alone
+  # covers only .github/workflows.
+  - package-ecosystem: github-actions
+    directories: ["/", "/.github/actions/*"]
+    schedule: { interval: monthly }
+    commit-message: { prefix: "chore(ci)" }
+    labels: [dependencies]
+    groups:
+      actions:
+        patterns: ["*"]
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
