@@ -1,7 +1,7 @@
 {
   "week": "2026-W52",
   "stage": "web",
-  "since": "2026-12-25",
+  "since": "2026-12-27",
   "version": "1.1.0",
   "unreleased": true,
   "new": [
@@ -45,6 +45,28 @@
           "alt": {
             "nl": "Krachttraining van 42 minuten met 12 werksets",
             "en": "Strength workout lasting 42 minutes with 12 working sets"
+          }
+        }
+      ]
+    },
+    {
+      "id": "2026-W52#12",
+      "title": {
+        "nl": "Je week in grote letters",
+        "en": "Your week in larger text"
+      },
+      "body": {
+        "nl": "Ook met grote tekst zie je op het beginscherm hoeveel je deze week hebt getraind en hoe dat verschilt van vorige week.",
+        "en": "Even at larger text sizes, Home shows how much you trained this week and how that compares with last week."
+      },
+      "screenshots": [
+        {
+          "file": "2026-w52-home.webp",
+          "width": 390,
+          "height": 844,
+          "alt": {
+            "nl": "Drie activiteiten op het beginscherm, samen 1 uur en 22 minuten meer dan vorige week",
+            "en": "Home shows three activities and 1 hour 22 minutes more training than last week"
           }
         }
       ]
@@ -95,6 +117,26 @@
       "id": "2026-W52#11",
       "nl": "Op je iPhone blijven de invoervelden op Home en je weegmoment in het weekoverzicht boven het toetsenbord zichtbaar.",
       "en": "On iPhone, the fields on Home and the weigh-in field in your weekly review stay above the keyboard."
+    },
+    {
+      "id": "2026-W52#13",
+      "nl": "In je activiteitengeschiedenis herken je de workout van de dag aan het WOD-pictogram.",
+      "en": "In your activity history, the WOD icon marks workouts of the day."
+    },
+    {
+      "id": "2026-W52#14",
+      "nl": "Na een vrije krachttraining telt een prestatie alleen als record als je je eerdere beste resultaat verbetert.",
+      "en": "After a free strength session, you only see a record if you beat your previous best."
+    },
+    {
+      "id": "2026-W52#15",
+      "nl": "Vraag je assistent om een vaste combinatie van voedingsmiddelen op te slaan, terug te vinden of in je dagboek te zetten.",
+      "en": "Ask your assistant to save a combination of foods, find it again or log it in your diary."
+    },
+    {
+      "id": "2026-W52#16",
+      "nl": "Na controle sla je de hele maaltijd in één keer op. Als dat niet lukt, kun je het opnieuw proberen zonder dubbel te boeken.",
+      "en": "Save a whole meal at once after reviewing it. If saving fails, you can retry without logging it twice."
     }
   ]
 }

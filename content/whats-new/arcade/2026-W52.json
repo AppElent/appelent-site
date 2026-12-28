@@ -1,7 +1,7 @@
 {
   "week": "2026-W52",
   "stage": "web",
-  "since": "2026-12-26",
+  "since": "2026-12-27",
   "version": "1.1.0",
   "unreleased": true,
   "new": [
@@ -95,6 +95,16 @@
       "id": "2026-W52#11",
       "nl": "Op het web staan kaart- en dobbelspellen in je eigen taal bij je uitslagen.",
       "en": "Your results on the web show card and dice game names in your language."
+    },
+    {
+      "id": "2026-W52#12",
+      "nl": "Bij recente spellen op je profiel zie je op welke plek je eindigde en met hoeveel mensen je speelde.",
+      "en": "Recent games on your profile show where you finished and how many people played."
+    },
+    {
+      "id": "2026-W52#13",
+      "nl": "Je gegevensexport telt gewonnen spellen op dezelfde manier als je profiel.",
+      "en": "Your data export counts wins the same way as your profile."
     }
   ]
 }

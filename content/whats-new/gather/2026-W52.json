@@ -1,7 +1,7 @@
 {
   "week": "2026-W52",
   "stage": "web",
-  "since": "2026-12-25",
+  "since": "2026-12-27",
   "version": "1.1.0",
   "unreleased": true,
   "new": [
@@ -85,6 +85,11 @@
       "id": "2026-W52#11",
       "nl": "In het voorbeeldhuishouden staan boodschappen per gangpad en vier maaltijden op de weekplanning.",
       "en": "The sample household has groceries by aisle and four dinners in the weekly plan."
+    },
+    {
+      "id": "2026-W52#12",
+      "nl": "Voeg je het weekmenu opnieuw toe aan je boodschappenlijst? Gather telt nu ook mee wat al op meerdere open regels staat.",
+      "en": "When you add the weekly menu again, Gather counts ingredients already spread across several unchecked items."
     }
   ]
 }

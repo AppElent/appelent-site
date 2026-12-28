@@ -1,7 +1,7 @@
 {
   "week": "2026-W52",
   "stage": "web",
-  "since": "2026-12-25",
+  "since": "2026-12-27",
   "version": "0.2.0",
   "unreleased": true,
   "new": [],
@@ -55,6 +55,16 @@
       "id": "2026-W52#10",
       "nl": "Kies je na een antwoord voor later beslissen, dan begint de wachttijd opnieuw en krijgt je agent bericht dat je het antwoord hebt ingetrokken.",
       "en": "If you choose Decide later after answering, the waiting period restarts and your agent hears that you withdrew your answer."
+    },
+    {
+      "id": "2026-W52#11",
+      "nl": "Ook bij veel antwoorden zie je na het filteren alle passende resultaten. Ook het tiende antwoord op een verzoek kun je terugdraaien als het namens jou is gegeven.",
+      "en": "Even with a long answer history, filters show all matching results. You can undo even the tenth answer to a request if it was given on your behalf."
+    },
+    {
+      "id": "2026-W52#12",
+      "nl": "Wijzig je een antwoord, dan zie je in Linear welke eerdere reactie het nieuwe antwoord vervangt.",
+      "en": "When you change an answer, the new comment in Linear shows which earlier comment it replaces."
     }
   ]
 }
