@@ -182,6 +182,7 @@ export const apps: Record<AppId, AppInfo> = {
       courseCopies: { nl: 'Eigen banen', en: 'Own courses' },
       courseSuggestions: { nl: 'Baansuggesties', en: 'Course suggestions' },
       settings: { nl: 'Instellingen', en: 'Settings' },
+      holeNotes: { nl: 'Holenotities', en: 'Hole notes' },
     },
     tableKeys: { courses: 'courseCopies', userSettings: 'settings' },
     photoTables: ['suggestionPhotos'],
@@ -201,11 +202,13 @@ export const apps: Record<AppId, AppInfo> = {
       drafts: { nl: 'Concepten', en: 'Drafts' },
       quizSets: { nl: 'Quizsets', en: 'Quiz sets' },
       dailySudokus: { nl: 'Dagelijkse sudoku’s', en: 'Daily Sudokus' },
+      profile: { nl: 'Profiel', en: 'Profile' },
     },
     tableKeys: {
       sessionParticipants: 'gameSeats',
       contentDrafts: 'drafts',
       sudokuDailyResults: 'dailySudokus',
+      playerProfiles: 'profile',
     },
     note: {
       nl: 'Je krijgt je spellen en scores als JSON.',

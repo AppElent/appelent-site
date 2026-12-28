@@ -55,8 +55,9 @@ const shipped: Record<AppId, string[]> = {
     'courseCopies',
     'courseSuggestions',
     'settings',
+    'holeNotes',
   ],
-  arcade: ['gameSeats', 'drafts', 'quizSets', 'dailySudokus'],
+  arcade: ['gameSeats', 'drafts', 'quizSets', 'dailySudokus', 'profile'],
   archstudio: [
     'dependencies',
     'items',
@@ -98,6 +99,16 @@ describe('count-key catalog', () => {
     expect(countLabel('arcade', 'dailySudokus', 'en')).toBe('Daily Sudokus')
   })
 
+  it('labels Arcade Club’s profile in Dutch and English', () => {
+    expect(countLabel('arcade', 'profile', 'nl')).toBe('Profiel')
+    expect(countLabel('arcade', 'profile', 'en')).toBe('Profile')
+  })
+
+  it('labels Fairway’s hole notes in Dutch and English', () => {
+    expect(countLabel('fairway', 'holeNotes', 'nl')).toBe('Holenotities')
+    expect(countLabel('fairway', 'holeNotes', 'en')).toBe('Hole notes')
+  })
+
   it('reads an unknown key as words', () => {
     expect(countLabel('arcade', 'sessionAnswers', 'nl')).toBe('Session answers')
     expect(countLabel('foundry', 'x', 'en')).toBe('X')
@@ -121,6 +132,8 @@ describe('count-key catalog', () => {
     expect(countKeyForTable('arcade', 'sudokuDailyResults')).toBe(
       'dailySudokus',
     )
+    expect(countKeyForTable('arcade', 'playerProfiles')).toBe('profile')
+    expect(countKeyForTable('fairway', 'holeNotes')).toBe('holeNotes')
     expect(countKeyForTable('foundry', 'workoutSessions')).toBe(
       'workoutSessions',
     )
