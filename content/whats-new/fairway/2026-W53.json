@@ -1,0 +1,33 @@
+{
+  "week": "2026-W53",
+  "stage": "web",
+  "since": "2026-12-28",
+  "version": "1.1.0",
+  "unreleased": true,
+  "new": [
+    {
+      "id": "2026-W53#1",
+      "title": {
+        "nl": "Welke club pakte je op de tee?",
+        "en": "Which club did you hit off the tee?"
+      },
+      "body": {
+        "nl": "Leg op par 4 en par 5 vast met welke club je afslaat. Statistieken toont per club hoe vaak je de fairway raakt.",
+        "en": "Record the club you tee off with on par 4s and 5s. Stats shows how often you hit the fairway with each club."
+      },
+      "screenshots": []
+    }
+  ],
+  "fixed": [
+    {
+      "id": "2026-W53#2",
+      "nl": "Valt de verbinding een tweede keer weg, dan blijft je ronde gewoon open en speel je verder.",
+      "en": "If the connection drops a second time, your round stays open and you keep playing."
+    },
+    {
+      "id": "2026-W53#3",
+      "nl": "Na lange tijd zonder bereik worden je holes bijgewerkt zonder de app opnieuw te starten. Een afgeronde ronde gaat niet meer open, en een score die elders is aangepast overschrijf je niet.",
+      "en": "After a long time offline, your holes sync without restarting the app. A finished round no longer reopens, and you won't overwrite a score changed elsewhere."
+    }
+  ]
+}

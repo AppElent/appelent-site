@@ -1,0 +1,15 @@
+{
+  "week": "2026-W53",
+  "stage": "web",
+  "since": "2026-12-28",
+  "version": "1.1.0",
+  "unreleased": true,
+  "new": [],
+  "fixed": [
+    {
+      "id": "2026-W53#1",
+      "nl": "Bij elk opgeslagen team in Beat the Clock zie je wie er meespeelde.",
+      "en": "Each saved Beat the Clock team shows who played."
+    }
+  ]
+}
