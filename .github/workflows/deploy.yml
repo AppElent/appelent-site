@@ -7,7 +7,8 @@ name: Deploy
 # A manual "Run workflow" redeploys main the same way; any other ref fails.
 #
 # To roll back, revert on main; never re-run an older run. Each deploy job
-# fails a re-run once main has a newer commit with its own run (APP-1855).
+# fails a re-run once main has a newer commit with its own run (APP-1855), or
+# when GitHub's push-run listing is empty or fails (APP-1916).
 # Runs from before that guard existed have no guard: never re-run them.
 #
 # No Convex backend in phase 1, so no deploy key or `convex deploy`.
@@ -62,8 +63,9 @@ jobs:
           exit 1
 
       # "Re-run jobs" on an older run keeps its older commit, which would put an
-      # older Worker back. Fail a re-run when a newer commit on main has its own
-      # push run of deploy.yml. GitHub starts no run for a push that only
+      # older Worker back. Fail a re-run when GitHub cannot list deploy.yml's push
+      # runs on main, lists none, or lists a newer commit's run; a newer run of
+      # the same commit passes. GitHub starts no run for a push that only
       # touches paths-ignore, so a failed deploy can still be retried after such
       # commits. A first attempt is never blocked. "Re-run failed jobs" can
       # re-run a production job alone, so every job guards itself.
@@ -156,8 +158,9 @@ jobs:
           exit 1
 
       # "Re-run jobs" on an older run keeps its older commit, which would put an
-      # older Worker back. Fail a re-run when a newer commit on main has its own
-      # push run of deploy.yml. GitHub starts no run for a push that only
+      # older Worker back. Fail a re-run when GitHub cannot list deploy.yml's push
+      # runs on main, lists none, or lists a newer commit's run; a newer run of
+      # the same commit passes. GitHub starts no run for a push that only
       # touches paths-ignore, so a failed deploy can still be retried after such
       # commits. A first attempt is never blocked. "Re-run failed jobs" can
       # re-run a production job alone, so every job guards itself.
@@ -262,8 +265,9 @@ jobs:
           exit 1
 
       # "Re-run jobs" on an older run keeps its older commit, which would put an
-      # older Worker back. Fail a re-run when a newer commit on main has its own
-      # push run of deploy.yml. GitHub starts no run for a push that only
+      # older Worker back. Fail a re-run when GitHub cannot list deploy.yml's push
+      # runs on main, lists none, or lists a newer commit's run; a newer run of
+      # the same commit passes. GitHub starts no run for a push that only
       # touches paths-ignore, so a failed deploy can still be retried after such
       # commits. A first attempt is never blocked. "Re-run failed jobs" can
       # re-run a production job alone, so every job guards itself.
@@ -356,8 +360,9 @@ jobs:
           exit 1
 
       # "Re-run jobs" on an older run keeps its older commit, which would put an
-      # older Worker back. Fail a re-run when a newer commit on main has its own
-      # push run of deploy.yml. GitHub starts no run for a push that only
+      # older Worker back. Fail a re-run when GitHub cannot list deploy.yml's push
+      # runs on main, lists none, or lists a newer commit's run; a newer run of
+      # the same commit passes. GitHub starts no run for a push that only
       # touches paths-ignore, so a failed deploy can still be retried after such
       # commits. A first attempt is never blocked. "Re-run failed jobs" can
       # re-run a production job alone, so every job guards itself.
