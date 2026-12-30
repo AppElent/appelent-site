@@ -222,11 +222,13 @@ const counted = (
   read.delete('COUNT_KEYS')
   checkBindings(app, path, name, node, read)
   const found: string[] = []
+  const seen = new Set<string>()
   const take = (expression: ts.Expression) => {
     const value = unwrap(expression)
+    const text = value.getText(source)
     if (ts.isStringLiteralLike(value)) found.push(value.text)
-    else if (!known.includes(value.getText(source)))
-      fail(app, `the count key \`${value.getText(source)}\` in ${name}`, path)
+    else if (known.includes(text)) seen.add(text)
+    else fail(app, `the count key \`${text}\` in ${name}`, path)
   }
   walk(node, (child) => {
     if (ts.isPropertyAssignment(child) && propertyName(child) === 'key')
@@ -245,6 +247,10 @@ const counted = (
     )
       take(child.arguments[0])
   })
+  // Counts built in a helper the handler calls would pass with no keys.
+  for (const expression of known)
+    if (!seen.has(expression))
+      fail(app, `the registry's count keys (\`${expression}\`) in ${name}`, path)
   return found
 }
 

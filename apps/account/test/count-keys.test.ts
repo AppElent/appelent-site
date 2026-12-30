@@ -38,6 +38,7 @@ describe('count-key readers', () => {
       export const summary = query({
         handler: async (ctx) => {
           const counts = [capped('groups', groups.length, false)]
+          for (const { key } of COUNTED) counts.push(capped(key, 0, false))
           return counts
         },
       })`
@@ -212,6 +213,14 @@ describe('count-key readers', () => {
   })
 
   it('fails on a summary handler it cannot follow', () => {
+    const delegated = `
+      export const COUNT_KEYS = [{ table: "rounds", key: "rounds" }];
+      export const summary = query({
+        handler: async (ctx) => buildSummary(ctx),
+      });`
+    expect(() => appSources.fairway.read({ [portal]: delegated })).toThrow(
+      /fairway: cannot read the registry's count keys \(`key`\) in summary/,
+    )
     const gather = `
       export const COUNTED = [{ key: 'recipes', tables: ['recipes'] }]
       export const summary = query({ args: {}, handler: buildSummary })`
