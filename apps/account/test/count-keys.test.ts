@@ -183,6 +183,43 @@ describe('count-key readers', () => {
     ).toThrow(/`other`/)
   })
 
+  it('fails on a key bound outside the registry', () => {
+    const fairway = `
+      export const COUNT_KEYS = [{ table: "rounds", key: "rounds" }];
+      ${fairwaySummary(`
+      const key = "brandNewKey";
+      counts.push({ key, count: 1, more: false });`)}`
+    expect(() => appSources.fairway.read({ [portal]: fairway })).toThrow(
+      /a count key bound as `key` in summary/,
+    )
+    const satisfactory = `
+      const children = ["factories"] as const;
+      export async function summarize() {
+        const counts = [{ key: "games" }];
+        for (const key of ["brandNewKey"]) counts.push({ key });
+        return counts;
+      }`
+    expect(() =>
+      appSources.satisfactory.read({ 'convex/lib/account.ts': satisfactory }),
+    ).toThrow(/bound as `key`/)
+    const reassigned = `
+      export const COUNT_KEYS = [{ table: "rounds", key: "rounds" }];
+      ${fairwaySummary(`
+      let key = "rounds"; key = "brandNewKey";`)}`
+    expect(() => appSources.fairway.read({ [portal]: reassigned })).toThrow(
+      /`key`/,
+    )
+  })
+
+  it('fails on a summary handler it cannot follow', () => {
+    const gather = `
+      export const COUNTED = [{ key: 'recipes', tables: ['recipes'] }]
+      export const summary = query({ args: {}, handler: buildSummary })`
+    expect(() => appSources.gather.read({ [portal]: gather })).toThrow(
+      /gather: cannot read summary/,
+    )
+  })
+
   it('fails when an app’s source no longer has the shape it reads', () => {
     expect(() =>
       appSources.fairway.read({

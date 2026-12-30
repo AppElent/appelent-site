@@ -139,9 +139,61 @@ const counter = (source: ts.SourceFile, name: string) => {
       options && ts.isObjectLiteralExpression(options)
         ? options.properties.find((property) => propertyName(property) === 'handler')
         : undefined
-    return handler
+    if (handler && ts.isMethodDeclaration(handler)) return handler
+    // A handler written elsewhere (`handler: buildSummary`) is not followed.
+    if (
+      handler &&
+      ts.isPropertyAssignment(handler) &&
+      (ts.isArrowFunction(unwrap(handler.initializer)) ||
+        ts.isFunctionExpression(unwrap(handler.initializer)))
+    )
+      return handler.initializer
+    return undefined
   }
   return found
+}
+
+const bindingNames = (name: ts.BindingName): string[] =>
+  ts.isIdentifier(name)
+    ? [name.text]
+    : name.elements.flatMap((element) =>
+        ts.isBindingElement(element) ? bindingNames(element.name) : [],
+      )
+
+/**
+ * The names a known expression reads (`key`, `table`) must come from the
+ * registry: a callback parameter or a `for … of` over a named collection,
+ * never a `const key = '…'` or an assignment, which would hide a new key.
+ */
+const checkBindings = (
+  app: string,
+  path: string,
+  name: string,
+  node: ts.Node,
+  names: Set<string>,
+) => {
+  walk(node, (child) => {
+    if (ts.isVariableDeclaration(child)) {
+      const list = child.parent
+      const loop = list?.parent
+      const fromRegistry =
+        loop &&
+        ts.isForOfStatement(loop) &&
+        loop.initializer === list &&
+        !ts.isArrayLiteralExpression(unwrap(loop.expression))
+      for (const bound of bindingNames(child.name))
+        if (names.has(bound) && !fromRegistry)
+          fail(app, `a count key bound as \`${bound}\` in ${name}`, path)
+    }
+    if (
+      ts.isBinaryExpression(child) &&
+      child.operatorToken.kind >= ts.SyntaxKind.FirstAssignment &&
+      child.operatorToken.kind <= ts.SyntaxKind.LastAssignment &&
+      ts.isIdentifier(child.left) &&
+      names.has(child.left.text)
+    )
+      fail(app, `a count key assigned to \`${child.left.text}\` in ${name}`, path)
+  })
 }
 
 /**
@@ -162,6 +214,13 @@ const counted = (
   const source = parse(path, text)
   const node = counter(source, name)
   if (!node) return fail(app, name, path)
+  const read = new Set<string>()
+  for (const expression of known)
+    walk(parse(path, expression), (child) => {
+      if (ts.isIdentifier(child)) read.add(child.text)
+    })
+  read.delete('COUNT_KEYS')
+  checkBindings(app, path, name, node, read)
   const found: string[] = []
   const take = (expression: ts.Expression) => {
     const value = unwrap(expression)
