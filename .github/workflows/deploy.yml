@@ -26,8 +26,18 @@ on:
   workflow_dispatch:
 
 # Deploys never cancel each other; a newer run queues behind the one in flight.
+# GitHub keeps one waiting run per group and a newer run replaces it (shown as
+# cancelled); the newer run deploys the newer main. A manual run from another
+# ref gets a group of its own, so it never replaces a waiting run for main and
+# then fails at the ref guard, leaving production behind.
+# Expressions compare strings ignoring case: `github.ref_protected` keeps a
+# branch named `Main` out of main's group, since the `main` ruleset protects
+# only the default branch. Two accepted exceptions (APP-2331): without that
+# ruleset (a private GitHub Free repository) main runs stop queueing and can
+# overlap, and a rule protecting a `Main` branch would let its run join
+# main's group again, though it still fails at Guard ref.
 concurrency:
-  group: deploy-staging
+  group: ${{ github.ref == 'refs/heads/main' && github.ref_protected && 'deploy-staging' || format('deploy-staging-refused-{0}', github.run_id) }}
   cancel-in-progress: false
 
 jobs:
@@ -55,12 +65,16 @@ jobs:
       run:
         working-directory: apps/www
     steps:
+      # Only main reaches a deployed environment, also from a manual run.
+      # Expressions compare strings ignoring case, so an `if:` on
+      # github.ref would let a branch named `Main` through: check in the shell.
       - name: Guard ref
-        if: github.ref != 'refs/heads/main'
         working-directory: .
         run: |
-          echo "::error::Deploys run from main only (got ${GITHUB_REF})."
-          exit 1
+          if [ "$GITHUB_REF" != refs/heads/main ]; then
+            echo "::error::Deploys run from main only (got ${GITHUB_REF})."
+            exit 1
+          fi
 
       # "Re-run jobs" on an older run keeps its older commit, which would put an
       # older Worker back. Fail a re-run when GitHub cannot list deploy.yml's push
@@ -150,12 +164,16 @@ jobs:
       run:
         working-directory: apps/www
     steps:
+      # Only main reaches a deployed environment, also from a manual run.
+      # Expressions compare strings ignoring case, so an `if:` on
+      # github.ref would let a branch named `Main` through: check in the shell.
       - name: Guard ref
-        if: github.ref != 'refs/heads/main'
         working-directory: .
         run: |
-          echo "::error::Deploys run from main only (got ${GITHUB_REF})."
-          exit 1
+          if [ "$GITHUB_REF" != refs/heads/main ]; then
+            echo "::error::Deploys run from main only (got ${GITHUB_REF})."
+            exit 1
+          fi
 
       # "Re-run jobs" on an older run keeps its older commit, which would put an
       # older Worker back. Fail a re-run when GitHub cannot list deploy.yml's push
@@ -257,12 +275,16 @@ jobs:
       run:
         working-directory: apps/account
     steps:
+      # Only main reaches a deployed environment, also from a manual run.
+      # Expressions compare strings ignoring case, so an `if:` on
+      # github.ref would let a branch named `Main` through: check in the shell.
       - name: Guard ref
-        if: github.ref != 'refs/heads/main'
         working-directory: .
         run: |
-          echo "::error::Deploys run from main only (got ${GITHUB_REF})."
-          exit 1
+          if [ "$GITHUB_REF" != refs/heads/main ]; then
+            echo "::error::Deploys run from main only (got ${GITHUB_REF})."
+            exit 1
+          fi
 
       # "Re-run jobs" on an older run keeps its older commit, which would put an
       # older Worker back. Fail a re-run when GitHub cannot list deploy.yml's push
@@ -352,12 +374,16 @@ jobs:
       run:
         working-directory: apps/account
     steps:
+      # Only main reaches a deployed environment, also from a manual run.
+      # Expressions compare strings ignoring case, so an `if:` on
+      # github.ref would let a branch named `Main` through: check in the shell.
       - name: Guard ref
-        if: github.ref != 'refs/heads/main'
         working-directory: .
         run: |
-          echo "::error::Deploys run from main only (got ${GITHUB_REF})."
-          exit 1
+          if [ "$GITHUB_REF" != refs/heads/main ]; then
+            echo "::error::Deploys run from main only (got ${GITHUB_REF})."
+            exit 1
+          fi
 
       # "Re-run jobs" on an older run keeps its older commit, which would put an
       # older Worker back. Fail a re-run when GitHub cannot list deploy.yml's push
