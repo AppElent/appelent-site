@@ -62,12 +62,16 @@ const shipped: Record<AppId, string[]> = {
     'drafts',
     'quizSets',
     'dailySudokus',
+    'sudokuInputSettings',
     'profile',
     'friends',
     'blocks',
     'invites',
     'friendCodeTries',
     'inviteSends',
+    'pushDevices',
+    'notificationSettings',
+    'notificationSends',
   ],
   archstudio: [
     'dependencies',
@@ -129,6 +133,22 @@ describe('count-key catalog', () => {
     }
   })
 
+  it('labels Arcade Club’s Sudoku input and push data in Dutch and English', () => {
+    const labels = {
+      sudokuInputSettings: [
+        'Sudoku-invoerinstellingen',
+        'Sudoku input settings',
+      ],
+      pushDevices: ['Apparaten voor meldingen', 'Push devices'],
+      notificationSettings: ['Meldingsinstellingen', 'Notification settings'],
+      notificationSends: ['Verstuurde meldingen', 'Notifications sent'],
+    }
+    for (const [key, [nl, en]] of Object.entries(labels)) {
+      expect(countLabel('arcade', key, 'nl')).toBe(nl)
+      expect(countLabel('arcade', key, 'en')).toBe(en)
+    }
+  })
+
   it('labels Fairway’s hole notes in Dutch and English', () => {
     expect(countLabel('fairway', 'holeNotes', 'nl')).toBe('Holenotities')
     expect(countLabel('fairway', 'holeNotes', 'en')).toBe('Hole notes')
@@ -160,6 +180,14 @@ describe('count-key catalog', () => {
     expect(countKeyForTable('arcade', 'playerProfiles')).toBe('profile')
     expect(countKeyForTable('arcade', 'friendLinks')).toBe('friends')
     expect(countKeyForTable('arcade', 'roomInvites')).toBe('invites')
+    expect(countKeyForTable('arcade', 'pushTokens')).toBe('pushDevices')
+    expect(countKeyForTable('arcade', 'pushSettings')).toBe(
+      'notificationSettings',
+    )
+    expect(countKeyForTable('arcade', 'pushSends')).toBe('notificationSends')
+    expect(countKeyForTable('arcade', 'sudokuInputSettings')).toBe(
+      'sudokuInputSettings',
+    )
     expect(countKeyForTable('fairway', 'holeNotes')).toBe('holeNotes')
     expect(countKeyForTable('foundry', 'workoutSessions')).toBe(
       'workoutSessions',
