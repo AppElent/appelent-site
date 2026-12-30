@@ -8,6 +8,7 @@
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
+    "check:labels": "vitest run --config vitest.labels.config.ts",
     "smoke": "node scripts/smoke.ts",
     "deploy:staging": "node scripts/env.mjs exec staging --only github -- sh -c \"CLOUDFLARE_ENV=staging pnpm build && node scripts/guard-worker.ts appelent-account-staging && pnpm exec wrangler deploy\"",
     "deploy:production": "node scripts/env.mjs exec production --only github -- sh -c \"pnpm build && node scripts/guard-worker.ts appelent-account && pnpm exec wrangler deploy\"",

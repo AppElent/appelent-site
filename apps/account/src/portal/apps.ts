@@ -134,6 +134,7 @@ export const apps: Record<AppId, AppInfo> = {
     labels: {
       workoutSessions: { nl: 'Trainingen', en: 'Workouts' },
       routines: { nl: 'Schema’s', en: 'Routines' },
+      trainingRotations: { nl: 'Trainingsrotaties', en: 'Training rotations' },
       sets: { nl: 'Sets', en: 'Sets' },
       oneRepMaxes: { nl: '1RM-records', en: 'One-rep maxes' },
       bodyMetrics: { nl: 'Lichaamsmetingen', en: 'Body measurements' },
@@ -145,7 +146,12 @@ export const apps: Record<AppId, AppInfo> = {
         nl: 'Loop- en fietsgegevens',
         en: 'Run and ride details',
       },
+      enduranceGoals: { nl: 'Afstandsdoelen', en: 'Distance goals' },
       nutritionDiaryEntries: { nl: 'Voedingsregels', en: 'Food diary entries' },
+      nutritionDayExclusions: {
+        nl: 'Onvolledige voedingsdagen',
+        en: 'Incomplete food days',
+      },
       nutritionGoals: { nl: 'Voedingsdoelen', en: 'Nutrition goals' },
       nutritionGoalVersions: {
         nl: 'Eerdere voedingsdoelen',
@@ -183,6 +189,15 @@ export const apps: Record<AppId, AppInfo> = {
       courseSuggestions: { nl: 'Baansuggesties', en: 'Course suggestions' },
       settings: { nl: 'Instellingen', en: 'Settings' },
       holeNotes: { nl: 'Holenotities', en: 'Hole notes' },
+      clubDistanceChanges: {
+        nl: 'Wijzigingen in clubafstanden',
+        en: 'Club distance changes',
+      },
+      suggestionPhotos: {
+        nl: 'Foto’s bij baansuggesties',
+        en: 'Course suggestion photos',
+      },
+      competitions: { nl: 'Competities', en: 'Competitions' },
     },
     tableKeys: { courses: 'courseCopies', userSettings: 'settings' },
     photoTables: ['suggestionPhotos'],
