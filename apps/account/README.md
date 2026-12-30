@@ -46,6 +46,26 @@ In this folder:
 - `node scripts/guard-worker.ts <worker>` after a build: fails on a wrong Worker name or on any
   route other than that Worker's own custom domain.
 
+### Portal label check
+
+The portal owns the labels for each app's `summary.counts` keys (`labels` in
+`src/portal/apps.ts`); a key without one shows as English words. The **Portal labels** workflow
+(`.github/workflows/portal-labels.yml`, APP-2357) runs daily at 06:17 UTC and on demand
+("Run workflow"): `pnpm check:labels` reads each app's count keys from its public `main` on GitHub
+(`scripts/lib/count-keys.ts` knows where each app keeps them) and fails naming every
+`<app>: <key>` without a Dutch and English label. It never runs on pull requests, so another
+repository's state cannot block a PR here.
+
+When it fails:
+
+- **`<app>: <key>`**: the app added a count key. Add `nl` and `en` labels for it to that app's
+  `labels` in `src/portal/apps.ts` and the key to `shipped` in `test/catalog.test.ts`, in one PR
+  here (`app:account`). Run `pnpm check:labels` to confirm.
+- **`<app>: cannot read … in <path>`**: the app moved or reshaped its count keys. Update that app's
+  reader in `scripts/lib/count-keys.ts` and its fixture in `test/count-keys.test.ts`.
+- **HTTP errors**: GitHub or the repository was unreachable or renamed; re-run, or fix the repo or
+  path in `scripts/lib/count-keys.ts`.
+
 ### Fake apps in development
 
 Until each app ships `convex/accountPortal.ts` (APP-482), `pnpm dev` can use fake app clients with

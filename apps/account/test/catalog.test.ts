@@ -31,6 +31,7 @@ const shipped: Record<AppId, string[]> = {
   foundry: [
     'workoutSessions',
     'routines',
+    'trainingRotations',
     'sets',
     'oneRepMaxes',
     'bodyMetrics',
@@ -39,7 +40,9 @@ const shipped: Record<AppId, string[]> = {
     'exercises',
     'activities',
     'enduranceActivityDetails',
+    'enduranceGoals',
     'nutritionDiaryEntries',
+    'nutritionDayExclusions',
     'nutritionGoals',
     'nutritionGoalVersions',
     'nutritionGoalPreferences',
@@ -56,6 +59,9 @@ const shipped: Record<AppId, string[]> = {
     'courseSuggestions',
     'settings',
     'holeNotes',
+    'clubDistanceChanges',
+    'suggestionPhotos',
+    'competitions',
   ],
   arcade: [
     'gameSeats',

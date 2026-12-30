@@ -1,0 +1,28 @@
+name: Portal labels
+# APP-2357: every count key an app's main can send (gather, workouts, golf-app,
+# games, archstudio, satisfactory; all public) has a Dutch and English label in
+# apps/account/src/portal/apps.ts. It reads the apps' main from GitHub, so it
+# runs daily and on demand, never on pull requests: another repository's state
+# never blocks a PR here. A red run names each app and key; what to do is in
+# apps/account/README.md ("Portal label check").
+on:
+  schedule:
+    - cron: "17 6 * * *"
+  workflow_dispatch:
+concurrency:
+  group: portal-labels
+  cancel-in-progress: true
+jobs:
+  labels:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions: { contents: read }
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with: { node-version: 22, cache: pnpm }
+      - run: pnpm install --frozen-lockfile
+      - name: Count keys without a portal label
+        working-directory: apps/account
+        run: pnpm check:labels
