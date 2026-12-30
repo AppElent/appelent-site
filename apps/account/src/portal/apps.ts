@@ -202,6 +202,10 @@ export const apps: Record<AppId, AppInfo> = {
       drafts: { nl: 'Concepten', en: 'Drafts' },
       quizSets: { nl: 'Quizsets', en: 'Quiz sets' },
       dailySudokus: { nl: 'Dagelijkse sudoku’s', en: 'Daily Sudokus' },
+      sudokuInputSettings: {
+        nl: 'Sudoku-invoerinstellingen',
+        en: 'Sudoku input settings',
+      },
       profile: { nl: 'Profiel', en: 'Profile' },
       friends: { nl: 'Vrienden', en: 'Friends' },
       blocks: { nl: 'Geblokkeerde spelers', en: 'Blocked players' },
@@ -211,6 +215,15 @@ export const apps: Record<AppId, AppInfo> = {
         en: 'Friend code attempts',
       },
       inviteSends: { nl: 'Verstuurde uitnodigingen', en: 'Invites sent' },
+      pushDevices: { nl: 'Apparaten voor meldingen', en: 'Push devices' },
+      notificationSettings: {
+        nl: 'Meldingsinstellingen',
+        en: 'Notification settings',
+      },
+      notificationSends: {
+        nl: 'Verstuurde meldingen',
+        en: 'Notifications sent',
+      },
     },
     tableKeys: {
       sessionParticipants: 'gameSeats',
@@ -219,6 +232,9 @@ export const apps: Record<AppId, AppInfo> = {
       playerProfiles: 'profile',
       friendLinks: 'friends',
       roomInvites: 'invites',
+      pushTokens: 'pushDevices',
+      pushSettings: 'notificationSettings',
+      pushSends: 'notificationSends',
     },
     note: {
       nl: 'Je krijgt je spellen en scores als JSON.',
