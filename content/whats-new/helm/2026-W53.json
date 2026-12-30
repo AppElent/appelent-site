@@ -1,0 +1,20 @@
+{
+  "week": "2026-W53",
+  "stage": "web",
+  "since": "2026-12-29",
+  "version": "0.2.0",
+  "unreleased": true,
+  "new": [],
+  "fixed": [
+    {
+      "id": "2026-W53#1",
+      "nl": "Vraagt Linear je even te wachten, dan zegt Helm dat ook, in plaats van dat Linear niet antwoordt.",
+      "en": "When Linear asks you to wait, Helm says so instead of saying Linear is not responding."
+    },
+    {
+      "id": "2026-W53#2",
+      "nl": "Een herhaald antwoord op een aanpassing houdt het sluiten of verplaatsen van een item niet meer op.",
+      "en": "A repeated answer to an edit no longer holds up closing or moving an item."
+    }
+  ]
+}

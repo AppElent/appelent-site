@@ -1,7 +1,7 @@
 {
   "week": "2026-W53",
   "stage": "web",
-  "since": "2026-12-28",
+  "since": "2026-12-29",
   "version": "1.1.0",
   "unreleased": true,
   "new": [],
@@ -10,6 +10,21 @@
       "id": "2026-W53#1",
       "nl": "Lichaam en je records blijven bereikbaar, ook met heel veel metingen. Lange lijsten laden per pagina.",
       "en": "Body and your records stay available, even with lots of entries. Long lists load page by page."
+    },
+    {
+      "id": "2026-W53#2",
+      "nl": "De weekcheck laat zien dat je gewicht van vandaag is opgeslagen en dat het vanaf morgen meetelt.",
+      "en": "The weekly check-in shows that today's weight is saved and that it counts from tomorrow."
+    },
+    {
+      "id": "2026-W53#3",
+      "nl": "Een oefening die je toevoegt voordat je vorige keer geladen is, krijgt toch het schema dat je daarna laat maken.",
+      "en": "An exercise added before last time's results load still picks up a plan you have made for you afterwards."
+    },
+    {
+      "id": "2026-W53#4",
+      "nl": "Je activiteiten blijven laden, ook na een training met heel veel sets.",
+      "en": "Your activities keep loading, even after a workout with a huge number of sets."
     }
   ]
 }

@@ -1,15 +1,82 @@
 {
   "week": "2026-W53",
   "stage": "web",
-  "since": "2026-12-28",
+  "since": "2026-12-29",
   "version": "1.1.0",
   "unreleased": true,
-  "new": [],
+  "new": [
+    {
+      "id": "2026-W53#2",
+      "title": {
+        "nl": "Kijk mee waar het nummer komt",
+        "en": "Watch where the song goes"
+      },
+      "body": {
+        "nl": "Plaatst iemand in Music Timeline een nummer, dan zie je live welk plekje die overweegt en wanneer de keuze vastligt.",
+        "en": "While someone places a song in Music Timeline, you see live which spot they are considering, and when they lock it in."
+      },
+      "screenshots": [
+        {
+          "file": "2026-w53-spectator-gap.webp",
+          "width": 840,
+          "height": 416,
+          "alt": {
+            "nl": "Music Timeline met een gestippeld vak naast een kaart: hier kijkt de speler",
+            "en": "Music Timeline with a dashed slot next to a card: the player is looking here"
+          }
+        }
+      ]
+    },
+    {
+      "id": "2026-W53#3",
+      "title": {
+        "nl": "Backgammon met verdubbelingskubus",
+        "en": "Backgammon with a doubling cube"
+      },
+      "body": {
+        "nl": "Zet voor een potje de verdubbelingskubus aan en verhoog de inzet tijdens het spel. Op web en telefoon, tegen de computer of online.",
+        "en": "Switch on the doubling cube for a game and raise the stakes mid-game. On web and phone, against the computer or online."
+      },
+      "screenshots": []
+    },
+    {
+      "id": "2026-W53#4",
+      "title": {
+        "nl": "Vrienden toevoegen met een QR-code",
+        "en": "Add friends with a QR code"
+      },
+      "body": {
+        "nl": "Laat je eigen QR-code zien of scan die van een vriend met je telefoon. In je vriendenlijst zie je wanneer je aan de beurt bent in een gedeeld spel.",
+        "en": "Show your own QR code or scan a friend's with your phone. Your friends list shows when it's your turn in a shared game."
+      },
+      "screenshots": []
+    }
+  ],
   "fixed": [
     {
       "id": "2026-W53#1",
       "nl": "Bij elk opgeslagen team in Beat the Clock zie je wie er meespeelde.",
       "en": "Each saved Beat the Clock team shows who played."
+    },
+    {
+      "id": "2026-W53#5",
+      "nl": "Je profiel staat bij het openen van de app meteen klaar, nog voordat de verbinding er is.",
+      "en": "Your profile shows right away when you open the app, before the connection is back."
+    },
+    {
+      "id": "2026-W53#6",
+      "nl": "Plak je de link van een vriend in het codeveld, dan vult de code zich in. Een te lange code verplaatst de cursor niet meer.",
+      "en": "Paste a friend's link into the code field and the code fills in. A code that's too long no longer moves the cursor."
+    },
+    {
+      "id": "2026-W53#7",
+      "nl": "In je vriendenlijst zie je nu ook kamers van Live Quiz, Signal Words, Bluff Dice, Chess, Connect Four en Backgammon.",
+      "en": "Your friends list now also shows rooms in Live Quiz, Signal Words, Bluff Dice, Chess, Connect Four and Backgammon."
+    },
+    {
+      "id": "2026-W53#8",
+      "nl": "Als gast sluit je je kamer of log je in vanuit de lobby. Op de telefoon blijft Beurt beëindigen bereikbaar.",
+      "en": "As a guest host you can close your room or sign in from the lobby. On the phone, End turn early stays in reach."
     }
   ]
 }
