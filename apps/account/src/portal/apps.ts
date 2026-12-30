@@ -197,7 +197,7 @@ export const apps: Record<AppId, AppInfo> = {
         nl: 'Foto’s bij baansuggesties',
         en: 'Course suggestion photos',
       },
-      competitions: { nl: 'Competities', en: 'Competitions' },
+      competitions: { nl: 'Wedstrijden', en: 'Competitions' },
     },
     tableKeys: { courses: 'courseCopies', userSettings: 'settings' },
     photoTables: ['suggestionPhotos'],

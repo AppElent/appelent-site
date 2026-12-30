@@ -2,7 +2,10 @@
 // so the label check (`test/live/portal-labels.live.ts`, APP-2357) can list
 // keys that have no portal label. Each app builds its keys differently; every
 // reader parses one known shape with the TypeScript AST and throws when that
-// shape is gone, so a refactor in an app fails the check instead of passing it.
+// shape is gone. It also checks every key the app's `summary` builds: a
+// literal is a key, the registry's expression is known, and anything else
+// fails. What it cannot see is a registry the app consumes in a new way while
+// keeping the same expression; the app's own tests cover its registry.
 import ts from 'typescript'
 import type { AppId } from '../../src/portal/apps.ts'
 
@@ -115,135 +118,189 @@ const objectEntries = (
   })
 }
 
-/** String literals given as `key: '…'` or as the first argument of `call(…)`. */
-const literalsIn = (node: ts.Node, call?: string) => {
-  const found: string[] = []
-  walk(node, (child) => {
-    if (
-      ts.isPropertyAssignment(child) &&
-      propertyName(child) === 'key' &&
-      ts.isStringLiteralLike(unwrap(child.initializer))
+/** The function named `name`, or the handler of `const name = query({ … })`. */
+const counter = (source: ts.SourceFile, name: string) => {
+  let found: ts.Node | undefined
+  walk(source, (node) => {
+    if (found) return
+    if (ts.isFunctionDeclaration(node) && node.name?.text === name) found = node
+    else if (
+      ts.isVariableDeclaration(node) &&
+      ts.isIdentifier(node.name) &&
+      node.name.text === name &&
+      node.initializer
     )
-      found.push((unwrap(child.initializer) as ts.StringLiteralLike).text)
-    if (
+      found = node.initializer
+  })
+  // `query({ args, returns, handler })`: only the handler builds counts.
+  if (found && ts.isCallExpression(found)) {
+    const options = found.arguments[0] && unwrap(found.arguments[0])
+    const handler =
+      options && ts.isObjectLiteralExpression(options)
+        ? options.properties.find((property) => propertyName(property) === 'handler')
+        : undefined
+    return handler
+  }
+  return found
+}
+
+/**
+ * Every count key `name` builds itself. Each `key` property (and, with
+ * `call`, each first argument of `call(…)`) is either a string literal, which
+ * is a key, or exactly one of `known`: the expression that sends the keys of
+ * the app's registry. Anything else fails, so a new key the reader cannot
+ * follow never passes silently.
+ */
+const counted = (
+  app: string,
+  path: string,
+  text: string,
+  name: string,
+  known: string[],
+  call?: string,
+) => {
+  const source = parse(path, text)
+  const node = counter(source, name)
+  if (!node) return fail(app, name, path)
+  const found: string[] = []
+  const take = (expression: ts.Expression) => {
+    const value = unwrap(expression)
+    if (ts.isStringLiteralLike(value)) found.push(value.text)
+    else if (!known.includes(value.getText(source)))
+      fail(app, `the count key \`${value.getText(source)}\` in ${name}`, path)
+  }
+  walk(node, (child) => {
+    if (ts.isPropertyAssignment(child) && propertyName(child) === 'key')
+      take(child.initializer)
+    else if (
+      ts.isShorthandPropertyAssignment(child) &&
+      child.name.text === 'key'
+    )
+      take(child.name)
+    else if (
       call &&
       ts.isCallExpression(child) &&
       ts.isIdentifier(child.expression) &&
       child.expression.text === call &&
-      child.arguments[0] &&
-      ts.isStringLiteralLike(child.arguments[0])
+      child.arguments[0]
     )
-      found.push(child.arguments[0].text)
+      take(child.arguments[0])
   })
   return found
 }
 
 const portal = 'convex/accountPortal.ts'
+const planner = 'convex/lib/account.ts'
 
 export const appSources: Record<AppId, AppSource> = {
-  // `capped('groups', …)` first, then one key per `COUNTED` entry.
+  // `capped('groups', …)` first, then `capped(key, …)` per `COUNTED` entry.
   gather: {
     repo: 'gather',
     files: [portal],
     read: (files) => {
       const text = files[portal] ?? ''
-      const summary = variable(parse(portal, text), 'summary')
-      const direct = summary ? literalsIn(summary, 'capped') : []
-      return nonEmpty('gather', 'capped(…) in summary', portal, direct).concat(
+      return counted('gather', portal, text, 'summary', ['key'], 'capped').concat(
         arrayKeys('gather', portal, text, 'COUNTED'),
       )
     },
   },
-  // One key per `sources` table the export reads (no `export: false`).
+  // One key per `exportTables` entry: the `sources` tables without
+  // `export: false`.
   foundry: {
     repo: 'workouts',
-    files: ['convex/lib/personalData.ts'],
+    files: [portal, 'convex/lib/personalData.ts'],
     read: (files) => {
       const path = 'convex/lib/personalData.ts'
-      return nonEmpty(
-        'foundry',
-        'exported tables in sources',
-        path,
-        objectEntries('foundry', path, files[path] ?? '', 'sources')
-          .filter(({ value }) => {
-            if (!ts.isObjectLiteralExpression(value)) return true
-            return !value.properties.some(
-              (property) =>
-                ts.isPropertyAssignment(property) &&
-                propertyName(property) === 'export' &&
-                property.initializer.kind === ts.SyntaxKind.FalseKeyword,
-            )
-          })
-          .map(({ name }) => name),
+      const registry = objectEntries('foundry', path, files[path] ?? '', 'sources')
+        .filter(({ value }) => {
+          if (!ts.isObjectLiteralExpression(value)) return true
+          return !value.properties.some(
+            (property) =>
+              ts.isPropertyAssignment(property) &&
+              propertyName(property) === 'export' &&
+              property.initializer.kind === ts.SyntaxKind.FalseKeyword,
+          )
+        })
+        .map(({ name }) => name)
+      return counted('foundry', portal, files[portal] ?? '', 'summary', [
+        'key',
+      ]).concat(
+        nonEmpty('foundry', 'exported tables in sources', path, registry),
       )
     },
   },
   fairway: {
     repo: 'golf-app',
     files: [portal],
-    read: (files) => arrayKeys('fairway', portal, files[portal] ?? '', 'COUNT_KEYS'),
+    read: (files) => {
+      const text = files[portal] ?? ''
+      return counted('fairway', portal, text, 'summary', ['key']).concat(
+        arrayKeys('fairway', portal, text, 'COUNT_KEYS'),
+      )
+    },
   },
   // The values of `COUNT_KEYS` (table → key). An owner table without an
-  // entry would send its table name, but games' own `accountPortal.test.ts`
-  // fails until every owner table has one.
+  // entry would send its table name (`?? table`); games' own
+  // `accountPortal.test.ts` fails until every owner table has one, so this
+  // check leaves that case to it.
   arcade: {
     repo: 'games',
     files: [portal],
-    read: (files) =>
-      nonEmpty(
-        'arcade',
-        'COUNT_KEYS',
-        portal,
-        objectEntries('arcade', portal, files[portal] ?? '', 'COUNT_KEYS').map(
-          ({ value }) =>
+    read: (files) => {
+      const text = files[portal] ?? ''
+      return counted('arcade', portal, text, 'summary', [
+        'COUNT_KEYS[table] ?? table',
+      ]).concat(
+        nonEmpty(
+          'arcade',
+          'COUNT_KEYS',
+          portal,
+          objectEntries('arcade', portal, text, 'COUNT_KEYS').map(({ value }) =>
             ts.isStringLiteralLike(value)
               ? value.text
               : fail('arcade', 'a literal value in COUNT_KEYS', portal),
-        ),
-      ),
-  },
-  // Every table in `registry` is counted under its own name.
-  archstudio: {
-    repo: 'archstudio',
-    files: ['convex/lib/account.ts'],
-    read: (files) => {
-      const path = 'convex/lib/account.ts'
-      return nonEmpty(
-        'archstudio',
-        'registry',
-        path,
-        objectEntries('archstudio', path, files[path] ?? '', 'registry').map(
-          ({ name }) => name,
+          ),
         ),
       )
     },
   },
-  // The literal `key:` entries in `summarize`, then one per `children` table.
+  // Every table in `registry` is counted under its own name.
+  archstudio: {
+    repo: 'archstudio',
+    files: [planner],
+    read: (files) => {
+      const text = files[planner] ?? ''
+      return counted('archstudio', planner, text, 'summarize', ['key']).concat(
+        nonEmpty(
+          'archstudio',
+          'registry',
+          planner,
+          objectEntries('archstudio', planner, text, 'registry').map(
+            ({ name }) => name,
+          ),
+        ),
+      )
+    },
+  },
+  // The literal keys in `summarize`, then one per `children` table.
   satisfactory: {
     repo: 'satisfactory',
-    files: ['convex/lib/account.ts'],
+    files: [planner],
     read: (files) => {
-      const path = 'convex/lib/account.ts'
-      const source = parse(path, files[path] ?? '')
-      let summarize: ts.FunctionDeclaration | undefined
-      walk(source, (node) => {
-        if (ts.isFunctionDeclaration(node) && node.name?.text === 'summarize')
-          summarize = node
-      })
-      if (!summarize) return fail('satisfactory', 'summarize', path)
-      const children = variable(source, 'children')
+      const text = files[planner] ?? ''
+      const children = variable(parse(planner, text), 'children')
       if (!children || !ts.isArrayLiteralExpression(children))
-        return fail('satisfactory', 'the array children', path)
+        return fail('satisfactory', 'the array children', planner)
       return nonEmpty(
         'satisfactory',
-        'key: literals in summarize',
-        path,
-        literalsIn(summarize),
+        'literal keys in summarize',
+        planner,
+        counted('satisfactory', planner, text, 'summarize', ['key']),
       ).concat(
         children.elements.map((element) =>
           ts.isStringLiteralLike(element)
             ? element.text
-            : fail('satisfactory', 'a literal in children', path),
+            : fail('satisfactory', 'a literal in children', planner),
         ),
       )
     },

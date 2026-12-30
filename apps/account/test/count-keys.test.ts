@@ -6,6 +6,28 @@ import { apps } from '../src/portal/apps.ts'
 
 const portal = 'convex/accountPortal.ts'
 
+// The summary each reader expects, as the apps write it on main.
+const fairwaySummary = (extra = '') => `
+  export const summary = query({
+    args: {},
+    returns: v.object({ key: v.string() }),
+    handler: async (ctx) => {
+      const counts = await Promise.all(
+        COUNT_KEYS.map(async ({ table, key }) => ({ key, count: 0, more: false })),
+      );${extra}
+      return counts;
+    },
+  });`
+const arcadeSummary = `
+  export const summary = query({
+    handler: async (ctx) =>
+      ownerRows(ctx.db, userId).map(([table]) => ({
+        key: COUNT_KEYS[table] ?? table,
+        count: 0,
+        more: false,
+      })),
+  });`
+
 describe('count-key readers', () => {
   it('reads Gather’s groups key and COUNTED keys', () => {
     const text = `
@@ -34,10 +56,14 @@ describe('count-key readers', () => {
         workoutSessions: { read: (db, u) => db.query('workoutSessions') },
         enduranceGoals: { read: (db, u) => db.query('enduranceGoals') },
       } as const;`
-    expect(appSources.foundry.read({ [path]: text })).toEqual([
-      'workoutSessions',
-      'enduranceGoals',
-    ])
+    const summary = `
+      export const summary = query({
+        handler: async (ctx) =>
+          exportTables.map(async (key) => ({ key, count: 0, more: false })),
+      });`
+    expect(
+      appSources.foundry.read({ [path]: text, [portal]: summary }),
+    ).toEqual(['workoutSessions', 'enduranceGoals'])
   })
 
   it('reads Fairway’s COUNT_KEYS keys', () => {
@@ -45,7 +71,7 @@ describe('count-key readers', () => {
       export const COUNT_KEYS: readonly { table: TableNames; key: string }[] = [
         { table: "rounds", key: "rounds" },
         { table: "courses", key: "courseCopies" },
-      ];`
+      ];${fairwaySummary()}`
     expect(appSources.fairway.read({ [portal]: text })).toEqual([
       'rounds',
       'courseCopies',
@@ -57,7 +83,7 @@ describe('count-key readers', () => {
       export const COUNT_KEYS: Partial<Record<TableNames, string>> = {
         sessionParticipants: "gameSeats",
         pushTokens: "pushDevices",
-      };`
+      };${arcadeSummary}`
     expect(appSources.arcade.read({ [portal]: text })).toEqual([
       'gameSeats',
       'pushDevices',
@@ -70,7 +96,13 @@ describe('count-key readers', () => {
       const registry = {
         items: "by_user",
         aiUsage: "by_user",
-      } satisfies Record<TableNames, "by_user">;`
+      } satisfies Record<TableNames, "by_user">;
+      const tables = Object.keys(registry);
+      export async function summarize(ctx, userId) {
+        const counts = [];
+        for (const key of tables) counts.push({ key, count: 0, more: false });
+        return counts;
+      }`
     expect(appSources.archstudio.read({ [path]: text })).toEqual([
       'items',
       'aiUsage',
@@ -97,14 +129,70 @@ describe('count-key readers', () => {
     ])
   })
 
+  it('reads a new literal key the summary sends besides its registry', () => {
+    const text = `
+      export const COUNT_KEYS = [{ table: "rounds", key: "rounds" }];
+      ${fairwaySummary(`
+      counts.push({ key: "brandNewKey", count: 1, more: false });`)}`
+    expect(appSources.fairway.read({ [portal]: text })).toEqual([
+      'brandNewKey',
+      'rounds',
+    ])
+  })
+
+  it('reads a new capped key in Gather’s summary, through casts', () => {
+    const text = `
+      export const COUNTED = [{ key: 'recipes', tables: ['recipes'] }]
+      export const summary = query({
+        handler: async () => [
+          capped('groups', 1, false),
+          capped('brandNewKey' as const, 1, false),
+          ...COUNTED.map(({ key }) => capped(key, 0, false)),
+        ],
+      })`
+    expect(appSources.gather.read({ [portal]: text })).toEqual([
+      'groups',
+      'brandNewKey',
+      'recipes',
+    ])
+  })
+
+  it('fails on a count key the summary builds in a way it cannot follow', () => {
+    const fairway = `
+      export const COUNT_KEYS = [{ table: "rounds", key: "rounds" }];
+      ${fairwaySummary(`
+      counts.push({ key: NEW_KEY, count: 1, more: false });`)}`
+    expect(() => appSources.fairway.read({ [portal]: fairway })).toThrow(
+      /fairway: cannot read the count key `NEW_KEY` in summary/,
+    )
+    const gather = `
+      export const COUNTED = [{ key: 'recipes', tables: ['recipes'] }]
+      export const summary = query({
+        handler: async () => [capped(groupKey, 1, false)],
+      })`
+    expect(() => appSources.gather.read({ [portal]: gather })).toThrow(
+      /`groupKey`/,
+    )
+    const satisfactory = `
+      const children = ["factories"] as const;
+      export async function summarize() {
+        return [{ key: "games" }, { key: other }];
+      }`
+    expect(() =>
+      appSources.satisfactory.read({ 'convex/lib/account.ts': satisfactory }),
+    ).toThrow(/`other`/)
+  })
+
   it('fails when an app’s source no longer has the shape it reads', () => {
     expect(() =>
-      appSources.fairway.read({ [portal]: 'export const KEYS = []' }),
+      appSources.fairway.read({
+        [portal]: `export const KEYS = []${fairwaySummary()}`,
+      }),
     ).toThrow(/fairway: cannot read the array COUNT_KEYS/)
     expect(() => appSources.arcade.read({ [portal]: '' })).toThrow(/arcade/)
     expect(() =>
       appSources.arcade.read({
-        [portal]: 'export const COUNT_KEYS = { a: KEY }',
+        [portal]: `export const COUNT_KEYS = { a: KEY }${arcadeSummary}`,
       }),
     ).toThrow(/a literal value in COUNT_KEYS/)
   })
@@ -116,7 +204,7 @@ describe('unlabelled', () => {
       export const COUNT_KEYS = {
         sessionParticipants: "gameSeats",
         newTable: "brandNewKey",
-      };`
+      };${arcadeSummary}`
     const keys = appSources.arcade.read({ [portal]: text })
     expect(unlabelled(keys, apps.arcade.labels)).toEqual(['brandNewKey'])
   })
