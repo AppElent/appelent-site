@@ -1,10 +1,23 @@
 {
   "week": "2026-W53",
   "stage": "web",
-  "since": "2026-12-29",
+  "since": "2026-12-30",
   "version": "1.1.0",
   "unreleased": true,
-  "new": [],
+  "new": [
+    {
+      "id": "2026-W53#5",
+      "title": {
+        "nl": "Je rotatie op het web en je horloge",
+        "en": "Your rotation on the web and watch"
+      },
+      "body": {
+        "nl": "Op het web tonen Home en Trainen welke routine de volgende is in je rotatie. Start of sla hem daar over, en stel je rotatie in of zet hem in een andere volgorde. Je horloge laat zien welke stap de volgende is.",
+        "en": "On the web, Home and Train show the next routine in your rotation. Start or skip it there, and set up or reorder your rotation. Your watch shows which step is next."
+      },
+      "screenshots": []
+    }
+  ],
   "fixed": [
     {
       "id": "2026-W53#1",
@@ -25,6 +38,26 @@
       "id": "2026-W53#4",
       "nl": "Je activiteiten blijven laden, ook na een training met heel veel sets.",
       "en": "Your activities keep loading, even after a workout with a huge number of sets."
+    },
+    {
+      "id": "2026-W53#6",
+      "nl": "Overslaan slaat alleen de routine over die je ziet, ook als je rotatie op een ander apparaat is veranderd. Een volle rotatie van 20 routines zegt dat ook.",
+      "en": "Skip only skips the routine you see, even if your rotation changed on another device. A full rotation of 20 routines says so."
+    },
+    {
+      "id": "2026-W53#7",
+      "nl": "Voortgang houdt een set van laat op zondag in zijn eigen week, ook als de klok wordt verzet.",
+      "en": "Progress keeps a late Sunday set in its own week, even when the clocks change."
+    },
+    {
+      "id": "2026-W53#8",
+      "nl": "Het weekvolume van een oefening telt alleen afgeronde trainingen, net als de 1RM-trend.",
+      "en": "An exercise's weekly volume counts only completed sessions, like the 1RM trend."
+    },
+    {
+      "id": "2026-W53#9",
+      "nl": "Je geschiedenis blijft laden, ook met heel lange WOD-notities of grote trainingsplannen. Een training heeft nu maximaal 100 oefeningen en 500 geplande sets.",
+      "en": "Your history keeps loading, even with very long WOD notes or large session plans. A session now holds at most 100 exercises and 500 planned sets."
     }
   ]
 }

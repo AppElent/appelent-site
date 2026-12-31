@@ -1,7 +1,7 @@
 {
   "week": "2026-W53",
   "stage": "web",
-  "since": "2026-12-28",
+  "since": "2026-12-30",
   "version": "1.1.0",
   "unreleased": true,
   "new": [
@@ -28,6 +28,16 @@
       "id": "2026-W53#3",
       "nl": "Na lange tijd zonder bereik worden je holes bijgewerkt zonder de app opnieuw te starten. Een afgeronde ronde gaat niet meer open, en een score die elders is aangepast overschrijf je niet.",
       "en": "After a long time offline, your holes sync without restarting the app. A finished round no longer reopens, and you won't overwrite a score changed elsewhere."
+    },
+    {
+      "id": "2026-W53#4",
+      "nl": "De keuze voor de club bij afslag op de scorekaart heeft nu een label. De club begint bij je gemarkeerde afslag op de hole, anders bij de langste club uit je tas. Gekoppelde assistenten kunnen de club ook lezen en invullen.",
+      "en": "The tee club picker on the score sheet now has a label. It starts from your tee shot marked on the hole, otherwise the longest club in your bag. Connected assistants can read and fill in the tee club too."
+    },
+    {
+      "id": "2026-W53#5",
+      "nl": "Fairways per club bij afslag telt alleen clubs die je zelf koos, en een hernoemde club blijft één rij.",
+      "en": "Fairways per tee club counts only clubs you chose, and a renamed club stays one row."
     }
   ]
 }

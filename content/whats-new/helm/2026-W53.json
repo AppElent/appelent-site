@@ -15,6 +15,16 @@
       "id": "2026-W53#2",
       "nl": "Een herhaald antwoord op een aanpassing houdt het sluiten of verplaatsen van een item niet meer op.",
       "en": "A repeated answer to an edit no longer holds up closing or moving an item."
+    },
+    {
+      "id": "2026-W53#3",
+      "nl": "Een synchronisatie met heel veel items mislukt niet meer, maar maakt het werk in delen af.",
+      "en": "A sync with a very large number of items no longer fails; it finishes in parts."
+    },
+    {
+      "id": "2026-W53#4",
+      "nl": "Grote synchronisaties sluiten items veilig en sturen één samenvatting per keer.",
+      "en": "Large syncs close items safely and send one summary per run."
     }
   ]
 }
