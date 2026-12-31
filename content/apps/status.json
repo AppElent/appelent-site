@@ -2,8 +2,8 @@
   "gather": {
     "stage": "testflight",
     "version": "1.0.0",
-    "lastUpdated": "2026-12-29",
-    "updatedAt": "2026-12-30"
+    "lastUpdated": "2026-12-31",
+    "updatedAt": "2026-12-31"
   },
   "foundry": {
     "stage": "testflight",
@@ -14,8 +14,8 @@
   "fairway": {
     "stage": "testflight",
     "version": "1.0.0",
-    "lastUpdated": "2026-12-30",
-    "updatedAt": "2026-12-30"
+    "lastUpdated": "2026-12-31",
+    "updatedAt": "2026-12-31"
   },
   "arcade": {
     "stage": "testflight",
