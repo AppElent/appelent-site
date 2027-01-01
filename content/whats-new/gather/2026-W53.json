@@ -1,7 +1,7 @@
 {
   "week": "2026-W53",
   "stage": "web",
-  "since": "2026-12-29",
+  "since": "2026-12-31",
   "version": "1.1.0",
   "unreleased": true,
   "new": [],
@@ -25,6 +25,11 @@
       "id": "2026-W53#4",
       "nl": "Maak je het weghalen van boodschappen bij een verwijderd avondeten ongedaan, dan komen ook de datum, prioriteit en herinnering terug.",
       "en": "Undoing the removal of groceries for a removed dinner also brings back their due date, priority and reminder."
+    },
+    {
+      "id": "2026-W53#5",
+      "nl": "Maak je Gather op de iPad smaller of breder terwijl je typt, dan blijft de balk met Gereed boven het toetsenbord staan.",
+      "en": "Resize Gather on the iPad while typing and the Done bar stays above the keyboard."
     }
   ]
 }

@@ -1,6 +1,6 @@
 import { screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { assert, describe, expect, it } from 'vitest'
+import { afterEach, assert, describe, expect, it, vi } from 'vitest'
 import { FakePortalClient } from '../src/portal/fake.ts'
 import { AppPage } from '../src/screens/AppPage.tsx'
 import { WhatsNew } from '../src/screens/WhatsNew.tsx'
@@ -51,6 +51,10 @@ const show = (path = '/', locale: 'nl' | 'en' = 'nl') =>
   })
 
 describe('WhatsNew', () => {
+  afterEach(() => {
+    vi.useRealTimers()
+  })
+
   it('shows a committed screenshot with its local URL, size and alt text', async () => {
     const week = digests.gather.find((w) =>
       w.new.some((item) => item.screenshots.length > 0),
@@ -67,6 +71,9 @@ describe('WhatsNew', () => {
   })
 
   it('opens the newest release and collapses the older ones', async () => {
+    // Dates in the current year show without it; pin the year of the fixtures.
+    vi.useFakeTimers({ toFake: ['Date'] })
+    vi.setSystemTime(new Date('2026-12-01T12:00:00Z'))
     show()
     const newest = await screen.findByRole('region', {
       name: 'Versie 1.1',

@@ -1,7 +1,7 @@
 {
   "week": "2026-W53",
-  "stage": "web",
-  "since": "2026-12-30",
+  "stage": null,
+  "since": null,
   "version": "1.1.0",
   "unreleased": true,
   "new": [
@@ -58,6 +58,11 @@
       "id": "2026-W53#9",
       "nl": "Je geschiedenis blijft laden, ook met heel lange WOD-notities of grote trainingsplannen. Een training heeft nu maximaal 100 oefeningen en 500 geplande sets.",
       "en": "Your history keeps loading, even with very long WOD notes or large session plans. A session now holds at most 100 exercises and 500 planned sets."
+    },
+    {
+      "id": "2026-W53#10",
+      "nl": "De links op Voortgang blijven op de tekstgrootte die je koos, en de spierbalken staan netjes onder elkaar.",
+      "en": "The links on Progress keep the text size you chose, and the muscle bars line up."
     }
   ]
 }

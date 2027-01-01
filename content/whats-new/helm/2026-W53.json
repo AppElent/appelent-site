@@ -1,10 +1,23 @@
 {
   "week": "2026-W53",
   "stage": "web",
-  "since": "2026-12-29",
+  "since": "2026-12-31",
   "version": "0.2.0",
   "unreleased": true,
-  "new": [],
+  "new": [
+    {
+      "id": "2026-W53#5",
+      "title": {
+        "nl": "Kies wie er mag opruimen",
+        "en": "Choose who may clean up"
+      },
+      "body": {
+        "nl": "Bij elke callback zet je per agent aan of die achterhaalde verzoeken van je andere agents mag sluiten en hun antwoorden mag bevestigen. Dat geldt alleen voor je eigen items.",
+        "en": "For each callback you switch on per agent whether it may close outdated requests from your other agents and confirm their answers. This only applies to your own items."
+      },
+      "screenshots": []
+    }
+  ],
   "fixed": [
     {
       "id": "2026-W53#1",

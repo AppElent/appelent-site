@@ -1,7 +1,7 @@
 {
   "week": "2026-W53",
-  "stage": "web",
-  "since": "2026-12-30",
+  "stage": null,
+  "since": null,
   "version": "1.1.0",
   "unreleased": true,
   "new": [
@@ -16,6 +16,37 @@
         "en": "Record the club you tee off with on par 4s and 5s. Stats shows how often you hit the fairway with each club."
       },
       "screenshots": []
+    },
+    {
+      "id": "2026-W53#6",
+      "title": {
+        "nl": "Een baan intypen op je telefoon",
+        "en": "Type in a course on your phone"
+      },
+      "body": {
+        "nl": "Staat je baan er niet bij? Neem de scorekaart over: holes, par en per tee de course rating en slope. Een veld zegt pas wat er mis is als je het verlaat. Daarna start je meteen een ronde.",
+        "en": "Course not listed? Copy it from the scorecard: holes, par, and the course rating and slope per tee. A field only says what is wrong once you leave it. Then you start a round straight away."
+      },
+      "screenshots": [
+        {
+          "file": "2026-w53-scorecard-tee.webp",
+          "width": 645,
+          "height": 1400,
+          "alt": {
+            "nl": "Tee Geel met course rating 71,2 voor heren en een balk met Volgende boven het toetsenbord.",
+            "en": "The yellow tee with a men’s course rating of 71.2 and a Next bar above the keyboard."
+          }
+        },
+        {
+          "file": "2026-w53-scorecard-ready.webp",
+          "width": 402,
+          "height": 872,
+          "alt": {
+            "nl": "Klaar om te spelen: de nieuwe baan staat bij Jouw banen, met Start een ronde.",
+            "en": "Ready to play: the new course is in Your courses, with Start a round."
+          }
+        }
+      ]
     }
   ],
   "fixed": [
@@ -38,6 +69,21 @@
       "id": "2026-W53#5",
       "nl": "Fairways per club bij afslag telt alleen clubs die je zelf koos, en een hernoemde club blijft één rij.",
       "en": "Fairways per tee club counts only clubs you chose, and a renamed club stays one row."
+    },
+    {
+      "id": "2026-W53#7",
+      "nl": "Een half ingevulde scorekaart toont geen deelsom meer als par. De tegel zegt voor hoeveel holes er een par is.",
+      "en": "A half-filled scorecard no longer shows a partial sum as the par. The tile says how many holes have a par."
+    },
+    {
+      "id": "2026-W53#8",
+      "nl": "In een gesimuleerde ronde op een baan zonder kaart zegt de hint niet meer dat scores tellen. Alleen de simulatiebalk gaat over opslaan.",
+      "en": "In a simulated round on a course without a map, the hint no longer says scores count. Only the simulation banner talks about saving."
+    },
+    {
+      "id": "2026-W53#9",
+      "nl": "Een scorekaart die je nog niet had opgeslagen, komt alleen terug op hetzelfde account en bij dezelfde baan.",
+      "en": "A scorecard you had not saved yet only comes back on the same account and for the same course."
     }
   ]
 }

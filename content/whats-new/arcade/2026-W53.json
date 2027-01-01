@@ -111,10 +111,20 @@
         "en": "New house rules for four card games"
       },
       "body": {
-        "nl": "Jokeren krijgt In één keer uit telt dubbel en Aflegkaart meteen gebruiken. Toepen krijgt Vier gelijke, Blind toepen en Witte was. In Hartenjagen kun je strafkaarten in de eerste slag verbieden. In Gin Rummy laat je de eerste open kaart liggen, speel je met partijbonussen en kies je bij kloppen zelf welke combinaties je neerlegt. Computerspelers spelen overal mee.",
-        "en": "Jokeren gets Out in one go counts double and Use the discard. Toepen gets Four of a kind, Blind knock and Witte was. In Hartenjagen you can forbid penalty cards on the first trick. In Gin Rummy you can pass the first upcard, play with match bonuses and choose which melds to lay down when you knock. Bots play along everywhere."
+        "nl": "Jokeren krijgt In één keer uit telt dubbel en Aflegkaart meteen gebruiken. Toepen krijgt Vier gelijke, Blind toepen en Witte was. In Hartenjagen kun je strafkaarten in de eerste slag verbieden. In Gin Rummy laat je de eerste open kaart liggen, speel je met partijbonussen en kies je bij kloppen zelf welke combinaties je neerlegt. Computerspelers spelen overal mee. Gin Rummy krijgt ook Oklahoma, waarbij de eerste open kaart de kloplimiet bepaalt, en Big gin: elf gemelde kaarten na het pakken gaan uit voor 31 punten. De uitslag laat zien hoe je score is opgebouwd, en een big gin-hand past op je telefoon.",
+        "en": "Jokeren gets Out in one go counts double and Use the discard. Toepen gets Four of a kind, Blind knock and Witte was. In Hartenjagen you can forbid penalty cards on the first trick. In Gin Rummy you can pass the first upcard, play with match bonuses and choose which melds to lay down when you knock. Bots play along everywhere. Gin Rummy also gets Oklahoma, where the first upcard sets the knock limit, and Big gin: eleven melded cards after drawing go out for 31 points. The result shows how your score adds up, and a big gin hand fits on your phone."
       },
-      "screenshots": []
+      "screenshots": [
+        {
+          "file": "2026-w53-gin-house-rules.webp",
+          "width": 645,
+          "height": 1400,
+          "alt": {
+            "nl": "Huisregels bij Gin Rummy met Oklahoma en Big gin aangezet.",
+            "en": "Gin Rummy house rules with Oklahoma and Big gin switched on."
+          }
+        }
+      ]
     }
   ],
   "fixed": [
