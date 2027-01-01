@@ -134,6 +134,7 @@ export const apps: Record<AppId, AppInfo> = {
     labels: {
       workoutSessions: { nl: 'Trainingen', en: 'Workouts' },
       routines: { nl: 'Schema’s', en: 'Routines' },
+      trainingRotations: { nl: 'Trainingsrotaties', en: 'Training rotations' },
       sets: { nl: 'Sets', en: 'Sets' },
       oneRepMaxes: { nl: '1RM-records', en: 'One-rep maxes' },
       bodyMetrics: { nl: 'Lichaamsmetingen', en: 'Body measurements' },
@@ -145,7 +146,12 @@ export const apps: Record<AppId, AppInfo> = {
         nl: 'Loop- en fietsgegevens',
         en: 'Run and ride details',
       },
+      enduranceGoals: { nl: 'Afstandsdoelen', en: 'Distance goals' },
       nutritionDiaryEntries: { nl: 'Voedingsregels', en: 'Food diary entries' },
+      nutritionDayExclusions: {
+        nl: 'Onvolledige voedingsdagen',
+        en: 'Incomplete food days',
+      },
       nutritionGoals: { nl: 'Voedingsdoelen', en: 'Nutrition goals' },
       nutritionGoalVersions: {
         nl: 'Eerdere voedingsdoelen',
@@ -182,6 +188,16 @@ export const apps: Record<AppId, AppInfo> = {
       courseCopies: { nl: 'Eigen banen', en: 'Own courses' },
       courseSuggestions: { nl: 'Baansuggesties', en: 'Course suggestions' },
       settings: { nl: 'Instellingen', en: 'Settings' },
+      holeNotes: { nl: 'Holenotities', en: 'Hole notes' },
+      clubDistanceChanges: {
+        nl: 'Wijzigingen in clubafstanden',
+        en: 'Club distance changes',
+      },
+      suggestionPhotos: {
+        nl: 'Foto’s bij baansuggesties',
+        en: 'Course suggestion photos',
+      },
+      competitions: { nl: 'Wedstrijden', en: 'Competitions' },
     },
     tableKeys: { courses: 'courseCopies', userSettings: 'settings' },
     photoTables: ['suggestionPhotos'],
@@ -201,11 +217,39 @@ export const apps: Record<AppId, AppInfo> = {
       drafts: { nl: 'Concepten', en: 'Drafts' },
       quizSets: { nl: 'Quizsets', en: 'Quiz sets' },
       dailySudokus: { nl: 'Dagelijkse sudoku’s', en: 'Daily Sudokus' },
+      sudokuInputSettings: {
+        nl: 'Sudoku-invoerinstellingen',
+        en: 'Sudoku input settings',
+      },
+      profile: { nl: 'Profiel', en: 'Profile' },
+      friends: { nl: 'Vrienden', en: 'Friends' },
+      blocks: { nl: 'Geblokkeerde spelers', en: 'Blocked players' },
+      invites: { nl: 'Uitnodigingen voor kamers', en: 'Room invites' },
+      friendCodeTries: {
+        nl: 'Pogingen met vriendcodes',
+        en: 'Friend code attempts',
+      },
+      inviteSends: { nl: 'Verstuurde uitnodigingen', en: 'Invites sent' },
+      pushDevices: { nl: 'Apparaten voor meldingen', en: 'Push devices' },
+      notificationSettings: {
+        nl: 'Meldingsinstellingen',
+        en: 'Notification settings',
+      },
+      notificationSends: {
+        nl: 'Verstuurde meldingen',
+        en: 'Notifications sent',
+      },
     },
     tableKeys: {
       sessionParticipants: 'gameSeats',
       contentDrafts: 'drafts',
       sudokuDailyResults: 'dailySudokus',
+      playerProfiles: 'profile',
+      friendLinks: 'friends',
+      roomInvites: 'invites',
+      pushTokens: 'pushDevices',
+      pushSettings: 'notificationSettings',
+      pushSends: 'notificationSends',
     },
     note: {
       nl: 'Je krijgt je spellen en scores als JSON.',

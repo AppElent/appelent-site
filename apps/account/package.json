@@ -8,6 +8,7 @@
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
+    "check:labels": "vitest run --config vitest.labels.config.ts",
     "smoke": "node scripts/smoke.ts",
     "deploy:staging": "node scripts/env.mjs exec staging --only github -- sh -c \"CLOUDFLARE_ENV=staging pnpm build && node scripts/guard-worker.ts appelent-account-staging && pnpm exec wrangler deploy\"",
     "deploy:production": "node scripts/env.mjs exec production --only github -- sh -c \"pnpm build && node scripts/guard-worker.ts appelent-account && pnpm exec wrangler deploy\"",
@@ -18,31 +19,31 @@
     "env:exec": "node scripts/env.mjs exec"
   },
   "dependencies": {
-    "@clerk/localizations": "^4.26.0",
-    "@clerk/react": "^6.19.1",
-    "@cloudflare/vite-plugin": "^1.70.0",
-    "@fontsource-variable/bricolage-grotesque": "^5.3.0",
-    "@fontsource-variable/inter": "^5.3.0",
-    "@tanstack/react-router": "^1.170.46",
-    "@tanstack/react-start": "^1.169.6",
-    "convex": "^1.51.0",
-    "fflate": "^0.8.3",
-    "react": "19.3.0",
-    "react-dom": "19.3.0"
+    "@clerk/localizations": "^4.30.0",
+    "@clerk/react": "^6.22.4",
+    "@cloudflare/vite-plugin": "^1.72.4",
+    "@fontsource-variable/bricolage-grotesque": "^5.3.2",
+    "@fontsource-variable/inter": "^5.3.2",
+    "@tanstack/react-router": "^1.172.1",
+    "@tanstack/react-start": "^1.170.3",
+    "convex": "^1.52.0",
+    "fflate": "^0.8.4",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
   },
   "devDependencies": {
     "@testing-library/jest-dom": "^8.0.0",
     "@testing-library/react": "^16.3.3",
-    "@testing-library/user-event": "^14.6.13",
-    "@types/node": "^22.20.5",
-    "@types/react": "^19.3.0",
+    "@testing-library/user-event": "^14.6.15",
+    "@types/node": "^22.20.8",
+    "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
-    "@vitejs/plugin-react": "^6.3.0",
-    "jsdom": "^31.0.1",
-    "sharp": "^0.34.5",
+    "@vitejs/plugin-react": "^6.4.0",
+    "jsdom": "^31.3.0",
+    "sharp": "^0.35.6",
     "typescript": "~6.0.3",
-    "vite": "^8.3.8",
+    "vite": "^8.4.6",
     "vitest": "^4.1.12",
-    "wrangler": "^4.164.0"
+    "wrangler": "^4.177.0"
   }
 }

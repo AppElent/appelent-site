@@ -17,7 +17,7 @@
     "check:project": "node scripts/check-project.mjs --strict"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.6.7",
+    "@biomejs/biome": "2.6.12",
     "lefthook": "^2.3.3",
     "typescript": "~6.0.3"
   },
