@@ -31,6 +31,7 @@ const shipped: Record<AppId, string[]> = {
   foundry: [
     'workoutSessions',
     'routines',
+    'trainingRotations',
     'sets',
     'oneRepMaxes',
     'bodyMetrics',
@@ -39,7 +40,9 @@ const shipped: Record<AppId, string[]> = {
     'exercises',
     'activities',
     'enduranceActivityDetails',
+    'enduranceGoals',
     'nutritionDiaryEntries',
+    'nutritionDayExclusions',
     'nutritionGoals',
     'nutritionGoalVersions',
     'nutritionGoalPreferences',
@@ -55,8 +58,27 @@ const shipped: Record<AppId, string[]> = {
     'courseCopies',
     'courseSuggestions',
     'settings',
+    'holeNotes',
+    'clubDistanceChanges',
+    'suggestionPhotos',
+    'competitions',
   ],
-  arcade: ['gameSeats', 'drafts', 'quizSets', 'dailySudokus'],
+  arcade: [
+    'gameSeats',
+    'drafts',
+    'quizSets',
+    'dailySudokus',
+    'sudokuInputSettings',
+    'profile',
+    'friends',
+    'blocks',
+    'invites',
+    'friendCodeTries',
+    'inviteSends',
+    'pushDevices',
+    'notificationSettings',
+    'notificationSends',
+  ],
   archstudio: [
     'dependencies',
     'items',
@@ -98,6 +120,46 @@ describe('count-key catalog', () => {
     expect(countLabel('arcade', 'dailySudokus', 'en')).toBe('Daily Sudokus')
   })
 
+  it('labels Arcade Club’s profile in Dutch and English', () => {
+    expect(countLabel('arcade', 'profile', 'nl')).toBe('Profiel')
+    expect(countLabel('arcade', 'profile', 'en')).toBe('Profile')
+  })
+
+  it('labels Arcade Club’s friends data in Dutch and English', () => {
+    const labels = {
+      friends: ['Vrienden', 'Friends'],
+      blocks: ['Geblokkeerde spelers', 'Blocked players'],
+      invites: ['Uitnodigingen voor kamers', 'Room invites'],
+      friendCodeTries: ['Pogingen met vriendcodes', 'Friend code attempts'],
+      inviteSends: ['Verstuurde uitnodigingen', 'Invites sent'],
+    }
+    for (const [key, [nl, en]] of Object.entries(labels)) {
+      expect(countLabel('arcade', key, 'nl')).toBe(nl)
+      expect(countLabel('arcade', key, 'en')).toBe(en)
+    }
+  })
+
+  it('labels Arcade Club’s Sudoku input and push data in Dutch and English', () => {
+    const labels = {
+      sudokuInputSettings: [
+        'Sudoku-invoerinstellingen',
+        'Sudoku input settings',
+      ],
+      pushDevices: ['Apparaten voor meldingen', 'Push devices'],
+      notificationSettings: ['Meldingsinstellingen', 'Notification settings'],
+      notificationSends: ['Verstuurde meldingen', 'Notifications sent'],
+    }
+    for (const [key, [nl, en]] of Object.entries(labels)) {
+      expect(countLabel('arcade', key, 'nl')).toBe(nl)
+      expect(countLabel('arcade', key, 'en')).toBe(en)
+    }
+  })
+
+  it('labels Fairway’s hole notes in Dutch and English', () => {
+    expect(countLabel('fairway', 'holeNotes', 'nl')).toBe('Holenotities')
+    expect(countLabel('fairway', 'holeNotes', 'en')).toBe('Hole notes')
+  })
+
   it('reads an unknown key as words', () => {
     expect(countLabel('arcade', 'sessionAnswers', 'nl')).toBe('Session answers')
     expect(countLabel('foundry', 'x', 'en')).toBe('X')
@@ -121,6 +183,18 @@ describe('count-key catalog', () => {
     expect(countKeyForTable('arcade', 'sudokuDailyResults')).toBe(
       'dailySudokus',
     )
+    expect(countKeyForTable('arcade', 'playerProfiles')).toBe('profile')
+    expect(countKeyForTable('arcade', 'friendLinks')).toBe('friends')
+    expect(countKeyForTable('arcade', 'roomInvites')).toBe('invites')
+    expect(countKeyForTable('arcade', 'pushTokens')).toBe('pushDevices')
+    expect(countKeyForTable('arcade', 'pushSettings')).toBe(
+      'notificationSettings',
+    )
+    expect(countKeyForTable('arcade', 'pushSends')).toBe('notificationSends')
+    expect(countKeyForTable('arcade', 'sudokuInputSettings')).toBe(
+      'sudokuInputSettings',
+    )
+    expect(countKeyForTable('fairway', 'holeNotes')).toBe('holeNotes')
     expect(countKeyForTable('foundry', 'workoutSessions')).toBe(
       'workoutSessions',
     )
