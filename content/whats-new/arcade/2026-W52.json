@@ -1,0 +1,110 @@
+{
+  "week": "2026-W52",
+  "stage": "web",
+  "since": "2026-12-27",
+  "version": "1.1.0",
+  "unreleased": true,
+  "new": [
+    {
+      "id": "2026-W52#1",
+      "title": {
+        "nl": "De spelregels bij de hand",
+        "en": "Rules at your fingertips"
+      },
+      "body": {
+        "nl": "Lees voor je begint hoe je sudoku, kaartspellen en dobbelspellen speelt.",
+        "en": "Look up how to play Sudoku, card games and dice games before you start."
+      },
+      "screenshots": [
+        {
+          "file": "2026-w52-release-320.webp",
+          "width": 460,
+          "height": 998,
+          "alt": {
+            "nl": "Spelregels voor sudoku",
+            "en": "Sudoku instructions"
+          }
+        }
+      ]
+    },
+    {
+      "id": "2026-W52#8",
+      "title": {
+        "nl": "Een spel starten als gast",
+        "en": "Host a game as a guest"
+      },
+      "body": {
+        "nl": "Speel Tegen de Klok of Muziektijdlijn zonder account. Als gast kun je één kamer tegelijk openen.",
+        "en": "Start Beat the Clock or Music Timeline without an account. As a guest you can host one room at a time."
+      },
+      "screenshots": [
+        {
+          "file": "2026-w52-host.webp",
+          "width": 840,
+          "height": 525,
+          "alt": {
+            "nl": "Startpagina van Tegen de Klok met de keuze om mee te doen of een kamer te openen",
+            "en": "Beat the Clock with options to join or host a room"
+          }
+        }
+      ]
+    }
+  ],
+  "fixed": [
+    {
+      "id": "2026-W52#2",
+      "nl": "Voeg vrienden toe, nodig ze uit in je kamer en vergelijk jullie dagtijden. Je profiel toont je avatar, statistieken en recente spellen.",
+      "en": "Add friends, invite them to a room and compare daily times. Your profile shows your avatar, stats and recent games."
+    },
+    {
+      "id": "2026-W52#3",
+      "nl": "Op tv en bij reacties zie je de gekozen avatars. De QR-code en het webadres om mee te doen blijven zichtbaar.",
+      "en": "The TV screen and reactions show your chosen avatars. The QR code and address for joining stay visible."
+    },
+    {
+      "id": "2026-W52#4",
+      "nl": "Music Timeline heeft een pakket met 163 Nederlandstalige nummers. Bij duetten zie je alle artiesten.",
+      "en": "Music Timeline has a pack of 163 Dutch-language songs. Duets list every performer."
+    },
+    {
+      "id": "2026-W52#5",
+      "nl": "De dagpuzzel wisselt om lokale middernacht. In Mexen hoor je of je een leven verliest of af bent.",
+      "en": "The daily puzzle changes at local midnight. Mexen tells you when you lose a life or drop out."
+    },
+    {
+      "id": "2026-W52#6",
+      "nl": "In Instellingen lees je wat er nieuw is na een update.",
+      "en": "See what changed after an update in Settings."
+    },
+    {
+      "id": "2026-W52#7",
+      "nl": "Elke pagina heeft een titel in je eigen taal. Je spellenlijst geeft geen fout meer als je sessie verloopt.",
+      "en": "Each page has a title in your language. Your games list no longer shows an error when your session expires."
+    },
+    {
+      "id": "2026-W52#9",
+      "nl": "Je ziet hoeveel vriendschapsverzoeken er openstaan en voor welk spel je bent uitgenodigd. In Mijn spellen zie je per spel hoe vaak je wint.",
+      "en": "See how many friend requests are waiting and which game you’ve been invited to. My games shows your win rate for each game."
+    },
+    {
+      "id": "2026-W52#10",
+      "nl": "Op je telefoon zie je in welke kamer je speelt en wie aan de beurt is. In Muziektijdlijn kun je vergelijken waar je het nummer legde en waar het hoort.",
+      "en": "On your phone, see which room you’re in and whose turn it is. In Music Timeline, compare where you placed the song with where it belongs."
+    },
+    {
+      "id": "2026-W52#11",
+      "nl": "Op het web staan kaart- en dobbelspellen in je eigen taal bij je uitslagen.",
+      "en": "Your results on the web show card and dice game names in your language."
+    },
+    {
+      "id": "2026-W52#12",
+      "nl": "Bij recente spellen op je profiel zie je op welke plek je eindigde en met hoeveel mensen je speelde.",
+      "en": "Recent games on your profile show where you finished and how many people played."
+    },
+    {
+      "id": "2026-W52#13",
+      "nl": "Je gegevensexport telt gewonnen spellen op dezelfde manier als je profiel.",
+      "en": "Your data export counts wins the same way as your profile."
+    }
+  ]
+}

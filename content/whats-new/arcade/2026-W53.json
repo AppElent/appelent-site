@@ -1,0 +1,217 @@
+{
+  "week": "2026-W53",
+  "stage": "web",
+  "since": "2026-12-30",
+  "version": "1.1.0",
+  "unreleased": true,
+  "new": [
+    {
+      "id": "2026-W53#2",
+      "title": {
+        "nl": "Kijk mee waar het nummer komt",
+        "en": "Watch where the song goes"
+      },
+      "body": {
+        "nl": "Plaatst iemand in Music Timeline een nummer, dan zie je live welk plekje die overweegt en wanneer de keuze vastligt.",
+        "en": "While someone places a song in Music Timeline, you see live which spot they are considering, and when they lock it in."
+      },
+      "screenshots": [
+        {
+          "file": "2026-w53-spectator-gap.webp",
+          "width": 840,
+          "height": 416,
+          "alt": {
+            "nl": "Music Timeline met een gestippeld vak naast een kaart: hier kijkt de speler",
+            "en": "Music Timeline with a dashed slot next to a card: the player is looking here"
+          }
+        }
+      ]
+    },
+    {
+      "id": "2026-W53#3",
+      "title": {
+        "nl": "Backgammon met verdubbelingskubus",
+        "en": "Backgammon with a doubling cube"
+      },
+      "body": {
+        "nl": "Zet voor een potje de verdubbelingskubus aan en verhoog de inzet tijdens het spel. Op web en telefoon, tegen de computer of online.",
+        "en": "Switch on the doubling cube for a game and raise the stakes mid-game. On web and phone, against the computer or online."
+      },
+      "screenshots": []
+    },
+    {
+      "id": "2026-W53#4",
+      "title": {
+        "nl": "Vrienden toevoegen met een QR-code",
+        "en": "Add friends with a QR code"
+      },
+      "body": {
+        "nl": "Laat je eigen QR-code zien of scan die van een vriend met je telefoon. In je vriendenlijst zie je wanneer je aan de beurt bent in een gedeeld spel.",
+        "en": "Show your own QR code or scan a friend's with your phone. Your friends list shows when it's your turn in a shared game."
+      },
+      "screenshots": []
+    },
+    {
+      "id": "2026-W53#9",
+      "title": {
+        "nl": "Meldingen op je telefoon",
+        "en": "Notifications on your phone"
+      },
+      "body": {
+        "nl": "Zet in je profiel meldingen aan en je telefoon laat weten wanneer je aan de beurt bent, iemand je kamer binnenkomt of je een uitnodiging of vriendschapsverzoek krijgt. Een tik op een uitnodiging brengt je meteen in de kamer. Op het web toont het tabblad hoeveel er op je wacht. Wil je dagelijks aan de Sudoku herinnerd worden, kies dan zelf een tijd: je krijgt er nooit meer dan één per dag.",
+        "en": "Turn on notifications in your profile and your phone tells you when it's your turn, when someone joins your room, or when you get an invite or friend request. Tapping an invite takes you straight into the room. On the web, the tab shows how much is waiting for you. Want a daily Sudoku reminder? Pick a time and you never get more than one a day."
+      },
+      "screenshots": [
+        {
+          "file": "2026-w53-notifications.webp",
+          "width": 420,
+          "height": 350,
+          "alt": {
+            "nl": "Het blok Meldingen in je profiel, met schakelaars voor je beurt, je kamer, uitnodigingen en vriendschapsverzoeken",
+            "en": "The Notifications section in your profile, with switches for your turn, your room, invites and friend requests"
+          }
+        }
+      ]
+    },
+    {
+      "id": "2026-W53#10",
+      "title": {
+        "nl": "Meer grip op je vrienden",
+        "en": "More say over your friends"
+      },
+      "body": {
+        "nl": "Open je een gedeelde vriendenlink, dan zie je eerst de naam en avatar van wie hem deelde. Het verzoek gaat pas weg als je op Vriendschapsverzoek sturen tikt. Bij je vrienden in je profiel staat nu ook Geblokkeerde spelers, met Deblokkeren bij elke naam. Deblokkeren maakt jullie niet weer vrienden, maar de ander kan je wel weer een verzoek sturen.",
+        "en": "Open a shared friend link and you first see the name and avatar of whoever shared it. The request goes out only when you tap Send friend request. Your friends in your profile now also include Blocked players, with Unblock next to each name. Unblocking doesn't make you friends again, but the other player can send you a request again."
+      },
+      "screenshots": [
+        {
+          "file": "2026-w53-friend-link.webp",
+          "width": 780,
+          "height": 560,
+          "alt": {
+            "nl": "Het scherm Vriend toevoegen met de avatar en naam van Noor, en de knoppen Vriendschapsverzoek sturen en Annuleren",
+            "en": "The Add a friend screen with Noor's avatar and name, and the Send friend request and Cancel buttons"
+          }
+        },
+        {
+          "file": "2026-w53-blocked-players.webp",
+          "width": 420,
+          "height": 360,
+          "alt": {
+            "nl": "De lijst Geblokkeerde spelers met drie namen, elk met een knop Deblokkeren",
+            "en": "The Blocked players list with three names, each with an Unblock button, in Dutch"
+          }
+        }
+      ]
+    },
+    {
+      "id": "2026-W53#11",
+      "title": {
+        "nl": "Nieuwe huisregels voor vier kaartspellen",
+        "en": "New house rules for four card games"
+      },
+      "body": {
+        "nl": "Jokeren krijgt In één keer uit telt dubbel en Aflegkaart meteen gebruiken. Toepen krijgt Vier gelijke, Blind toepen en Witte was. In Hartenjagen kun je strafkaarten in de eerste slag verbieden. In Gin Rummy laat je de eerste open kaart liggen, speel je met partijbonussen en kies je bij kloppen zelf welke combinaties je neerlegt. Computerspelers spelen overal mee. Gin Rummy krijgt ook Oklahoma, waarbij de eerste open kaart de kloplimiet bepaalt, en Big gin: elf gemelde kaarten na het pakken gaan uit voor 31 punten. De uitslag laat zien hoe je score is opgebouwd, en een big gin-hand past op je telefoon.",
+        "en": "Jokeren gets Out in one go counts double and Use the discard. Toepen gets Four of a kind, Blind knock and Witte was. In Hartenjagen you can forbid penalty cards on the first trick. In Gin Rummy you can pass the first upcard, play with match bonuses and choose which melds to lay down when you knock. Bots play along everywhere. Gin Rummy also gets Oklahoma, where the first upcard sets the knock limit, and Big gin: eleven melded cards after drawing go out for 31 points. The result shows how your score adds up, and a big gin hand fits on your phone."
+      },
+      "screenshots": [
+        {
+          "file": "2026-w53-gin-house-rules.webp",
+          "width": 645,
+          "height": 1400,
+          "alt": {
+            "nl": "Huisregels bij Gin Rummy met Oklahoma en Big gin aangezet.",
+            "en": "Gin Rummy house rules with Oklahoma and Big gin switched on."
+          }
+        }
+      ]
+    }
+  ],
+  "fixed": [
+    {
+      "id": "2026-W53#1",
+      "nl": "Bij elk opgeslagen team in Beat the Clock zie je wie er meespeelde.",
+      "en": "Each saved Beat the Clock team shows who played."
+    },
+    {
+      "id": "2026-W53#5",
+      "nl": "Je profiel staat bij het openen van de app meteen klaar, nog voordat de verbinding er is.",
+      "en": "Your profile shows right away when you open the app, before the connection is back."
+    },
+    {
+      "id": "2026-W53#6",
+      "nl": "Plak je de link van een vriend in het codeveld, dan vult de code zich in. Een te lange code verplaatst de cursor niet meer.",
+      "en": "Paste a friend's link into the code field and the code fills in. A code that's too long no longer moves the cursor."
+    },
+    {
+      "id": "2026-W53#7",
+      "nl": "In je vriendenlijst zie je nu ook kamers van Live Quiz, Signal Words, Bluff Dice, Chess, Connect Four en Backgammon.",
+      "en": "Your friends list now also shows rooms in Live Quiz, Signal Words, Bluff Dice, Chess, Connect Four and Backgammon."
+    },
+    {
+      "id": "2026-W53#8",
+      "nl": "Als gast sluit je je kamer of log je in vanuit de lobby. Op de telefoon blijft Beurt beëindigen bereikbaar.",
+      "en": "As a guest host you can close your room or sign in from the lobby. On the phone, End turn early stays in reach."
+    },
+    {
+      "id": "2026-W53#12",
+      "nl": "Ben je ingelogd, dan zijn je invoerinstellingen voor Sudoku, zoals tikken, hoeknotities en hints, op web en telefoon hetzelfde.",
+      "en": "When you're signed in, your Sudoku input settings, such as tapping, corner notes and hints, are the same on the web and your phone."
+    },
+    {
+      "id": "2026-W53#13",
+      "nl": "In Boerenbridge bieden computerspelers beter, ook met drie spelers, en zie je bij het opzetten hoeveel rondes een partij duurt. In Hartenjagen proberen computerspelers vanaf Normaal alle strafkaarten te halen en houden ze een ander die dat probeert tegen.",
+      "en": "In Boerenbridge, bots bid better, also with three players, and setup shows how many rounds a match lasts. In Hartenjagen, bots from Normal up try to shoot the moon and stop anyone else who tries."
+    },
+    {
+      "id": "2026-W53#14",
+      "nl": "Speel je backgammon in de browser op een telefoon, dan staan de knoppen om een verdubbeling aan te nemen of af te slaan op ware grootte onder het bord, staand en liggend.",
+      "en": "Playing backgammon in a phone browser, the buttons to take or pass a double sit full-size under the board, in portrait and landscape."
+    },
+    {
+      "id": "2026-W53#15",
+      "nl": "In backgammon blijven de knoppen om te gooien en te verdubbelen in beeld op een liggende telefoon met grote tekst.",
+      "en": "On a landscape phone with large text, backgammon's Roll and Double buttons stay in view."
+    },
+    {
+      "id": "2026-W53#16",
+      "nl": "Staat je plek in Jokeren of Gin Rummy op de automatische piloot, dan reageert je hand niet op tikken. Neem je plek terug en je kiest meteen weer een kaart.",
+      "en": "When your Jokeren or Gin Rummy seat is on autopilot, your hand ignores taps. Take your seat back and you can pick a card straight away."
+    },
+    {
+      "id": "2026-W53#17",
+      "nl": "In Music Timeline kun je op het web een diefstal weer annuleren, en het overzicht zegt waarom een juiste diefstal toch verloor.",
+      "en": "In Music Timeline on the web you can cancel a steal, and the recap says why a correct steal still lost."
+    },
+    {
+      "id": "2026-W53#18",
+      "nl": "De uitleg van Music Timeline zegt nu dat tien kaarten de standaard is en dat de host dat kan aanpassen. Op de tv blijft de wachtregel in de lobby leesbaar boven de reacties.",
+      "en": "Music Timeline's intro now says ten cards is the default and the host can change it. On the TV, the lobby's waiting line stays readable above reactions."
+    },
+    {
+      "id": "2026-W53#19",
+      "nl": "Met het toetsenbord blijf je op je plek na een kaart spelen, trekken, passen, gooien of scoren aan de kaart- en dobbeltafels op het web.",
+      "en": "With a keyboard, you keep your place after playing a card, drawing, passing, rolling or scoring at the card and dice tables on the web."
+    },
+    {
+      "id": "2026-W53#20",
+      "nl": "Schermlezers noemen eerst de zet en dan wie er aan de beurt is, ook VoiceOver op de iPhone. Aan dobbeltafels hoor je elke zet, niet alleen de laatste. In Beat the Clock en Music Timeline vertelt VoiceOver nu ook wat er in de kamer verandert.",
+      "en": "Screen readers say the move first, then whose turn it is, including VoiceOver on iPhone. At dice tables you hear every move, not only the latest. In Beat the Clock and Music Timeline, VoiceOver now also tells you what changes in the room."
+    },
+    {
+      "id": "2026-W53#21",
+      "nl": "De Toepen-regel waarbij je alleen je eigen hand ruilt, heet nu Witte was ruilen in plaats van Vuile was.",
+      "en": "The Toepen rule where you swap only your own hand is now called Swap a witte was instead of Vuile was."
+    },
+    {
+      "id": "2026-W53#22",
+      "nl": "Log je ergens anders uit of beëindig je een sessie in het accountportaal, dan krijgt die telefoon geen meldingen meer.",
+      "en": "Sign out elsewhere or end a session in the account portal, and that phone stops getting notifications."
+    },
+    {
+      "id": "2026-W53#23",
+      "nl": "Een kamer heeft plek voor 50 mensen, spelers en kijkers samen.",
+      "en": "A room holds up to 50 people, players and watchers together."
+    }
+  ]
+}

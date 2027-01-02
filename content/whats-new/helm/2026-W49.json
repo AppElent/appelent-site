@@ -1,0 +1,30 @@
+{
+  "week": "2026-W49",
+  "stage": "web",
+  "since": "2026-12-04",
+  "version": "0.2.0",
+  "unreleased": true,
+  "new": [],
+  "fixed": [
+    {
+      "id": "2026-W49#1",
+      "nl": "Bekijk vragen op het web en op je iPhone. Op je telefoon kun je inloggen met Apple of Microsoft.",
+      "en": "Review questions on the web and your iPhone. Sign in with Apple or Microsoft on your phone."
+    },
+    {
+      "id": "2026-W49#2",
+      "nl": "Haal je eigen Linear-taken op in Nieuw en Triaged en bereid een taak voor in T3.",
+      "en": "Bring your Linear issues into New and Triaged and prepare a task in T3."
+    },
+    {
+      "id": "2026-W49#3",
+      "nl": "Kies een antwoord onder de vraag of kopieer een opdracht. Je antwoord gaat ook mee als je de app verlaat.",
+      "en": "Choose an answer below a question or copy a command. Answers still go out when you leave the app."
+    },
+    {
+      "id": "2026-W49#4",
+      "nl": "Meld een probleem vanuit de app.",
+      "en": "Report a problem from the app."
+    }
+  ]
+}

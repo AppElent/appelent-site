@@ -1,0 +1,154 @@
+{
+  "week": "2026-W52",
+  "stage": "web",
+  "since": "2026-12-27",
+  "version": "1.1.0",
+  "unreleased": true,
+  "new": [
+    {
+      "id": "2026-W52#1",
+      "title": {
+        "nl": "Hoe ver speelt deze hole?",
+        "en": "How far does it play?"
+      },
+      "body": {
+        "nl": "Bekijk de afstand tot de green met hoogteverschil en wind meegerekend, ook op je horloge en toegangsscherm.",
+        "en": "See the distance to the green adjusted for elevation and wind, including on your watch and Lock Screen."
+      },
+      "screenshots": [
+        {
+          "file": "2026-w52-release-364.webp",
+          "width": 645,
+          "height": 1400,
+          "alt": {
+            "nl": "Kaart met gemeten en aangepaste afstand",
+            "en": "Map with measured and adjusted distances"
+          }
+        }
+      ]
+    },
+    {
+      "id": "2026-W52#2",
+      "title": {
+        "nl": "Een baan ontbreekt?",
+        "en": "Missing a course?"
+      },
+      "body": {
+        "nl": "Wijs de club aan op de kaart en stuur een foto van de scorekaart mee. Op het web kun je zelf een baan invoeren vanaf de kaart.",
+        "en": "Pin the club on the map and include a photo of its scorecard. You can also enter a course from a scorecard on the web."
+      },
+      "screenshots": [
+        {
+          "file": "2026-w52-release-349.webp",
+          "width": 787,
+          "height": 1400,
+          "alt": {
+            "nl": "Een club voorstellen vanuit de baankeuze",
+            "en": "Suggesting a club from the course picker"
+          }
+        }
+      ]
+    },
+    {
+      "id": "2026-W52#10",
+      "title": {
+        "nl": "Laat anderen live meekijken",
+        "en": "Let others follow your round live"
+      },
+      "body": {
+        "nl": "Kopieer de link en stuur hem door. Iedereen met de link kan zonder inloggen de stand en je scorekaart bekijken, zonder je locatie te zien.",
+        "en": "Copy and share a link so others can follow the standings and your scorecard without signing in. Your location stays private."
+      },
+      "screenshots": [
+        {
+          "file": "2026-w52-live.webp",
+          "width": 460,
+          "height": 998,
+          "alt": {
+            "nl": "Deel live met de knop Link maken",
+            "en": "Live sharing with the option to create a link"
+          }
+        }
+      ]
+    },
+    {
+      "id": "2026-W52#11",
+      "title": {
+        "nl": "Waar wil je de bal laten landen?",
+        "en": "Where do you want to land the ball?"
+      },
+      "body": {
+        "nl": "Mik op de vlag van vandaag of kies een plek vóór het water. Op de kaart zie je hoe ver het daarna nog is tot de vlag.",
+        "en": "Aim at today’s flag or pick a spot short of the water. The map shows how far you’ll have left to the flag."
+      },
+      "screenshots": [
+        {
+          "file": "2026-w52-water.webp",
+          "width": 645,
+          "height": 1400,
+          "alt": {
+            "nl": "Op hole 6 blijft na een slag van 93 meter nog 65 meter over",
+            "en": "A 93-metre shot on hole 6 leaves 65 metres to the flag"
+          }
+        }
+      ]
+    }
+  ],
+  "fixed": [
+    {
+      "id": "2026-W52#3",
+      "nl": "Doe mee met een code of QR-code, vul scores in via de browser en volg de tussenstand live.",
+      "en": "Join with a code or QR code, score in the browser and follow the live leaderboard."
+    },
+    {
+      "id": "2026-W52#4",
+      "nl": "Speel zonder bereik verder op je telefoon en horloge. Ook voordat alles is bijgewerkt kun je de afgeronde ronde openen.",
+      "en": "Keep scoring offline on your phone and watch. Open the finished round even before it syncs."
+    },
+    {
+      "id": "2026-W52#5",
+      "nl": "Je privénotitie verschijnt voordat je op de hole mikt, ook als je dit keer van een andere tee speelt. Fairway waarschuwt als je een onopgeslagen notitie verlaat.",
+      "en": "Your private note appears before you aim, even from a different tee. Fairway warns you if you leave with an unsaved note."
+    },
+    {
+      "id": "2026-W52#6",
+      "nl": "Draai je telefoon voor alle 18 holes met putts, fairways en greens. Na afloop kun je scores verbeteren en zien wanneer ze zijn aangepast.",
+      "en": "Turn your phone to see all 18 holes with putts, fairways and greens. Correct scores after the round and see when they changed."
+    },
+    {
+      "id": "2026-W52#7",
+      "nl": "Op Home kun je een ronde hervatten, eerder afronden of weggooien. Stel een herinnering in als je later verder wilt.",
+      "en": "Resume, finish early or discard a round from Home. Set a reminder to come back later."
+    },
+    {
+      "id": "2026-W52#8",
+      "nl": "Tekst onder lijsten is beter leesbaar en schudden onderbreekt het inloggen niet meer.",
+      "en": "List footers are easier to read and shaking no longer interrupts sign-in."
+    },
+    {
+      "id": "2026-W52#9",
+      "nl": "In Instellingen lees je wat er nieuw is na een update.",
+      "en": "See what changed after an update in Settings."
+    },
+    {
+      "id": "2026-W52#12",
+      "nl": "Boven de scorekaart zie je hoe je scores aanpast. Wis je een score, dan telt die hole niet meer mee in je statistieken.",
+      "en": "Instructions above the scorecard show how to edit scores. Clearing a score removes that hole from your stats."
+    },
+    {
+      "id": "2026-W52#13",
+      "nl": "Je kunt de ronde verlaten terwijl Fairway nog opslaat. Als je eerder stopt, zie je dat ook in de gedeelde uitslag en klopt de netto teamscore bij scramble.",
+      "en": "You can leave while Fairway saves your round. Shared results show when you finished early and the net scramble score reflects the winning shots."
+    },
+    {
+      "id": "2026-W52#14",
+      "nl": "Bij drukte zie je wanneer je opnieuw kunt proberen je voor een wedstrijd aan te melden.",
+      "en": "When lots of teams sign up at once, you’ll see when to try again."
+    },
+    {
+      "id": "2026-W52#15",
+      "nl": "Onder Over Fairway vind je de link naar de makers van de OpenStreetMap-kaart.",
+      "en": "About Fairway now links to the OpenStreetMap contributors."
+    }
+  ]
+}
