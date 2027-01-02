@@ -1,7 +1,7 @@
 {
   "week": "2026-W53",
-  "stage": null,
-  "since": null,
+  "stage": "web",
+  "since": "2027-01-01",
   "version": "1.1.0",
   "unreleased": true,
   "new": [
@@ -63,6 +63,11 @@
       "id": "2026-W53#10",
       "nl": "De links op Voortgang blijven op de tekstgrootte die je koos, en de spierbalken staan netjes onder elkaar.",
       "en": "The links on Progress keep the text size you chose, and the muscle bars line up."
+    },
+    {
+      "id": "2026-W53#11",
+      "nl": "Bij de grootste tekst blijven de melding na je weegmoment en de opgeslagen regel heel, zonder woorden die halverwege afbreken.",
+      "en": "At the largest text size, the weigh-in notice and the saved row stay whole, without words breaking midway."
     }
   ]
 }
