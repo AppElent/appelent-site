@@ -1,0 +1,142 @@
+{
+  "week": "2026-W52",
+  "stage": "web",
+  "since": "2026-12-27",
+  "version": "1.1.0",
+  "unreleased": true,
+  "new": [
+    {
+      "id": "2026-W52#1",
+      "title": {
+        "nl": "Je vooruitgang in één oogopslag",
+        "en": "Progress at a glance"
+      },
+      "body": {
+        "nl": "Open Voortgang om te zien welke spiergroepen je traint. Bekijk per oefening hoe je geschatte maximum verandert.",
+        "en": "Open Progress to see which muscle groups you train. Check how your estimated maximum changes for each exercise."
+      },
+      "screenshots": [
+        {
+          "file": "2026-w52-release-537.webp",
+          "width": 787,
+          "height": 1400,
+          "alt": {
+            "nl": "Sets per spiergroep en geschat maximum",
+            "en": "Sets by muscle group and estimated maximum"
+          }
+        }
+      ]
+    },
+    {
+      "id": "2026-W52#9",
+      "title": {
+        "nl": "Deel je training",
+        "en": "Share your workout"
+      },
+      "body": {
+        "nl": "Bekijk eerst de afbeelding van je opgeslagen training. Je kunt de duur en het aantal sets delen zonder je oefeningen en gewichten te laten zien.",
+        "en": "Preview an image of your saved workout. Share the duration and set count without showing your exercises or weights."
+      },
+      "screenshots": [
+        {
+          "file": "2026-w52-share.webp",
+          "width": 840,
+          "height": 473,
+          "alt": {
+            "nl": "Krachttraining van 42 minuten met 12 werksets",
+            "en": "Strength workout lasting 42 minutes with 12 working sets"
+          }
+        }
+      ]
+    },
+    {
+      "id": "2026-W52#12",
+      "title": {
+        "nl": "Je week in grote letters",
+        "en": "Your week in larger text"
+      },
+      "body": {
+        "nl": "Ook met grote tekst zie je op het beginscherm hoeveel je deze week hebt getraind en hoe dat verschilt van vorige week.",
+        "en": "Even at larger text sizes, Home shows how much you trained this week and how that compares with last week."
+      },
+      "screenshots": [
+        {
+          "file": "2026-w52-home.webp",
+          "width": 390,
+          "height": 844,
+          "alt": {
+            "nl": "Drie activiteiten op het beginscherm, samen 1 uur en 22 minuten meer dan vorige week",
+            "en": "Home shows three activities and 1 hour 22 minutes more training than last week"
+          }
+        }
+      ]
+    }
+  ],
+  "fixed": [
+    {
+      "id": "2026-W52#2",
+      "nl": "Op Home en bij Trainen zie je welke routine aan de beurt is.",
+      "en": "Home and Train show which routine comes next."
+    },
+    {
+      "id": "2026-W52#3",
+      "nl": "Nieuwe sets verschijnen ook als de oefening al openstaat. Je kunt terug naar alle oefeningen.",
+      "en": "New sets appear even if the exercise is already open. You can return to all exercises."
+    },
+    {
+      "id": "2026-W52#4",
+      "nl": "Stop je met inloggen via Apple, dan krijg je geen foutmelding meer.",
+      "en": "Canceling Apple sign-in no longer shows an error."
+    },
+    {
+      "id": "2026-W52#5",
+      "nl": "Je kunt het voedingsoverzicht van een week opvragen met elke dag uit die week.",
+      "en": "Ask for a nutrition summary using any day of the week."
+    },
+    {
+      "id": "2026-W52#6",
+      "nl": "In Instellingen lees je wat er nieuw is na een update.",
+      "en": "See what changed after an update in Settings."
+    },
+    {
+      "id": "2026-W52#7",
+      "nl": "Nu trainen neemt de sets van je vorige training over en laat gewichten in ponden staan als je die gebruikte.",
+      "en": "Train now carries over the sets from your last session and keeps weights in pounds if that’s what you used."
+    },
+    {
+      "id": "2026-W52#8",
+      "nl": "Op Home vergelijk je deze week met vorige week en zie je je recente activiteiten.",
+      "en": "Compare this week with last week and see recent activities on Home."
+    },
+    {
+      "id": "2026-W52#10",
+      "nl": "Vul je gewicht in op Home. Bij je weekoverzicht krijg je op basis van je voeding en gewicht een nieuw caloriedoel dat je vanaf maandag kunt gebruiken.",
+      "en": "Log your weight on Home. Your weekly review suggests a calorie target based on your food intake and weight, ready to use from Monday."
+    },
+    {
+      "id": "2026-W52#11",
+      "nl": "Op je iPhone blijven de invoervelden op Home en je weegmoment in het weekoverzicht boven het toetsenbord zichtbaar.",
+      "en": "On iPhone, the fields on Home and the weigh-in field in your weekly review stay above the keyboard."
+    },
+    {
+      "id": "2026-W52#13",
+      "nl": "In je activiteitengeschiedenis herken je de workout van de dag aan het WOD-pictogram.",
+      "en": "In your activity history, the WOD icon marks workouts of the day."
+    },
+    {
+      "id": "2026-W52#14",
+      "nl": "Na een vrije krachttraining telt een prestatie alleen als record als je je eerdere beste resultaat verbetert.",
+      "en": "After a free strength session, you only see a record if you beat your previous best."
+    },
+    {
+      "id": "2026-W52#15",
+      "nl": "Vraag je assistent om een vaste combinatie van voedingsmiddelen op te slaan, terug te vinden of in je dagboek te zetten.",
+      "en": "Ask your assistant to save a combination of foods, find it again or log it in your diary."
+    },
+    {
+      "id": "2026-W52#16",
+      "nl": "Na controle sla je de hele maaltijd in één keer op. Als dat niet lukt, kun je het opnieuw proberen zonder dubbel te boeken.",
+      "en": "Save a whole meal at once after reviewing it. If saving fails, you can retry without logging it twice."
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "week": "2026-W53",
+  "stage": "web",
+  "since": "2026-12-31",
+  "version": "1.1.0",
+  "unreleased": true,
+  "new": [],
+  "fixed": [
+    {
+      "id": "2026-W53#1",
+      "nl": "Een tweede klusjeslijst begint leeg. Met een schakelaar kies je zelf of je met voorbeeldklusjes start.",
+      "en": "A second chores list starts empty. A switch lets you choose to start with sample chores."
+    },
+    {
+      "id": "2026-W53#2",
+      "nl": "Kies je in Plan mijn week geen enkele maaltijd, dan staat er ook niets klaar om te plannen.",
+      "en": "If you choose no meal in Plan my week, nothing is set up to plan."
+    },
+    {
+      "id": "2026-W53#3",
+      "nl": "Kies je een takenlijst als boodschappenlijst, dan staan de items in hun gangpad en zonder tijd, op web en telefoon.",
+      "en": "When you pick a task list as your grocery list, its items show in their aisles and without a time, on web and phone."
+    },
+    {
+      "id": "2026-W53#4",
+      "nl": "Maak je het weghalen van boodschappen bij een verwijderd avondeten ongedaan, dan komen ook de datum, prioriteit en herinnering terug.",
+      "en": "Undoing the removal of groceries for a removed dinner also brings back their due date, priority and reminder."
+    },
+    {
+      "id": "2026-W53#5",
+      "nl": "Maak je Gather op de iPad smaller of breder terwijl je typt, dan blijft de balk met Gereed boven het toetsenbord staan.",
+      "en": "Resize Gather on the iPad while typing and the Done bar stays above the keyboard."
+    }
+  ]
+}

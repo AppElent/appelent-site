@@ -1,0 +1,48 @@
+{
+  "week": "2026-W51",
+  "stage": "web",
+  "since": "2026-12-18",
+  "version": "1.1.0",
+  "unreleased": true,
+  "new": [
+    {
+      "id": "2026-W51#1",
+      "title": {
+        "nl": "Je clubs herkennen",
+        "en": "Recognize your clubs"
+      },
+      "body": {
+        "nl": "In Mijn tas zie je elke club met een afbeelding. Bewaar hoe ver de bal vliegt en hoe ver hij uitrolt.",
+        "en": "See a picture of each club in your bag. Save carry and total distance and follow their history."
+      },
+      "screenshots": [
+        {
+          "file": "2026-w51-release-283.webp",
+          "width": 390,
+          "height": 844,
+          "alt": {
+            "nl": "Clubs en afstanden in Mijn tas",
+            "en": "Clubs and distances in the bag"
+          }
+        }
+      ]
+    }
+  ],
+  "fixed": [
+    {
+      "id": "2026-W51#2",
+      "nl": "Filter je rondes en bekijk hoe vaak je herstelt na een misser en waar je de green mist. VoiceOver benoemt de filters.",
+      "en": "Filter rounds and see how often you recover and where you miss the green. VoiceOver names the filters."
+    },
+    {
+      "id": "2026-W51#3",
+      "nl": "Op een nieuwe telefoon rond je het inloggen af met een code uit je e-mail.",
+      "en": "Finish signing in on a new phone with a code from your email."
+    },
+    {
+      "id": "2026-W51#4",
+      "nl": "De wijzerplaat ververst ook als de app dicht is en de statusbalk is beter leesbaar op de kaart.",
+      "en": "The watch face refreshes with the app closed and the status bar is easier to read on the map."
+    }
+  ]
+}
